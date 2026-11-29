@@ -515,7 +515,7 @@ main .btn-primary{box-shadow:0 8px 24px rgba(214,166,82,.3)}
   .feat:hover,.next-card:hover{translate:none}
 }
 
-/* live mode: during a Sunday session the page opens straight into Zoom */
+/* live mode: from 30 minutes before a Sunday session until it ends, the page opens straight into Zoom */
 [data-show][hidden]{display:none !important}
 .live-now{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;padding:8px 15px 8px 12px;border-radius:999px;background:#e9f5ee;border:1px solid #9fd1b2;color:#1f5e3b;font-size:12px;font-weight:500;letter-spacing:.03em;line-height:1.4}
 .live-dot{width:9px;height:9px;flex-shrink:0;border-radius:50%;background:#2E9E5B;box-shadow:0 0 0 0 rgba(46,158,91,.55);animation:livePing 1.8s ease-out infinite}
@@ -994,7 +994,7 @@ main p em,main li em{color:var(--gold-text)}
       <div class="signup-card live-card" data-show="live" hidden>
         <p class="live-now"><span class="live-dot" aria-hidden="true"></span><span data-live-label>Live now on Zoom</span></p>
         <h3 class="card-title">Join the session now</h3>
-        <p class="card-sub">No sign-up needed while we are live. Zoom will ask for the passcode.</p>
+        <p class="card-sub" data-live-sub>No sign-up needed while we are live. Zoom will ask for the passcode.</p>
         <a class="btn btn-primary zoom-btn" href="https://us06web.zoom.us/j/88515813912" target="_blank" rel="noopener">Join live on Zoom <span class="arr" aria-hidden="true">&rarr;</span></a>
         <div class="pass-box"><span class="pb-label">Passcode</span><b class="pb-code">Breathe</b><button class="copy-pass" type="button" data-copy="Breathe">Copy</button></div>
         <p class="meeting-id">Meeting ID: 885 1581 3912</p>
@@ -1302,7 +1302,7 @@ main p em,main li em{color:var(--gold-text)}
 <a class="pill" href="#register" aria-label="Reserve your free spot" tabindex="-1" aria-hidden="true"><span class="pill-label">Reserve your free spot</span><span class="pill-ring"><span class="inner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span></a>
 <div class="live-bar" data-show="live" hidden role="region" aria-label="Breathe The World is live">
   <span class="live-dot" aria-hidden="true"></span>
-  <span class="lb-text"><b>Live now</b><span class="lb-pass">Passcode <b>Breathe</b></span></span>
+  <span class="lb-text"><b data-live-short>Live now</b><span class="lb-pass">Passcode <b>Breathe</b></span></span>
   <a class="lb-btn" href="https://us06web.zoom.us/j/88515813912" target="_blank" rel="noopener">Join on Zoom <span aria-hidden="true">&rarr;</span></a>
 </div>
 
@@ -1459,29 +1459,49 @@ main p em,main li em{color:var(--gold-text)}
   }
   tick(); markNext(); setInterval(function(){ tick(); markNext(); },30000);
 
-  /* live mode: while a Sunday session runs (9:30-10:30 and 17:00-18:00 London
-     time) every sign-up button goes straight to the Zoom room, the form gives
-     way to a join card and the passcode is shown. ?live=am|pm|off overrides. */
+  /* live mode: from 30 minutes before a Sunday session until it ends (9:00-10:30
+     and 16:30-18:00 London time) every sign-up button goes straight to the Zoom
+     room, the form gives way to a join card and the passcode is shown. In the 30
+     minutes before the start the wording says "starts in N min" instead of "live now".
+     ?live=pre-am|pre-pm|am|pm|off overrides. */
   var ZOOM='https://us06web.zoom.us/j/88515813912';
-  var forced=(location.search.match(/[?&]live=(am|pm|off)\b/)||[])[1];
+  var LEAD=30*6e4; /* how long before the start the join buttons appear */
+  var forced=(location.search.match(/[?&]live=(pre-am|pre-pm|am|pm|off)\b/)||[])[1];
   var regLinks=[].slice.call(document.querySelectorAll('a[href="#register"]:not(.pill)'));
   regLinks.forEach(function(a){ a.dataset.regHtml=a.innerHTML; });
   var liveState;
   function liveSlot(now){
-    if(forced) return forced==='off'?null:forced;
+    if(forced){
+      if(forced==='off') return null;
+      var pre=forced.indexOf('pre-')===0;
+      return {slot:forced.replace('pre-',''),pre:pre,start:pre?now+12*6e4:now};
+    }
     var am=nextSession(9,30,now), pm=nextSession(17,0,now);
-    if(am!=null && am<=now) return 'am';
-    if(pm!=null && pm<=now) return 'pm';
+    if(am!=null && am-LEAD<=now) return {slot:'am',pre:am>now,start:am};
+    if(pm!=null && pm-LEAD<=now) return {slot:'pm',pre:pm>now,start:pm};
     return null;
   }
+  function setText(sel,text){ [].slice.call(document.querySelectorAll(sel)).forEach(function(el){ if(el.textContent!==text) el.textContent=text; }); }
+  function liveText(s,now){
+    var pm=s.slot==='pm', name=pm?'Evening':'Morning', at=pm?'5:00 PM':'9:30 AM';
+    if(s.pre){
+      var mins=Math.max(1,Math.ceil((s.start-now)/6e4));
+      setText('[data-live-label]',name+' session starts in '+mins+' min · '+at+' London time');
+      setText('[data-live-short]','Starts in '+mins+' min');
+      setText('[data-live-sub]','No sign-up needed. We begin at '+at+' London time. Zoom will ask for the passcode.');
+    }else{
+      setText('[data-live-label]',name+' session is live now · until '+(pm?'6:00 PM':'10:30 AM')+' London time');
+      setText('[data-live-short]','Live now');
+      setText('[data-live-sub]','No sign-up needed while we are live. Zoom will ask for the passcode.');
+    }
+  }
   function setLive(){
-    var slot=liveSlot(Date.now());
-    if(slot===liveState) return; liveState=slot;
-    var on=!!slot;
+    var now=Date.now(), s=liveSlot(now), key=s?s.slot+(s.pre?'-pre':''):'';
+    if(s) liveText(s,now); /* every tick: the minutes count down */
+    if(key===liveState) return; liveState=key;
+    var on=!!s;
     document.documentElement.classList.toggle('is-live',on);
     [].slice.call(document.querySelectorAll('[data-show]')).forEach(function(el){ el.hidden=(el.dataset.show==='live')!==on; });
-    var label=slot==='pm'?'Evening session is live now · until 6:00 PM London time':'Morning session is live now · until 10:30 AM London time';
-    [].slice.call(document.querySelectorAll('[data-live-label]')).forEach(function(el){ el.textContent=label; });
     regLinks.forEach(function(a){
       if(on){
         a.href=ZOOM; a.target='_blank'; a.rel='noopener';
