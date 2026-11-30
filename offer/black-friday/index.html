@@ -210,6 +210,7 @@ footer a:hover{color:var(--gold)}
    (Friday, November 27 to Tuesday, December 1, 2026). While a day is live, the main button and that day's card
    link to its offer. Before the week and after it they lead to the VIP Waitlist. No offer link shows before its day.
    A day marked keep:true (BreathCamp, whose booking stays open) keeps its card button after its day, until the week ends.
+   The last day (days:6) is the extended last chance: it runs from Tuesday, December 1 to the end of Sunday, December 6.
    Preview any moment with ?preview=2026-11-28T10:00 */
 (function(){
   var root=document.querySelector('[data-bfw]'), T=document.getElementById('bfhTimer')||document.getElementById('timer'); if(!root||!T) return;
@@ -227,10 +228,11 @@ footer a:hover{color:var(--gold)}
     {y:2026,m:10,d:30,dow:'Monday',tab:'Mon 30',mon:'Nov',month:'November',pill:'Day 4 &middot; 24 hours',title:'Inner Journey',text:'A 15 week personal development path, <b>Anthony&rsquo;s life work all in one course</b>.',
       href:'/offer/inner-journey-black-friday/',cta:'Explore today&rsquo;s offer',lbl:'Today&rsquo;s invitation: Inner Journey. It ends in'},
     {y:2026,m:11,d:1,dow:'Tuesday',tab:'Tue 1',mon:'Dec',month:'December',pill:'Day 5 &middot; 24 hours',title:'A surprise',text:'Something special to close the week. Join the VIP Waitlist to be <b>first to know</b>.',surprise:true,
-      rtitle:'Last chance',rtext:'If an invitation passed you by this week, every Black Friday offer opens again for one final day.',
-      href:'/offer/black-friday-last-chance/',cta:'See every offer',lbl:'Today&rsquo;s invitation: one last chance at every offer. It ends in'}
+      days:6,until:'Sunday, December 6',rpill:'Until Sunday',rtab:'Dec 1&ndash;6',
+      rtitle:'Last chance',rtext:'If an invitation passed you by this week, every Black Friday offer is open again until Sunday, December 6.',
+      href:'/offer/black-friday-last-chance/',cta:'See every offer',lbl:'Extended: one last chance at every offer. It ends in'}
   ];
-  D.forEach(function(x){x.s=new Date(x.y,x.m,x.d).getTime();x.e=new Date(x.y,x.m,x.d+1).getTime();}); /* local midnight to local midnight */
+  D.forEach(function(x){x.s=new Date(x.y,x.m,x.d).getTime();x.e=new Date(x.y,x.m,x.d+(x.days||1)).getTime();}); /* local midnight to local midnight */
   var MS=4800, tabs=root.querySelector('.bfw-tabs'), card=root.querySelector('.bfw-card'), bar=root.querySelector('.bfw-bar i'),
       f={}, i=0, timer=null, paused=false, user=false, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   card.querySelectorAll('[data-f]').forEach(function(el){f[el.getAttribute('data-f')]=el;});
@@ -239,9 +241,9 @@ footer a:hover{color:var(--gold)}
   D.forEach(function(x,k){var b=document.createElement('button');b.type='button';b.className='bfw-tab';b.setAttribute('role','tab');
     b.addEventListener('click',function(){user=true;go(k);});tabs.appendChild(b);});
   var tb=tabs.querySelectorAll('.bfw-tab');
-  function paintTabs(){tb.forEach(function(t,j){t.innerHTML=D[j].tab+(state(D[j])==='live'?'<span class="bfw-live" aria-label="live now"></span>':'');});}
+  function paintTabs(){tb.forEach(function(t,j){t.innerHTML=(D[j].rtab&&state(D[j])!==''?D[j].rtab:D[j].tab)+(state(D[j])==='live'?'<span class="bfw-live" aria-label="live now"></span>':'');});}
   function paint(k){var x=D[k],st=state(x),rv=!!x.surprise&&st!=='';
-    f.dow.textContent=x.dow;f.num.innerHTML=x.surprise&&!rv?'<span class="bfw-q">?</span>':x.d;f.mon.textContent=x.mon;f.pill.innerHTML=x.pill;
+    f.dow.textContent=x.dow;f.num.innerHTML=x.surprise&&!rv?'<span class="bfw-q">?</span>':x.d;f.mon.textContent=x.mon;f.pill.innerHTML=rv&&x.rpill?x.rpill:x.pill;
     f.title.textContent=rv?x.rtitle:x.title;f.text.innerHTML=rv?x.rtext:x.text;
     var kept=!!x.keep&&st==='ended'&&now()<D[D.length-1].e, open=st==='live'||kept; /* kept: its day is over, its offer is still bookable */
     f.state.textContent=st==='live'?'Live now':(st==='ended'&&!kept?'Ended':'');f.state.className='bfw-state'+(st==='ended'?' ended':'');
@@ -280,8 +282,8 @@ footer a:hover{color:var(--gold)}
     if(nk!==key){
       var first=key===null; key=nk;
       lbl.innerHTML=over?'Black Friday week has ended':(x?x.lbl:'Black Friday opens in');
-      note.textContent=over?noteOver:(x?'Ends at midnight your time, '+x.dow+', '+x.month+' '+x.d:'Opens at midnight your time, Friday, November 27');
-      dayBox.hidden=!!x;
+      note.textContent=over?noteOver:(x?'Ends at midnight your time, '+(x.until||x.dow+', '+x.month+' '+x.d):'Opens at midnight your time, Friday, November 27');
+      dayBox.hidden=!!x&&!(x.days>1); /* the extended last chance counts days too */
       T.classList.toggle('ended',over);
       if(main&&mainText){main.setAttribute('href',x?x.href:mainHref);mainText.innerHTML=x?x.cta:mainLabel;}
       if(alt) alt.hidden=!(x&&k<D.length-1);

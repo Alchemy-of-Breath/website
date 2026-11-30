@@ -325,7 +325,7 @@
       </section>
 
       <!-- The week. Each tile opens at the visitor's local midnight on data-day and lasts 24 hours.
-           data-back: the offer returns on Tuesday, December 1 (last chance). data-soon-*: the link shown before the day.
+           data-back: the offer returns from Tuesday, December 1 to Sunday, December 6 (extended last chance). data-soon-*: the link shown before the day.
            No prices or discount levels here, and no links to the paid offer pages before their day. -->
       <section class="bfw-week bfw-rise bfw-d5" aria-labelledby="bfw-week-title">
         <div class="bfw-week-head">
@@ -379,7 +379,7 @@
           </li>
           <li class="bfw-day is-surprise" data-day="2026-12-01" data-surprise
               data-href="https://alchemyofbreath.com/offer/black-friday-last-chance/" data-live-label="See every offer" data-soon-label=""
-              data-reveal-title="Last chance" data-reveal-text="If an invitation passed you by this week, every Black Friday offer opens again for one final day."
+              data-reveal-title="Last chance" data-reveal-pill="Until Sunday" data-reveal-text="If an invitation passed you by this week, every Black Friday offer is open again until Sunday, December 6."
               data-reveal-offer="BreathCamp 2027, the Facilitator Training and the Inner Journey.">
             <div class="bfw-day-date" aria-hidden="true"><small>Tuesday</small><b data-num>?</b><span>Dec</span></div>
             <div class="bfw-day-body">
@@ -445,8 +445,9 @@
 
 <script>
 /* Black Friday week, on each visitor's own clock, matching the offer pages: every day opens at local midnight
-   and lasts 24 hours (Fri Nov 27 to Tue Dec 1, 2026). BreathCamp, the Facilitator Training and the Inner Journey
-   (data-back) return on Tuesday, December 1. A day with an empty data-href shows no button. Preview any moment with ?preview=2026-11-28T10:00 */
+   and lasts 24 hours (Fri Nov 27 to Mon Nov 30, 2026). The last day, the surprise, is the extended last chance: it runs from
+   Tuesday, December 1 to the end of Sunday, December 6, and BreathCamp, the Facilitator Training and the Inner Journey
+   (data-back) are back for all of it. A day with an empty data-href shows no button. Preview any moment with ?preview=2026-11-28T10:00 */
 (function(){
   var root=document.getElementById('bfw'); if(!root) return;
   var q=null; try{ q=new URLSearchParams(location.search); }catch(e){}
@@ -465,19 +466,19 @@
   function next(t){ var d=new Date(t); return new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime(); } /* local midnight after t (DST-safe) */
   function pad(x){ return (x<10?'0':'')+x; }
   function parts(ms){ var s=Math.max(0,Math.floor(ms/1000)); return {d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}; }
-  function hms(ms){ var p=parts(ms); return pad(p.d*24+p.h)+':'+pad(p.m)+':'+pad(p.s); }
+  function hms(ms){ var p=parts(ms); return (p.d?p.d+(p.d===1?' day ':' days '):'')+pad(p.h)+':'+pad(p.m)+':'+pad(p.s); }
   function ev(name){ try{ if(window.fbq) fbq('trackCustom',name); if(window.clarity) clarity('event',name); }catch(e){} }
 
-  var START=at('2026-11-27'), END=at('2026-12-02'), LS=at('2026-12-01');
+  var START=at('2026-11-27'), END=at('2026-12-07'), LS=at('2026-12-01');
   var days=[].slice.call(root.querySelectorAll('.bfw-day')).map(function(li,i){
     var s=at(li.getAttribute('data-day'));
-    return {li:li,i:i,s:s,e:next(s),back:li.hasAttribute('data-back'),free:li.hasAttribute('data-free'),surprise:li.hasAttribute('data-surprise'),
+    return {li:li,i:i,s:s,e:(li.hasAttribute('data-surprise')?END:next(s)),back:li.hasAttribute('data-back'),free:li.hasAttribute('data-free'),surprise:li.hasAttribute('data-surprise'),
       href:li.getAttribute('data-href'),liveLabel:li.getAttribute('data-live-label'),
       soonHref:li.getAttribute('data-soon-href')||li.getAttribute('data-href'),soonLabel:li.getAttribute('data-soon-label'),
       h3:li.querySelector('h3'),text:li.querySelector('.bfw-day-text'),offer:li.querySelector('.bfw-day-offer'),
       cta:li.querySelector('.bfw-day-cta'),ctaText:li.querySelector('[data-cta]'),state:li.querySelector('[data-state]'),ends:li.querySelector('[data-ends]'),num:li.querySelector('[data-num]')};
   });
-  var LE=next(LS);
+  var LE=END;
 
   function phase(d,t){
     if(t<d.s) return 'soon';
@@ -491,6 +492,7 @@
     if(d.num) d.num.textContent='1';
     d.h3.textContent=d.li.getAttribute('data-reveal-title');
     d.text.textContent=d.li.getAttribute('data-reveal-text');
+    var pl=d.li.querySelector('.bfw-pill'), rp=d.li.getAttribute('data-reveal-pill'); if(pl && rp) pl.textContent=rp;
     var ro=d.li.getAttribute('data-reveal-offer'); if(d.offer && ro){ d.offer.textContent=ro; d.offer.hidden=false; }
   }
 
@@ -516,7 +518,7 @@
     }else if(ph==='live'){
       st='Live now'; ends=(d.free?'Today only, ends in ':'Ends in ')+hms(d.e-t);
     }else if(ph==='back'){
-      st='Back today'; ends='Last chance, ends in '+hms(LE-t);
+      st='Back until Sunday'; ends='Last chance, ends in '+hms(LE-t);
     }else{
       st='Ended';
     }
@@ -542,19 +544,19 @@
       P.clock.hidden=mode==='after';
       P.btn.hidden=mode==='before';
       P.next.hidden=mode!=='live';
-      dayBox.hidden=mode==='live';
+      dayBox.hidden=mode==='live'&&!(d&&d.surprise); /* the extended last chance counts days too */
       if(mode==='before'){
         P.eyebrow.textContent='Something good is coming your way';
         P.title.textContent='Your first offer unlocks in';
         P.note.textContent='Day 1, BreathCamp 2027, opens at midnight your time on Friday, November 27.';
       }else if(mode==='live'){
-        P['badge-text'].textContent=d.free?'Today is free':(d.surprise?'Last chance, today only':'Today’s offer is live');
+        P['badge-text'].textContent=d.free?'Today is free':(d.surprise?'Last chance, until Sunday':'Today’s offer is live');
         P.title.textContent='Day '+(k+1)+': '+d.h3.textContent;
         P.text.textContent=d.text.textContent;
         P.note.textContent=d.free?'Time left today':(d.surprise?'Time left to claim any offer':'Time left to claim today’s offer');
         P.btn.hidden=!d.href; if(d.href) P.btn.href=d.href; P['btn-text'].textContent=d.liveLabel;
         var nx=days[k+1];
-        P.next.textContent=nx?'Next: '+(nx.surprise?'a surprise':nx.h3.textContent)+' opens at midnight your time.':'This is the final day of Black Friday week.';
+        P.next.textContent=nx?'Next: '+(nx.surprise?'a surprise':nx.h3.textContent)+' opens at midnight your time.':'Black Friday week is extended until Sunday, December 6.';
       }else{
         P.eyebrow.textContent='Black Friday week has ended';
         P.title.textContent='Thank you for being part of it';
@@ -567,7 +569,7 @@
     if(mode==='after') return;
     var p=parts((mode==='before'?START:d.e)-t);
     dayVal.textContent=pad(p.d);
-    U.h.textContent=pad(mode==='live'?p.d*24+p.h:p.h); U.m.textContent=pad(p.m); U.s.textContent=pad(p.s);
+    U.h.textContent=pad(mode==='live'&&!d.surprise?p.d*24+p.h:p.h); U.m.textContent=pad(p.m); U.s.textContent=pad(p.s);
   }
 
   function tick(){

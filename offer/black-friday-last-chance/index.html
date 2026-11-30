@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Last Chance: Every Black Friday Offer | Alchemy of Breath</title>
-<meta name="description" content="Tuesday, December 1 only: every Alchemy of Breath Black Friday offer, open one last time. BreathCamp 2027, the Facilitator Training and the Inner Journey.">
+<meta name="description" content="Extended until Sunday, December 6: every Alchemy of Breath Black Friday offer, open one last time. BreathCamp 2027, the Facilitator Training and the Inner Journey.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://alchemyofbreath.com/offer/black-friday-last-chance/">
 <meta property="og:url" content="https://alchemyofbreath.com/offer/black-friday-last-chance/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alchemy of Breath">
 <meta property="og:title" content="One last chance to say yes">
-<meta property="og:description" content="Every Black Friday offer, open again for one final day. Tuesday, December 1 only.">
+<meta property="og:description" content="Every Black Friday offer, open again until Sunday, December 6.">
 <meta property="og:image" content="https://alchemyofbreath.com/wp-content/uploads/Rectangle-106-900x600.jpg">
 <meta name="theme-color" content="#1c1a1b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,9 +109,9 @@ footer a:hover{color:var(--gold)}
   <header><img src="https://alchemyofbreath.com/wp-content/uploads/AoB-emblem-web-white.png" alt="Alchemy of Breath"></header>
 
   <main>
-    <span class="label"><i aria-hidden="true"></i>Black Friday &middot; Tuesday, December 1 only</span>
+    <span class="label"><i aria-hidden="true"></i>Black Friday &middot; Extended until Sunday, December 6</span>
     <h1>One last chance to say <em>yes</em></h1>
-    <p class="sub">If an invitation passed you by this week, every Black Friday offer is open again for one final day. Choose the one that is calling you.</p>
+    <p class="sub">If an invitation passed you by this week, every Black Friday offer is open again until Sunday, December 6. Choose the one that is calling you.</p>
 
     <div id="timer" aria-live="polite">
       <p class="clock-lbl" data-lbl>The last chance opens in</p>
@@ -160,7 +160,7 @@ footer a:hover{color:var(--gold)}
       </article>
     </div>
 
-    <p class="lc-note">Every offer closes at midnight your time on Tuesday, December 1. Questions? Email us at <a href="mailto:info@alchemyofbreath.com">info@alchemyofbreath.com</a>.</p>
+    <p class="lc-note">Every offer closes at midnight your time on Sunday, December 6. Questions? Email us at <a href="mailto:info@alchemyofbreath.com">info@alchemyofbreath.com</a>.</p>
   </main>
 
   <footer>
@@ -170,9 +170,10 @@ footer a:hover{color:var(--gold)}
 </div>
 
 <script>
-/* Countdown on each visitor's own clock: Tuesday, December 1, 2026, local midnight to local midnight. */
+/* Countdown on each visitor's own clock: from local midnight at the start of Tuesday, December 1, 2026
+   to local midnight at the end of Sunday, December 6. */
 (function(){
-  var START=new Date(2026,11,1,0,0,0).getTime(), END=new Date(2026,11,2,0,0,0).getTime();
+  var START=new Date(2026,11,1,0,0,0).getTime(), END=new Date(2026,11,7,0,0,0).getTime();
   var t=document.getElementById('timer'), lbl=t.querySelector('[data-lbl]'), note=t.querySelector('[data-note]');
   function pad(n){return (n<10?'0':'')+n;}
   function tick(){
@@ -181,7 +182,7 @@ footer a:hover{color:var(--gold)}
     var v={d:Math.floor(sec/86400),h:Math.floor(sec%86400/3600),m:Math.floor(sec%3600/60),s:sec%60};
     ['d','h','m','s'].forEach(function(u){t.querySelector('[data-u="'+u+'"]').textContent=pad(v[u]);});
     lbl.textContent=over?'Black Friday has ended':(live?'Every offer closes in':'The last chance opens in');
-    note.textContent=over?'Thank you for breathing with us this week.':(live?'Closes at midnight your time, Tuesday, December 1':'Opens at midnight your time, Tuesday, December 1');
+    note.textContent=over?'Thank you for breathing with us this week.':(live?'Closes at midnight your time, Sunday, December 6':'Opens at midnight your time, Tuesday, December 1');
     t.classList.toggle('ended',over);
     if(over) clearInterval(iv);
   }
