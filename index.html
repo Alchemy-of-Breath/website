@@ -682,6 +682,126 @@ main p em,main li em{color:var(--gold-text)}
 .bfh-alt a:focus-visible{outline:2px solid #E1B668;outline-offset:3px}
 @media(max-width:600px){.bfh{padding:120px 16px 70px}.bfh-clock div{min-width:64px}.bfh-clock b{font-size:1.6rem}}
 @media(prefers-reduced-motion:reduce){.bfh-orb,.bfh-btn::after{animation:none}.bfh-ff{display:none}}
+/* HERO: the three Black Friday offers in rotation (extended week, Dec 1 to 6). Shown instead of .bfh while html.bfx-on is set. */
+.bfx{display:none;position:relative;overflow:hidden;background:#1c1a1b;color:#f4efe6;padding:112px 28px 48px}
+html.bfx-on .bfx{display:block}
+html.bfx-on .bfh{display:none}
+.bfx-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 55% at 6% 0%,rgba(225,182,104,.17),transparent 70%),radial-gradient(50% 50% at 100% 100%,rgba(225,182,104,.10),transparent 70%)}
+.bfx-in{position:relative;z-index:1;max-width:1180px;margin:0 auto}
+.bfx-top{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}
+.bfx-label{display:inline-flex;align-items:center;gap:10px;margin:0;font-family:'Roboto',sans-serif;font-size:.72rem;line-height:1.4;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#E1B668;border:1px solid rgba(225,182,104,.45);padding:8px 16px;border-radius:999px}
+.bfx-label .sm{display:none}
+.bfx-label i{flex:none;width:8px;height:8px;border-radius:50%;background:#E1B668;box-shadow:0 0 10px #E1B668}
+.bfx-count{display:flex;align-items:center;gap:12px}
+.bfx-count-lbl{font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,239,230,.72)}
+.bfx-clock{display:flex;gap:6px}
+.bfx-clock span{display:flex;align-items:baseline;gap:3px;min-width:52px;justify-content:center;padding:8px 8px 7px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(225,182,104,.35);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,239,230,.72)}
+.bfx-clock b{font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:1.25rem;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+/* slides share one grid cell, so the hero keeps the height of the tallest slide and nothing jumps */
+.bfx-stage{display:grid;margin-top:26px;touch-action:pan-y}
+.bfx-slide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:56px;align-items:center;opacity:0;visibility:hidden;transition:opacity .6s cubic-bezier(.22,1,.36,1),visibility 0s linear .6s}
+.bfx-slide.is-on{opacity:1;visibility:visible;transition:opacity .6s cubic-bezier(.22,1,.36,1),visibility 0s}
+.bfx-copy>*{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.bfx-slide.is-on .bfx-copy>*{opacity:1;transform:none}
+.bfx-slide.is-on .bfx-copy>*:nth-child(2){transition-delay:.05s}.bfx-slide.is-on .bfx-copy>*:nth-child(3){transition-delay:.1s}.bfx-slide.is-on .bfx-copy>*:nth-child(4){transition-delay:.15s}.bfx-slide.is-on .bfx-copy>*:nth-child(5){transition-delay:.2s}.bfx-slide.is-on .bfx-copy>*:nth-child(6){transition-delay:.25s}
+.bfx-tag{margin:0;font-size:.74rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#E1B668}
+.bfx h2{font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(2.1rem,4.4vw,3.5rem);line-height:1.08;letter-spacing:-.02em;color:#fff;margin:14px 0 0;max-width:12em;text-wrap:balance}
+.bfx h2 em{font-style:italic;color:#E1B668}
+.bfx-text{font-size:1.06rem;line-height:1.7;color:rgba(244,239,230,.78);max-width:31em;margin:16px 0 0;text-wrap:pretty}
+.bfx-price{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:22px 0 0}
+.bfx-price small{font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,239,230,.72)}
+.bfx-price s{font-family:'Marcellus',Georgia,serif;font-size:1.35rem;color:rgba(244,239,230,.6);text-decoration-color:#c8322a;text-decoration-thickness:2px}
+.bfx-price b{font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(2.4rem,4.6vw,3.2rem);line-height:1;letter-spacing:-.02em;color:#fff}
+.bfx-save{font-size:.7rem;line-height:1.3;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#c8322a;padding:7px 12px;border-radius:999px}
+.bfx-extra{font-size:.92rem;line-height:1.6;color:rgba(244,239,230,.72);margin:10px 0 0}
+.bfx-acts{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin:26px 0 0}
+.bfx-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;font-weight:500;font-size:.98rem;letter-spacing:.04em;color:#1c1a1b;background:linear-gradient(135deg,#E1B668 0%,#D6A652 100%);padding:18px 34px;border-radius:999px;box-shadow:0 14px 36px rgba(214,166,82,.4);position:relative;overflow:hidden;isolation:isolate;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.bfx-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(214,166,82,.55)}
+.bfx-btn:active{transform:translateY(1px) scale(.98)}
+.bfx-btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-160%) skewX(-18deg);animation:bfhSheen 3.6s cubic-bezier(.5,0,.2,1) infinite;z-index:-1}
+.bfx-all{font-size:.94rem;color:rgba(244,239,230,.8);text-underline-offset:4px}
+.bfx-all:hover{color:#E1B668}
+.bfx-media{position:relative;margin:0;border-radius:26px;overflow:hidden;aspect-ratio:4/3;max-height:min(56vh,440px);border:1px solid rgba(225,182,104,.4);background:#262223;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 60px -22px rgba(225,182,104,.32)}
+.bfx-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.bfx-slide.is-on .bfx-media img{transform:none}
+.bfx-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,26,27,0) 55%,rgba(28,26,27,.6) 100%)}
+.bfx-media figcaption{position:absolute;left:20px;right:20px;bottom:16px;z-index:1;font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+/* the three tabs double as the progress bar */
+.bfx-nav{display:flex;align-items:stretch;gap:12px;margin-top:28px}
+.bfx-tabs{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bfx-tab{position:relative;display:flex;flex-direction:column;gap:4px;margin:0;text-align:left;cursor:pointer;padding:16px 18px 17px;border-radius:16px;border:1px solid rgba(225,182,104,.25);background:rgba(255,255,255,.04);color:rgba(244,239,230,.72);font-family:'Roboto',sans-serif;overflow:hidden;transition:background-color .3s,border-color .3s,color .3s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.bfx-tab:hover{background:rgba(255,255,255,.07);transform:translateY(-1px)}
+.bfx-tab:active{transform:scale(.99)}
+.bfx-tab[aria-selected="true"]{border-color:rgba(225,182,104,.7);background:rgba(225,182,104,.09);color:#fff}
+.bfx-tab-k{font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#E1B668}
+.bfx-tab-n{font-family:'Marcellus',Georgia,serif;font-size:1.12rem;line-height:1.25}
+.bfx-tab-n .sm{display:none}
+.bfx-tab-p{font-size:.84rem;color:rgba(244,239,230,.62)}
+.bfx-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(225,182,104,.18)}
+.bfx-prog span{display:block;height:100%;background:linear-gradient(90deg,#E1B668,#D6A652);transform-origin:0 50%;transform:scaleX(0)}
+.bfx-tab[aria-selected="true"] .bfx-prog span{transform:scaleX(1)}
+.bfx[data-auto="on"] .bfx-tab[aria-selected="true"] .bfx-prog span{animation:bfxFill var(--bfx-ms,7000ms) linear forwards}
+.bfx.is-paused .bfx-prog span{animation-play-state:paused}
+@keyframes bfxFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bfx-toggle{flex:none;width:54px;margin:0;padding:0;border-radius:16px;border:1px solid rgba(225,182,104,.25);background:rgba(255,255,255,.04);color:#E1B668;cursor:pointer;display:grid;place-items:center;transition:background-color .3s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.bfx-toggle:hover{background:rgba(255,255,255,.08)}
+.bfx-toggle:active{transform:scale(.96)}
+.bfx-toggle svg{width:18px;height:18px;fill:currentColor}
+.bfx-toggle .pl,.bfx[data-auto="off"] .bfx-toggle .pa{display:none}
+.bfx[data-auto="off"] .bfx-toggle .pl{display:block}
+.bfx-tab:focus-visible,.bfx-toggle:focus-visible,.bfx-btn:focus-visible,.bfx-all:focus-visible,.bfx-foot a:focus-visible{outline:2px solid #E1B668;outline-offset:3px}
+.bfx-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin:18px 0 0;font-size:.86rem;line-height:1.6;color:rgba(244,239,230,.62)}
+.bfx-foot a{color:rgba(244,239,230,.8);text-underline-offset:4px}
+.bfx-foot a:hover{color:#E1B668}
+@media(max-width:900px){
+  .bfx{padding:104px 16px 40px}
+  .bfx-stage{margin-top:24px}
+  .bfx-slide{grid-template-columns:minmax(0,1fr);gap:22px}
+  .bfx-media{order:-1;aspect-ratio:16/9;max-height:none;border-radius:20px}
+  .bfx h2{font-size:clamp(1.9rem,8vw,2.6rem);margin-top:10px}
+  .bfx-text{font-size:1rem;margin-top:12px}
+  .bfx-price{margin-top:18px}
+  .bfx-acts{margin-top:22px}
+  .bfx-btn{width:100%;padding:17px 22px}
+  .bfx-nav{gap:8px;margin-top:28px}
+  .bfx-tabs{gap:8px}
+  .bfx-tab{padding:12px 12px 15px;border-radius:14px}
+  .bfx-tab-p{display:none}
+  .bfx-toggle{width:46px;border-radius:14px}
+  .bfx-foot{margin-top:16px}
+}
+/* phones: the title, the price and the button fit the first screen; the tabs become three even segments */
+@media(max-width:600px){
+  .bfx{padding-top:92px}
+  .bfx-top{gap:12px}
+  .bfx-label{padding:7px 14px;letter-spacing:.16em}
+  .bfx-label .lg{display:none}.bfx-label .sm{display:inline}
+  .bfx-stage{margin-top:18px}
+  .bfx-slide{gap:16px}
+  .bfx-media{aspect-ratio:2/1;border-radius:18px}
+  .bfx-media figcaption{left:14px;bottom:11px;font-size:.62rem}
+  .bfx-tag{font-size:.68rem;letter-spacing:.16em}
+  .bfx h2{margin-top:8px}
+  .bfx-text{margin-top:10px;line-height:1.6}
+  .bfx-price{margin-top:14px;gap:6px 12px}
+  .bfx-extra{display:none}
+  .bfx-acts{margin-top:18px}
+  .bfx-nav{gap:6px;margin-top:22px}
+  .bfx-tabs{gap:6px}
+  .bfx-tab{align-items:center;justify-content:center;text-align:center;min-height:56px;padding:9px 6px 12px}
+  .bfx-tab-k{display:none}
+  .bfx-tab-n{font-size:.86rem;line-height:1.2}
+  .bfx-tab-n .lg{display:none}.bfx-tab-n .sm{display:inline}
+  .bfx-toggle{width:40px}
+  .bfx-foot{font-size:.82rem}
+}
+@media(max-width:420px){.bfx-clock span{min-width:46px;padding:7px 6px 6px}.bfx-clock b{font-size:1.1rem}.bfx-count{gap:10px}}
+@media(prefers-reduced-motion:reduce){
+  .bfx-slide,.bfx-slide.is-on,.bfx-copy>*,.bfx-media img,.bfx-tab,.bfx-toggle,.bfx-btn{transition:none}
+  .bfx-copy>*,.bfx-media img{transform:none}
+  .bfx-btn::after,.bfx-prog span{animation:none!important}
+  .bfx-toggle{display:none}
+}
 
 /* ===== Black Friday week: flipping window ===== */
 .bfw{max-width:760px;margin:44px auto 0;text-align:left;font-family:'Roboto',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
@@ -734,6 +854,13 @@ main p em,main li em{color:var(--gold-text)}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","EducationalOrganization"],"name":"Alchemy of Breath","url":"https://alchemyofbreath.com/","logo":"https://alchemyofbreath.com/wp-content/uploads/AOB-Gold-Black-Transparant.png","description":"The world's first online breathwork school: free weekly breathwork sessions, certified facilitator training, and BreathCamps in Tuscany.","founder":{"@type":"Person","name":"Anthony Abbagnano","jobTitle":"Founder"},"sameAs":["https://www.facebook.com/AOB.Breathwork/","https://www.instagram.com/alchemyofbreath/"],"@id":"https://alchemyofbreath.com/#organization","hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"Accreditation","recognizedBy":{"@type":"Organization","name":"Federation of Holistic Therapists"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"Accreditation","recognizedBy":{"@type":"Organization","name":"Global Professional Breathwork Alliance"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"Accreditation","recognizedBy":{"@type":"Organization","name":"American Association of Drugless Practitioners"}}],"memberOf":{"@type":"Organization","name":"International Breathwork Foundation"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Alchemy of Breath","url":"https://alchemyofbreath.com/","@id":"https://alchemyofbreath.com/#website","publisher":{"@id":"https://alchemyofbreath.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://alchemyofbreath.com/?s={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is breathwork?","acceptedAnswer":{"@type":"Answer","text":"Breathwork is the conscious use of your breathing to shift how you feel, think, and heal. At Alchemy of Breath we practice Conscious Connected Breathwork, where inhalation and exhalation flow seamlessly without pauses, calming the nervous system and creating space for deep emotional release."}},{"@type":"Question","name":"What can breathwork help with?","acceptedAnswer":{"@type":"Answer","text":"Studies have shown breathwork can help reduce symptoms associated with stress, anxiety, depression, insomnia, and PTSD. Beyond the biological effects, practitioners report greater self-awareness, emotional freedom, and a deeper sense of connection and peace. Breathwork is not a substitute for medical or psychological treatment."}},{"@type":"Question","name":"I am completely new. Where do I start?","acceptedAnswer":{"@type":"Answer","text":"Start by breathing with us. We host free live online breathwork sessions every Sunday, open to everyone. They are the gentlest way to experience the work first-hand before choosing a program."}},{"@type":"Question","name":"When are the free breathwork sessions?","acceptedAnswer":{"@type":"Answer","text":"Every Sunday, at 9:30 AM and 5:00 PM London time, live on Zoom. The sessions are called Breathe The World: free, open to everyone, and you can reserve your spot here."}},{"@type":"Question","name":"What is a BreathCamp?","acceptedAnswer":{"@type":"Answer","text":"A seven-day breathwork immersion at ASHA, our retreat and community centre in Tuscany, Italy. BreathCamps are open to everyone, whatever your experience. See the BreathCamp dates."}},{"@type":"Question","name":"Do I need experience to join a training?","acceptedAnswer":{"@type":"Answer","text":"No. Our trainings are designed for all levels, from complete newcomers to experienced practitioners, and meet you exactly where you are. Many students join purely for their own growth and healing."}},{"@type":"Question","name":"How do I become a certified breathwork facilitator?","acceptedAnswer":{"@type":"Answer","text":"Through the Alchemy of Breath Facilitator Training, a triple accredited certification you can walk two ways: the 8 month online training with weekly live calls, or the 4 month accelerated path that begins with 21 days live at ASHA in Tuscany."}}]}</script>
+<script>
+/* Homepage hero: the three-offer rotation shows during the extended Black Friday week (Tuesday, December 1 to
+   Sunday, December 6, 2026, visitor's own clock). Set before first paint; the hero script keeps it current.
+   Preview any moment with ?preview=2026-12-03T10:00 */
+(function(){var n=Date.now();try{var m=(new URLSearchParams(location.search).get('preview')||'').match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/);if(m)n=new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)).getTime();}catch(e){}
+  if(n>=new Date(2026,11,1).getTime()&&n<new Date(2026,11,7).getTime())document.documentElement.className+=' bfx-on';})();
+</script>
 </head>
 <body>
 
@@ -854,7 +981,63 @@ main p em,main li em{color:var(--gold-text)}
 
 <main id="main">
 
-<!-- HERO: BLACK FRIDAY WEEK (temporary, Nov 18 to Dec 1, 2026) -->
+<!-- HERO: THE THREE BLACK FRIDAY OFFERS IN ROTATION (temporary, shown Dec 1 to Dec 6, 2026 on the visitor's clock).
+     Outside that window html has no bfx-on class and the Black Friday week hero below shows instead. -->
+<section class="bfx" id="bfx" aria-labelledby="bfxTitle" aria-roledescription="carousel" data-auto="on">
+  <div class="bfx-bg" aria-hidden="true"></div>
+  <div class="bfx-in">
+    <div class="bfx-top">
+      <h1 class="bfx-label" id="bfxTitle"><i aria-hidden="true"></i><span class="lg">Black Friday, extended until Sunday</span><span class="sm">Black Friday &middot; until Sunday</span></h1>
+      <div class="bfx-count"><span class="bfx-count-lbl">Ends in</span><div class="bfx-clock" role="timer" aria-label="Time left until Sunday, December 6, midnight your time"><span><b data-x="d">0</b>d</span><span><b data-x="h">00</b>h</span><span><b data-x="m">00</b>m</span><span><b data-x="s">00</b>s</span></div></div>
+    </div>
+    <div class="bfx-stage" data-bfx-stage>
+      <article class="bfx-slide is-on" id="bfx-p1" role="tabpanel" aria-labelledby="bfx-t1">
+        <div class="bfx-copy">
+          <p class="bfx-tag">BreathCamp 2027 &middot; Tuscany</p>
+          <h2>Seven days to come home to <em>yourself</em></h2>
+          <p class="bfx-text">June 6 to 12 or July 11 to 17, 2027, at ASHA. Rest, breathe and reconnect, with three vegan meals a day.</p>
+          <p class="bfx-price"><small>From</small><s>&euro;2,061</s><b>&euro;1,752</b><span class="bfx-save">15% off every room</span></p>
+          <p class="bfx-extra">Save up to &euro;1,275, plus two bonus Quantum Shift recordings.</p>
+          <p class="bfx-acts"><a class="bfx-btn" href="/offer/breathcamp-2027-black-friday/">See the BreathCamp offer <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+        <figure class="bfx-media"><img src="https://alchemyofbreath.com/wp-content/uploads/Rectangle-106-900x600.jpg" alt="BreathCamp at ASHA in Tuscany" width="900" height="675" fetchpriority="high" decoding="async"><figcaption>ASHA &middot; Tuscany, Italy</figcaption></figure>
+      </article>
+      <article class="bfx-slide" id="bfx-p2" role="tabpanel" aria-labelledby="bfx-t2" aria-hidden="true" inert>
+        <div class="bfx-copy">
+          <p class="bfx-tag">Facilitator Training</p>
+          <h2>Learn to guide others with the <em>breath</em></h2>
+          <p class="bfx-text">A 400-hour, triple accredited certification. Train online from February 16, 2027, or in Tuscany from June 20 to July 10, 2027.</p>
+          <p class="bfx-price"><s>$7,200</s><b>$5,040</b><span class="bfx-save">Save $2,160 &middot; 30% off tuition</span></p>
+          <p class="bfx-extra">Pay in full, or hold the price with a deposit.</p>
+          <p class="bfx-acts"><a class="bfx-btn" href="/offer/facilitator-training-black-friday/">See the training offer <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+        <figure class="bfx-media"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://files.leadconnectorhq.com/file/69eb8254f42ae50232e46800/img-20210922-wa0002.jpg" alt="Alchemy of Breath facilitators together" width="900" height="675" loading="lazy" decoding="async"><figcaption>Online or live in Tuscany</figcaption></figure>
+      </article>
+      <article class="bfx-slide" id="bfx-p3" role="tabpanel" aria-labelledby="bfx-t3" aria-hidden="true" inert>
+        <div class="bfx-copy">
+          <p class="bfx-tag">The Inner Journey &middot; with Anthony</p>
+          <h2>Uncover the hidden <em>patterns</em> that keep repeating</h2>
+          <p class="bfx-text">A 15-week personal development course with Anthony Abbagnano, live online in a small group. Starts February 16, 2027.</p>
+          <p class="bfx-price"><s>$3,097</s><b>$2,633</b><span class="bfx-save">Save $464 &middot; 15% off</span></p>
+          <p class="bfx-extra">Your place in the February 2027 cohort.</p>
+          <p class="bfx-acts"><a class="bfx-btn" href="/offer/inner-journey-black-friday/">See the Inner Journey offer <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+        <figure class="bfx-media"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/5lz2Wm44CNDwLSZWgAPf/media/5f079a98-743b-4ae9-a49a-2306d51c3b6d.jpeg" alt="Anthony Abbagnano guiding a student through a breathwork session" width="900" height="675" loading="lazy" decoding="async"><figcaption>With Anthony Abbagnano</figcaption></figure>
+      </article>
+    </div>
+    <div class="bfx-nav">
+      <div class="bfx-tabs" role="tablist" aria-label="Black Friday offers">
+        <button class="bfx-tab" type="button" role="tab" id="bfx-t1" aria-controls="bfx-p1" aria-selected="true" tabindex="0"><span class="bfx-tab-k">01</span><span class="bfx-tab-n"><span class="lg">BreathCamp 2027</span><span class="sm">BreathCamp</span></span><span class="bfx-tab-p">Tuscany &middot; from &euro;1,752</span><span class="bfx-prog" aria-hidden="true"><span></span></span></button>
+        <button class="bfx-tab" type="button" role="tab" id="bfx-t2" aria-controls="bfx-p2" aria-selected="false" tabindex="-1"><span class="bfx-tab-k">02</span><span class="bfx-tab-n"><span class="lg">Facilitator Training</span><span class="sm">Training</span></span><span class="bfx-tab-p">$5,040 instead of $7,200</span><span class="bfx-prog" aria-hidden="true"><span></span></span></button>
+        <button class="bfx-tab" type="button" role="tab" id="bfx-t3" aria-controls="bfx-p3" aria-selected="false" tabindex="-1"><span class="bfx-tab-k">03</span><span class="bfx-tab-n"><span class="lg">Inner Journey</span><span class="sm">Inner Journey</span></span><span class="bfx-tab-p">$2,633 instead of $3,097</span><span class="bfx-prog" aria-hidden="true"><span></span></span></button>
+      </div>
+      <button class="bfx-toggle" type="button" data-bfx-toggle aria-label="Pause the rotation"><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+    </div>
+    <p class="bfx-foot"><span>Every offer closes at midnight your time on Sunday, December 6.</span><span><a href="/offer/black-friday-last-chance/">See all three offers</a> &middot; <a href="#programs">Explore our programs</a></span></p>
+  </div>
+</section>
+
+<!-- HERO: BLACK FRIDAY WEEK (temporary, Nov 18 to Dec 6, 2026) -->
 <section class="bfh" aria-labelledby="bfhTitle">
   <div class="bfh-bg" aria-hidden="true"><div class="bfh-orb o1"></div><div class="bfh-orb o2"></div><div class="bfh-orb o3"></div><div class="bfh-ff" data-bfh-ff="36"></div></div>
   <div class="bfh-in">
@@ -1691,6 +1874,76 @@ main p em,main li em{color:var(--gold-text)}
     for(var i=0;i<n;i++){var f=document.createElement('span'),m=60;f.style.left=r(0,100)+'%';f.style.top=r(0,100)+'%';
       var st={'--sz':r(2.5,6).toFixed(1)+'px','--dur':r(9,18).toFixed(1)+'s','--delay':(-r(0,18)).toFixed(1)+'s','--op':r(.5,1).toFixed(2),'--dx1':r(-m*2,m*2)+'px','--dy1':r(-m,m)+'px','--dx2':r(-m*2,m*2)+'px','--dy2':r(-m,m)+'px','--dx3':r(-m*2,m*2)+'px','--dy3':r(-m,m)+'px'};
       for(var k in st)f.style.setProperty(k,st[k]);box.appendChild(f);}});
+})();
+</script>
+<script>
+/* Homepage hero: the three Black Friday offers in rotation (extended week, Dec 1 to 6 on the visitor's clock).
+   The active tab's progress bar is the timer: when its fill animation ends, the next slide comes in.
+   Rotation pauses on hover, on keyboard focus, when the hero is off screen and when the tab is in the background.
+   Choosing a slide yourself stops the rotation; the pause/play button turns it back on. No rotation with reduced motion. */
+(function(){
+  var root=document.getElementById('bfx'); if(!root) return;
+  var html=document.documentElement, MS=7000;
+  var off=0;
+  try{ var pv=new URLSearchParams(location.search).get('preview'), pm=pv&&pv.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/);
+    if(pm) off=new Date(+pm[1],pm[2]-1,+pm[3],+(pm[4]||0),+(pm[5]||0)).getTime()-Date.now(); }catch(e){}
+  var LS=new Date(2026,11,1).getTime(), LE=new Date(2026,11,7).getTime();
+  var slides=[].slice.call(root.querySelectorAll('.bfx-slide')), tabs=[].slice.call(root.querySelectorAll('.bfx-tab')),
+      toggle=root.querySelector('[data-bfx-toggle]'), stage=root.querySelector('[data-bfx-stage]'), cur=0,
+      reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.style.setProperty('--bfx-ms',MS+'ms');
+
+  function setAuto(on){ root.setAttribute('data-auto',on?'on':'off'); if(toggle) toggle.setAttribute('aria-label',on?'Pause the rotation':'Play the rotation'); }
+  function go(k,byUser){
+    k=(k+slides.length)%slides.length;
+    if(byUser) setAuto(false);
+    if(k===cur) return;
+    cur=k;
+    slides.forEach(function(s,j){ var on=j===k; s.classList.toggle('is-on',on);
+      if(on){ s.removeAttribute('aria-hidden'); s.removeAttribute('inert'); } else { s.setAttribute('aria-hidden','true'); s.setAttribute('inert',''); } });
+    tabs.forEach(function(t,j){ var on=j===k; t.setAttribute('aria-selected',on?'true':'false'); t.setAttribute('tabindex',on?'0':'-1'); });
+  }
+  if(reduce) setAuto(false);
+
+  /* the progress bar of the active tab drives the rotation */
+  root.addEventListener('animationend',function(e){ if(e.animationName==='bfxFill'&&root.getAttribute('data-auto')==='on') go(cur+1,false); });
+
+  tabs.forEach(function(t,j){
+    t.addEventListener('click',function(){ go(j,true); });
+    t.addEventListener('keydown',function(e){
+      var k=e.key==='ArrowRight'?cur+1:(e.key==='ArrowLeft'?cur-1:(e.key==='Home'?0:(e.key==='End'?tabs.length-1:null)));
+      if(k===null) return; e.preventDefault(); go(k,true); tabs[cur].focus();
+    });
+  });
+  if(toggle) toggle.addEventListener('click',function(){ setAuto(root.getAttribute('data-auto')!=='on'); });
+
+  /* pause while someone is reading: hover, keyboard focus, off screen, background tab */
+  var why={};
+  function pause(k,v){ why[k]=v; var p=false; for(var x in why) if(why[x]) p=true; root.classList.toggle('is-paused',p); }
+  root.addEventListener('mouseenter',function(){ pause('hover',true); });
+  root.addEventListener('mouseleave',function(){ pause('hover',false); });
+  root.addEventListener('focusin',function(){ pause('focus',true); });
+  root.addEventListener('focusout',function(){ pause('focus',false); });
+  document.addEventListener('visibilitychange',function(){ pause('hidden',document.hidden); });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ pause('offscreen',!es[0].isIntersecting); },{threshold:.3}).observe(root);
+
+  /* swipe left or right on the slide */
+  var sx=null, sy=null;
+  stage.addEventListener('touchstart',function(e){ var t=e.touches[0]; sx=t.clientX; sy=t.clientY; },{passive:true});
+  stage.addEventListener('touchend',function(e){ if(sx===null) return; var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy; sx=null;
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.4) go(cur+(dx<0?1:-1),true); },{passive:true});
+
+  /* countdown to the end of Sunday, December 6, and the switch between this hero and the Black Friday week hero */
+  var X={}; root.querySelectorAll('[data-x]').forEach(function(el){ X[el.getAttribute('data-x')]=el; });
+  function pad(n){ return (n<10?'0':'')+n; }
+  function tick(){
+    var n=Date.now()+off, on=n>=LS&&n<LE;
+    if(html.classList.contains('bfx-on')!==on) html.classList.toggle('bfx-on',on);
+    var s=Math.max(0,Math.floor((LE-n)/1000));
+    X.d.textContent=Math.floor(s/86400); X.h.textContent=pad(Math.floor(s%86400/3600)); X.m.textContent=pad(Math.floor(s%3600/60)); X.s.textContent=pad(s%60);
+    if(n>=LE&&iv){ clearInterval(iv); iv=null; }
+  }
+  var iv=setInterval(tick,1000); tick();
 })();
 </script>
 </body>
