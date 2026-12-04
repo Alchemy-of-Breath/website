@@ -515,6 +515,50 @@ main .btn-primary{box-shadow:0 8px 24px rgba(214,166,82,.3)}
   .feat:hover,.next-card:hover{translate:none}
 }
 
+/* ---------- world clock globe ---------- */
+.bw-world{overflow:hidden;background:radial-gradient(ellipse at 76% 52%,#25494c 0%,transparent 56%),var(--deep);color:#e9e4d8;border-bottom:1px solid rgba(225,182,104,.3)}
+.world-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:48px;align-items:center}
+.world-head{grid-column:1;grid-row:1;align-self:end}
+.world-rest{grid-column:1;grid-row:2;align-self:start}
+.world-globe{grid-column:2;grid-row:1 / span 2;text-align:center}
+.bw-world .eyebrow{color:rgba(233,228,216,.72)}
+.bw-world h2{color:#fff}
+.bw-world h2 em{color:var(--gold)}
+.world-sub{margin-top:16px;max-width:30em;font-size:1rem;line-height:1.7;color:rgba(233,228,216,.84)}
+.world-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.world-tab{display:flex;flex-direction:column;gap:1px;padding:10px 22px 11px;border-radius:999px;border:1px solid rgba(225,182,104,.5);background:transparent;color:#e9e4d8;font-family:var(--sans);line-height:1.3;text-align:left;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.world-tab b{font-family:var(--serif);font-weight:400;font-size:1.05rem}
+.world-tab span{font-size:.72rem;font-weight:400;letter-spacing:.05em;opacity:.82}
+.world-tab:hover{border-color:var(--gold)}
+.world-tab[aria-pressed="true"]{background:var(--grad-gold);border-color:transparent;color:var(--ink)}
+.world-tab:focus-visible,.world-list button:focus-visible,.world-globe canvas:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.world-you{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:28px}
+.wy-k{width:100%;font-size:.7rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(233,228,216,.66)}
+.world-you b{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.2;color:var(--gold)}
+.wy-z{font-size:.8rem;color:rgba(233,228,216,.66)}
+.world-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px;margin-top:14px}
+.world-list button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 2px;background:none;border:0;border-bottom:1px solid rgba(233,228,216,.15);color:#e9e4d8;font-family:var(--sans);font-weight:300;font-size:.92rem;line-height:1.4;text-align:left;cursor:pointer;transition:color .25s}
+.world-list .wc-time{font-size:.86rem;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;color:rgba(233,228,216,.76);transition:color .25s}
+.world-list button:hover,.world-list button[aria-pressed="true"],.world-list button:hover .wc-time,.world-list button[aria-pressed="true"] .wc-time{color:var(--gold)}
+.world-rest .btn{margin-top:32px}
+.world-globe canvas{display:block;width:100%;max-width:620px;aspect-ratio:1;margin:0 auto;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.world-globe canvas.is-drag{cursor:grabbing}
+.world-hint{max-width:30em;margin:-22px auto 0;font-size:.76rem;line-height:1.6;color:rgba(233,228,216,.62)}
+@media(max-width:900px){
+  .world-grid{grid-template-columns:minmax(0,1fr)}
+  .world-head,.world-rest,.world-globe{grid-column:1;grid-row:auto}
+  .world-globe{margin:6px -18px 0}
+  .world-globe canvas{max-width:520px}
+  .world-rest{margin-top:26px}
+}
+@media(max-width:560px){
+  .world-tab{flex:1 1 0;padding:10px 16px 11px}
+  .world-list{column-gap:18px}
+  .world-list button{flex-direction:column;gap:1px;padding:9px 2px}
+  .world-hint{margin-top:-12px;padding:0 18px}
+  .world-rest .btn{width:100%;justify-content:center}
+}
+
 /* live mode: from 30 minutes before a Sunday session until it ends, the page opens straight into Zoom */
 [data-show][hidden]{display:none !important}
 .live-now{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;padding:8px 15px 8px 12px;border-radius:999px;background:#e9f5ee;border:1px solid #9fd1b2;color:#1f5e3b;font-size:12px;font-weight:500;letter-spacing:.03em;line-height:1.4}
@@ -1024,6 +1068,30 @@ main p em,main li em{color:var(--gold-text)}
     </div>
   </section>
 
+  <!-- WORLD CLOCK GLOBE: when each Sunday session begins around the world -->
+  <section class="bw-world" id="world" aria-labelledby="world-title">
+    <div class="wrap world-grid">
+      <div class="world-head">
+        <span class="eyebrow reveal">One breath, every time zone</span>
+        <h2 id="world-title" class="reveal d1">Wherever you are, <em>we breathe together</em></h2>
+        <p class="world-sub reveal d1">Both sessions go out live from London. Choose one to see when it begins where you are, and around the world.</p>
+        <div class="world-tabs reveal d2" role="group" aria-label="Choose a session">
+          <button class="world-tab" type="button" data-world-s="am" aria-pressed="true"><b>Morning session</b><span>9:30 AM London</span></button>
+          <button class="world-tab" type="button" data-world-s="pm" aria-pressed="false"><b>Evening session</b><span>5:00 PM London</span></button>
+        </div>
+        <p class="world-you reveal d2"><span class="wy-k">It begins for you on</span><b data-world-you>Sunday</b><span class="wy-z" data-world-zone></span></p>
+      </div>
+      <div class="world-globe reveal d1">
+        <canvas id="worldGlobe" width="620" height="620" role="img" aria-label="A turning globe of the world with twelve cities marked, each showing the local start time of the chosen session"></canvas>
+        <p class="world-hint">Gold shows where it is daytime as the session begins. Drag the globe to turn it.</p>
+      </div>
+      <div class="world-rest">
+        <ul class="world-list reveal" data-world-list></ul>
+        <a class="btn btn-primary" href="#register">Reserve your free spot <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- 30 MINUTES -->
   <section class="bw-thirty" id="thirty" aria-labelledby="thirty-title">
     <div class="wrap">
@@ -1519,6 +1587,236 @@ main p em,main li em{color:var(--gold-text)}
       navigator.clipboard.writeText(b.dataset.copy).then(function(){ b.textContent='Copied'; setTimeout(function(){ b.textContent='Copy'; },1800); },function(){});
     });
   });
+
+  /* world clock globe: a dotted globe that turns slowly and marks twelve cities with
+     the local start time of the chosen Sunday session. The land dots come from a
+     packed bit mask (Natural Earth 110m land sampled on a 1.5 degree grid), so
+     nothing is loaded from the network. Gold dots are in daylight when that session
+     begins. Tapping a city in the list turns the globe to it. */
+  (function(){
+    var cv=document.getElementById('worldGlobe'); if(!cv || !cv.getContext || !window.atob) return;
+    var ctx=cv.getContext('2d');
+    var LAND='AAAAAAAAACAAAMA/AAAA7oOAAADwPwQAAABA/wAAAgCACH4AEB4CAATAHwAEDwAAsBn8AID0PwEB0HT4+////3sAPnVg/AE40P//R/7//////0ABAAAA+P//////DwoIAAAA/f//////HxEAAAAAQPz/vzAcCHD//////z/8//9BgAEA5///////H/j+/4MDBAC8///////3AA7+/8AFAAB8//////+TAMDA/x/4AAAQjP//////wAAgAP//8AMAQCD//////wccAALA///9AwCggP//////H2AAAAD8/9//AAA8////////PzAAAADw/3//AQDA/f///////w8CAAAA/v//JwAAAP////////8XAAAAAPD//38GAAD+/////////wIAAAAA+P//PwwAAPz/////////AwAAAACA////HwAAAP8/ff7/////AAAAAACA////BQAAAP7+4P3/////RwAAAAAA+P//HwAAAPBxPnD8/////zAAAAAAAPD//x8AAADAB/Lc5/////8HAQAAAAAA/v//AwAAAPAgyP/z////vwIBAAAAAAD4//8PAAAAwAdI/p//////MRAAAAAAAAD///8BAAAAwHwA9///////MwwAAAAAAAD+//8DAAAAAP0Bof//////D3kAAAAAAACA//8fAAAAAOB/AOD//////w8aAAAAAAAAAP7/HwAAAADg/8fA//////9/EAAAAAAAAADA//8AAAAAAP7//f///////w8AAAAAAAAAAOB/RAAAAAAA/////fP/////HwAAAAAAAAAAYP8AAwAAAAD+///fP///////AAAAAAAAAAAA6A9AAAAAAMD////3H/7///8/AAAAAAAAAAAAyA8AAAAAAMD////PPwH///9/AQAAAAAAAAAAAD4AAAAAAAD+/////H/g////EwAAAAAAAAAAAIAPgAEAAADA////f/4f8P/+PwAAAAAAAAAAAADADwMDAAAAwP/////8H8B//AcAAAAAAAAAAAAAAD4HYAAAAAD/////4z8A/8CfAAAAAAAAAAAAAADAPwAAAAAA8P///3/+A+AH+AcIAAAAAAAAAAAAAEB+AAAAAAD8////Pz8A8AD4AwYAAAAAAAAAAAAAAH4AAAAAAP7///9/DwDgAPAHCAAAAAAAAAAAAAAA4AAAAAAA+P////8HAIADQB9AAAAAAAAAAAAAAAAAAw8AAADA/////x8DABwAckAFAAAAAAAAAAAAAAAw2A8AAAD4/////z8AgAEgBCQAAAAAAAAAAAAAAADQ/wcAAAD+/////wcAgAAIADgAAAAAAAAAAAAAAADg/wMAAAD//////wEAIAAEIAwAAAAAAAAAAAAAAAD4/w8AAAA//P//fwAAAEAGOAAAAAAAAAAAAAAAAAD8/w8AAAAA8P//HwAAAEADDgAAAAAAAAAAAAAAAAD+/wcAAAAA+P//BwAAAMCCDwAAAAAAAAAAAAAAAAD//wcAAAAA+P//AwAAAIDD5wQAAAAAAAAAAAAAAID//z8AAAAA+P//AQAAAADDRzQAAAAAAAAAAAAAAID//38AAAAA+P//AAAAAADHN2ADAAAAAAAAAAAAAID///8HAAAA8P9/AAAAAAAHIOAPAAAAAAAAAAAAAMD///8PAAAA+P8fAAAAAAACAIAPAAAAAAAAAAAAAOD///8HAAAA/P8PAAAAAAALAMAHAgAAAAAAAAAAAPD///8BAAAA/v8DAAAAAAAOAHgCAgAAAAAAAAAAAPz//z8AAADA//8AAAAAAACQAIAAAAAAAAAAAAAAgP///wEAAAD8/w8AAAAAAAAAQAAAAAAAAAAAAAAA/P//BwAAAPD/PwAAAAAAAAAeAQAAAAAAAAAAAADw//8PAAAA4P//MAAAAAAAgB4GAAAAAAAAAAAAAMD//x8AAADg/38YAAAAAADgHwcAAAAAAAAAAAAAwP//BwAAAPj/jwcAAAAAAP7vAAAAAAAAAAAAAAD4/38AAACA/z84AAAAAADw/w8AAAAAAAAAAAAAwP//AAAAAPx/4AAAAAAA8P8/AAEAAAAAAAAAAMD//wAAAAD8f3AAAAAAAP7/PwABAAAAAAAAAADw/w8AAAAA/x8cAAAAAOD//w8AAAAAAAAAAAAA/z8AAAAA8P/AAAAAAAD//38AAAAAAAAAAAAA/n8AAAAA8H8AAAAAAID//38AAAAAAAAAAACA/w8AAAAA/A8AAAAAAPD//wcAAAAAAAAAAAD8fwAAAADgPwAAAAAAwP//HwAAAAAAAAAAAPw/AAAAAOAPAAAAAADg//8HAAAAAAAAAACA/wMAAAAA/AAAAAAAAH74PwAAAAAAAAAAAP4HAAAAAHgAAAAAAAA+0B8AAAAAAAAAAAD/AAAAAAAAAAAAAAAAAPwBIAAAAAAAAAD8BwAAAAAAAAAAAAAAAPABAAAAAAAAAAD+AQAAAAAAAAAAAAAAAAoADAAAAAAAAPADAAAAAAAAAAAAAAAAAAAIAAAAAAAAeAAAAAAAAAAAAAAAAAADwAAAAAAAAMAHAAAAAAAAAAAAAAAAAmAAAAAAAADwAQAAAAAAAAAAAAAAAAADAAAAAACAAwAAAAAAAAAAAAAAAIABAAAAAADgAQAAAAAAAAAAAAAAAAAAAAAAAMABAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAABwBAAAAAAAAAAAAAAAAAAAAAMABAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAQAAgAHQvAAAAAAAAAAAf/7/AwAAABgAAPjn//8AAAAwAPL/+///AAACAfj///9/AJA/gP////+A/w/w////A/8P+P////B/6P//f+Df/P//8N///8P//38CAAAAAAAA';
+    var CITIES=[
+      ['Los Angeles','America/Los_Angeles',34.05,-118.24],
+      ['New York','America/New_York',40.71,-74.01],
+      ['São Paulo','America/Sao_Paulo',-23.55,-46.63],
+      ['London','Europe/London',51.51,-0.13],
+      ['Rome','Europe/Rome',41.9,12.5],
+      ['Cape Town','Africa/Johannesburg',-33.92,18.42],
+      ['Dubai','Asia/Dubai',25.2,55.27],
+      ['Mumbai','Asia/Kolkata',19.08,72.88],
+      ['Bali','Asia/Makassar',-8.65,115.22],
+      ['Tokyo','Asia/Tokyo',35.68,139.69],
+      ['Sydney','Australia/Sydney',-33.87,151.21],
+      ['Auckland','Pacific/Auckland',-36.85,174.76]
+    ].map(function(c){ return {name:c[0],tz:c[1],lat:c[2],lon:c[3],v:null,t:'',btn:null,time:null}; });
+    var D=Math.PI/180, ROWS=120, TAU=Math.PI*2;
+    function vec(lat,lon){ var c=Math.cos(lat*D); return [c*Math.sin(lon*D),Math.sin(lat*D),c*Math.cos(lon*D)]; }
+
+    /* unpack the land mask into unit vectors */
+    var bin=atob(LAND), tmp=[], k=0, i, j;
+    for(i=0;i<ROWS;i++){
+      var lat=90-(i+.5)*180/ROWS, n=Math.max(1,Math.round(2*ROWS*Math.cos(lat*D)));
+      for(j=0;j<n;j++,k++){ if(bin.charCodeAt(k>>3)>>(k&7)&1) tmp.push(vec(lat,-180+(j+.5)*360/n)); }
+    }
+    var N=tmp.length, px=new Float32Array(N), py=new Float32Array(N), pz=new Float32Array(N), lit=new Uint8Array(N);
+    for(i=0;i<N;i++){ px[i]=tmp[i][0]; py[i]=tmp[i][1]; pz[i]=tmp[i][2]; }
+    CITIES.forEach(function(c){ c.v=vec(c.lat,c.lon); });
+
+    var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var session='am', starts={am:null,pm:null}, active=-1;
+    var lon0=0, tilt=16, target=null, hold=0, drag=null, dpr=1, size=0;
+
+    /* where the sun is overhead at a given moment (good to a degree or two) */
+    function sunVec(ms){
+      var d=new Date(ms), day=(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(d.getUTCFullYear(),0,0))/864e5;
+      return vec(-23.44*Math.cos(TAU*(day+10)/365),(12-(d.getUTCHours()+d.getUTCMinutes()/60))*15);
+    }
+    function fmt(ms,tz,long){
+      try{ return new Intl.DateTimeFormat(undefined,{weekday:long?'long':'short',hour:'numeric',minute:'2-digit',timeZone:tz}).format(ms); }
+      catch(e){ return ''; }
+    }
+    var youEl=document.querySelector('[data-world-you]'), zoneEl=document.querySelector('[data-world-zone]'),
+        listEl=document.querySelector('[data-world-list]'), tabs=[].slice.call(document.querySelectorAll('[data-world-s]'));
+
+    function refresh(){
+      var now=Date.now(), am=nextSession(9,30,now), pm=nextSession(17,0,now);
+      if(am===starts.am && pm===starts.pm && refresh.s===session) return false;
+      starts.am=am; starts.pm=pm; refresh.s=session;
+      var ms=starts[session]; if(ms==null) return false;
+      CITIES.forEach(function(c){ c.t=fmt(ms,c.tz,false); if(c.time) c.time.textContent=c.t; });
+      if(youEl) youEl.textContent=fmt(ms,undefined,true);
+      if(zoneEl){
+        var z='', nm='';
+        try{
+          z=new Intl.DateTimeFormat(undefined,{timeZoneName:'short'}).formatToParts(ms).filter(function(p){ return p.type==='timeZoneName'; })[0].value;
+          nm=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').split('/').pop().replace(/_/g,' ');
+        }catch(e){}
+        zoneEl.textContent=z+(nm && nm!==z?' · '+nm+' time':'');
+      }
+      var s=sunVec(ms);
+      for(var q=0;q<N;q++){ var dt=px[q]*s[0]+py[q]*s[1]+pz[q]*s[2]; lit[q]=dt>.1?2:dt>-.1?1:0; }
+      return true;
+    }
+
+    /* the city list */
+    if(listEl){
+      CITIES.forEach(function(c,idx){
+        var li=document.createElement('li'), b=document.createElement('button'), nm=document.createElement('span'), tm=document.createElement('span');
+        b.type='button'; b.setAttribute('aria-pressed','false'); nm.textContent=c.name; tm.className='wc-time';
+        b.appendChild(nm); b.appendChild(tm); li.appendChild(b); listEl.appendChild(li);
+        c.btn=b; c.time=tm;
+        b.addEventListener('click',function(){ pick(idx,true); });
+      });
+    }
+    function pick(idx,turn){
+      active=idx;
+      CITIES.forEach(function(c,q){ if(c.btn) c.btn.setAttribute('aria-pressed',q===idx?'true':'false'); });
+      if(turn && idx>=0){
+        var c=CITIES[idx], tl=Math.max(-22,Math.min(26,c.lat*.55));
+        if(reduce){ lon0=c.lon; tilt=tl; target=null; } else target={lon:c.lon,tilt:tl};
+      }
+      render();
+    }
+    tabs.forEach(function(b){
+      b.addEventListener('click',function(){
+        session=b.getAttribute('data-world-s');
+        tabs.forEach(function(o){ o.setAttribute('aria-pressed',o===b?'true':'false'); });
+        refresh(); render();
+      });
+    });
+
+    function resize(){
+      var w=cv.clientWidth; if(!w) return;
+      dpr=Math.min(2,window.devicePixelRatio||1);
+      var px2=Math.round(w*dpr);
+      if(px2!==size){ size=px2; cv.width=cv.height=px2; }
+    }
+
+    function draw(){
+      if(!size) resize(); if(!size) return;
+      var w=size, R=w*.41, cx=w/2, cy=w/2, small=w/dpr<420;
+      var sl=Math.sin(lon0*D), cl=Math.cos(lon0*D), st=Math.sin(tilt*D), ct=Math.cos(tilt*D);
+      ctx.clearRect(0,0,w,w);
+
+      /* the sphere */
+      var g=ctx.createRadialGradient(cx-R*.32,cy-R*.36,R*.08,cx,cy,R);
+      g.addColorStop(0,'#17393c'); g.addColorStop(1,'#0b1e20');
+      ctx.beginPath(); ctx.arc(cx,cy,R,0,TAU); ctx.fillStyle=g; ctx.fill();
+
+      /* land dots, in three passes: night, twilight, day */
+      var base=Math.max(.7,Math.min(1.3,R/dpr*.0044))*dpr, COL=['rgba(150,190,192,.62)','rgba(206,184,134,.85)','#f0cd8e'];
+      for(var b=0;b<3;b++){
+        ctx.beginPath();
+        for(var q=0;q<N;q++){
+          if(lit[q]!==b) continue;
+          var x=px[q]*cl-pz[q]*sl, z1=pz[q]*cl+px[q]*sl, z=py[q]*st+z1*ct;
+          if(z<=.02) continue;
+          var y=py[q]*ct-z1*st, sx=cx+R*x, sy=cy-R*y, r=base*(.55+.45*z);
+          ctx.moveTo(sx+r,sy); ctx.arc(sx,sy,r,0,TAU);
+        }
+        ctx.fillStyle=COL[b]; ctx.fill();
+      }
+
+      /* soft shading towards the edge, then the rim */
+      var v=ctx.createRadialGradient(cx,cy,R*.6,cx,cy,R);
+      v.addColorStop(0,'rgba(11,30,32,0)'); v.addColorStop(1,'rgba(11,30,32,.72)');
+      ctx.beginPath(); ctx.arc(cx,cy,R,0,TAU); ctx.fillStyle=v; ctx.fill();
+      ctx.lineWidth=dpr; ctx.strokeStyle='rgba(225,182,104,.34)'; ctx.stroke();
+
+      /* city markers, then labels placed so they never cover one another */
+      var pulse=reduce?0:(Date.now()%2200)/2200, f1=(small?12:13.5)*dpr, f2=(small?10.5:11.5)*dpr, labels=[];
+      CITIES.forEach(function(c,idx){
+        var x=c.v[0]*cl-c.v[2]*sl, z1=c.v[2]*cl+c.v[0]*sl, z=c.v[1]*st+z1*ct;
+        if(z<=.04) return;
+        var y=c.v[1]*ct-z1*st, sx=cx+R*x, sy=cy-R*y, on=idx===active;
+        ctx.globalAlpha=Math.min(1,(z-.04)/.3);
+        if(on){
+          ctx.beginPath(); ctx.arc(sx,sy,(6+10*pulse)*dpr,0,TAU);
+          ctx.strokeStyle='rgba(240,205,142,'+(.75*(1-pulse)).toFixed(3)+')'; ctx.lineWidth=1.2*dpr; ctx.stroke();
+        }
+        ctx.beginPath(); ctx.arc(sx,sy,(on?6:5)*dpr,0,TAU); ctx.strokeStyle=on?'#f0cd8e':'rgba(240,205,142,.7)'; ctx.lineWidth=1.2*dpr; ctx.stroke();
+        ctx.beginPath(); ctx.arc(sx,sy,(on?2.8:2.2)*dpr,0,TAU); ctx.fillStyle='#fff6e2'; ctx.fill();
+        /* every city is labelled on a wide globe, only the chosen one on a small globe */
+        var la=on?Math.min(1,(z-.04)/.12):Math.min(1,(z-.22)/.3);
+        if(la>0 && (on || !small)) labels.push({c:c,sx:sx,sy:sy,x:x,z:z,on:on,a:la});
+      });
+      ctx.globalAlpha=1; ctx.textBaseline='middle'; ctx.textAlign='left';
+      labels.sort(function(p,q){ return (q.on-p.on) || (q.z-p.z); });
+      var placed=[], gap=12*dpr, edge=4*dpr, bh=(small?36:40)*dpr, rr=7*dpr;
+      labels.forEach(function(L){
+        ctx.font='400 '+f1+'px Marcellus, Georgia, serif'; var w1=ctx.measureText(L.c.name).width;
+        ctx.font='400 '+f2+'px Roboto, Arial, sans-serif'; var w2=ctx.measureText(L.c.t).width;
+        var bw=Math.max(w1,w2)+18*dpr;
+        var right=[L.sx+gap,L.sy-bh/2], left=[L.sx-gap-bw,L.sy-bh/2], above=[L.sx-bw/2,L.sy-gap-bh], below=[L.sx-bw/2,L.sy+gap];
+        var tries=L.x>.38?[left,right,above,below]:[right,left,below,above], spot=null;
+        for(var t=0;t<tries.length && !spot;t++){
+          var bx=Math.max(edge,Math.min(w-edge-bw,tries[t][0])), by=Math.max(edge,Math.min(w-edge-bh,tries[t][1])), clear=true;
+          for(var u=0;u<placed.length;u++){ var o=placed[u]; if(bx<o[0]+o[2]+edge && bx+bw+edge>o[0] && by<o[1]+o[3]+edge && by+bh+edge>o[1]){ clear=false; break; } }
+          if(clear) spot=[bx,by,bw,bh];
+        }
+        if(!spot) return;
+        placed.push(spot);
+        var X=spot[0], Y=spot[1];
+        ctx.globalAlpha=L.a;
+        ctx.beginPath();
+        ctx.moveTo(X+rr,Y); ctx.arcTo(X+bw,Y,X+bw,Y+bh,rr); ctx.arcTo(X+bw,Y+bh,X,Y+bh,rr); ctx.arcTo(X,Y+bh,X,Y,rr); ctx.arcTo(X,Y,X+bw,Y,rr); ctx.closePath();
+        ctx.fillStyle=L.on?'rgba(9,24,26,.92)':'rgba(9,24,26,.78)'; ctx.fill();
+        if(L.on){ ctx.strokeStyle='rgba(240,205,142,.55)'; ctx.lineWidth=dpr; ctx.stroke(); }
+        ctx.font='400 '+f1+'px Marcellus, Georgia, serif'; ctx.fillStyle='#ffffff'; ctx.fillText(L.c.name,X+9*dpr,Y+bh*.31);
+        ctx.font='400 '+f2+'px Roboto, Arial, sans-serif'; ctx.fillStyle='#f0cd8e'; ctx.fillText(L.c.t,X+9*dpr,Y+bh*.71);
+      });
+      ctx.globalAlpha=1;
+    }
+
+    /* motion: turns west to east like the Earth; eases to a chosen city, rests, then carries on */
+    var running=false, raf=0, last=0;
+    function step(dt){
+      if(drag) return;
+      if(target){
+        var dl=((target.lon-lon0)%360+540)%360-180, e=Math.min(1,dt*.005);
+        lon0+=dl*e; tilt+=(target.tilt-tilt)*e;
+        if(Math.abs(dl)<.08){ lon0=target.lon; target=null; hold=Date.now()+6000; }
+      }else if(Date.now()>hold){ lon0-=dt*.004; tilt+=(16-tilt)*Math.min(1,dt*.0006); }
+    }
+    function frame(t){ raf=0; if(!running) return; var dt=last?Math.min(64,t-last):16; last=t; step(dt); draw(); raf=requestAnimationFrame(frame); }
+    function play(){ if(running || reduce || document.hidden) return; running=true; last=0; raf=requestAnimationFrame(frame); }
+    function pause(){ running=false; if(raf){ cancelAnimationFrame(raf); raf=0; } }
+    function render(){ if(!running) draw(); }
+
+    /* drag to turn (sideways only, so the page still scrolls up and down under a finger) */
+    cv.addEventListener('pointerdown',function(e){
+      drag={x:e.clientX,lon:lon0}; target=null; cv.classList.add('is-drag');
+      try{ cv.setPointerCapture(e.pointerId); }catch(x){}
+    });
+    cv.addEventListener('pointermove',function(e){
+      if(!drag) return;
+      lon0=drag.lon-(e.clientX-drag.x)/(cv.clientWidth*.41)*57.3; render();
+    });
+    function drop(){ if(!drag) return; drag=null; hold=Date.now()+3500; cv.classList.remove('is-drag'); }
+    cv.addEventListener('pointerup',drop); cv.addEventListener('pointercancel',drop);
+
+    /* start facing the visitor: the listed city in their own time zone, or else their rough longitude */
+    refresh();
+    var ms0=starts.am, soon=(starts.pm!=null && (starts.am==null || starts.pm<starts.am))?'pm':'am';
+    if(soon==='pm'){ session='pm'; tabs.forEach(function(o){ o.setAttribute('aria-pressed',o.getAttribute('data-world-s')==='pm'?'true':'false'); }); refresh(); }
+    var mine=-1, myTz=''; try{ myTz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
+    var local=fmt(starts[session],undefined,false);
+    CITIES.forEach(function(c,idx){ if(c.tz===myTz) mine=idx; });
+    if(mine<0) CITIES.forEach(function(c,idx){ if(mine<0 && c.t && c.t===local && Math.abs(c.lon+new Date().getTimezoneOffset()/4)<30) mine=idx; });
+    if(mine>=0){ lon0=CITIES[mine].lon; tilt=Math.max(-22,Math.min(26,CITIES[mine].lat*.55)); hold=Date.now()+4000; pick(mine,false); }
+    else lon0=-new Date().getTimezoneOffset()/4;
+
+    resize(); draw();
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+    window.addEventListener('resize',function(){ resize(); render(); });
+    setInterval(function(){ if(refresh()) render(); },60000);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ resize(); play(); } else pause(); }); },{rootMargin:'120px 0px'}).observe(cv);
+    }else play();
+    document.addEventListener('visibilitychange',function(){ if(document.hidden) pause(); else { var r=cv.getBoundingClientRect(); if(r.bottom>0 && r.top<window.innerHeight) play(); } });
+  })();
 
   /* hero film: plays muted inside the arch; "Watch with sound" opens the full
      16:9 frame from the start, after that the button toggles sound */
