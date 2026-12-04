@@ -708,6 +708,19 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
   .jx-nav{width:40px;height:40px}
   .jx-body h3{font-size:1.24rem}
 }
+
+/* Hero cohort line + live tuition tiers */
+.hero-cohort{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:22px auto 0;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(0,165,178,.28);box-shadow:0 10px 30px rgba(0,165,178,.08);font-size:.86rem;color:#4a4547;letter-spacing:.01em}
+.hero-cohort strong{font-weight:500;color:var(--ink)}
+.hero-cohort .hc-tier{color:var(--gold-deep)}
+.hero-cohort .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:coPulse 2.4s ease-out infinite;flex:none}
+.en-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:coPulse 2.4s ease-out infinite;flex:none}
+.en-card.en-offer{background:radial-gradient(120% 140% at 100% 0%,rgba(225,182,104,.2),rgba(225,182,104,0) 60%),#fff;border-color:rgba(214,166,82,.5)}
+.price-card .price-was{font-size:1.5rem;color:var(--slate);text-decoration:line-through;text-decoration-color:rgba(91,120,137,.55);margin-right:14px;vertical-align:.55em}
+.eb-note [data-tier="note"]{display:block}
+@media(max-width:560px){.hero-cohort{border-radius:16px;font-size:.82rem;padding:10px 16px}.hero-cohort .hc-tier{flex-basis:100%;text-align:center}.hero-cohort .hc-sep{display:none}}
+@media(max-width:760px){.jx-stage{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}}
+@media(prefers-reduced-motion:reduce){.hero-cohort .dot,.en-tag .dot{animation:none}}
 </style>
 </head>
 <body>
@@ -760,7 +773,7 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
         <a class="btn btn-primary" href="#book">Book a call with a Success Advisor <span class="arr">&rarr;</span></a>
         <a class="btn btn-ghost" href="#details">Send me the details</a>
       </div>
-      <p class="cta-note reveal d3">The call is free and carries no obligation.</p>
+      <p class="hero-cohort reveal d3"><span class="dot" aria-hidden="true"></span>Next cohort begins <strong>February 16, 2027</strong><span class="hc-tier" data-tier="hero"><span class="hc-sep">&middot; </span>Super Early Bird tuition until December 29</span></p>
     </div>
     <div class="video-stage">
     <div class="video-frame reveal d2">
@@ -848,7 +861,7 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
           <tr><th scope="row">Your own work</th><td data-l="8 months online">The Inner Journey: seven chapters of self-discovery, walked before you guide anyone else</td><td data-l="7 days in Tuscany">Deepen your personal development directly with your trainers, Amy and Anthony</td></tr>
           <tr><th scope="row">Practice</th><td data-l="8 months online">An extensive workbook, case studies and practice, with feedback on the live calls</td><td data-l="7 days in Tuscany">Facilitate and lead sessions in person, both 1:1 and in groups, with feedback from your trainers</td></tr>
           <tr><th scope="row">Community</th><td data-l="8 months online">One year of free access to the I Am Alchemy facilitator platform</td><td data-l="7 days in Tuscany">Lots of space for community, rest, integration and fun as you reach the end of your training</td></tr>
-          <tr><th scope="row">Investment</th><td data-l="8 months online"><span class="price">$7,200</span>Standard tuition. Early bird tuition and partial scholarships are available each cohort.</td><td data-l="7 days in Tuscany"><span class="price">&euro;1,649 to &euro;3,995</span>2027 student pricing, per person, depending on your room, from bringing your own tent to a private cottage. Meals included. Booked separately from tuition.</td></tr>
+          <tr><th scope="row">Investment</th><td data-l="8 months online"><span class="price" data-tier="cmp-price">$5,900</span><span data-tier="cmp-line">Super Early Bird tuition until December 29, reduced from $7,200.</span> Payment plans and partial scholarships are available.</td><td data-l="7 days in Tuscany"><span class="price">&euro;1,649 to &euro;3,995</span>2027 student pricing, per person, depending on your room, from bringing your own tent to a private cottage. Meals included. Booked separately from tuition.</td></tr>
           <tr><td colspan="3" class="span"><strong>You earn the Alchemy of Breath Facilitator Certification</strong>Qualified to facilitate online and in person. 400 hours, accredited by FHT and AADP, with the practitioner program accredited by GPBA.</td></tr>
         </tbody>
       </table>
@@ -911,14 +924,14 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
       <span class="en-lbl">Currently enrolling</span>
       <div class="en-cards">
         <div class="en-card now">
-          <span class="en-tag"><span class="dot"></span>Last few places</span>
-          <strong>Thursday, November 19, 2026</strong>
-          <p>Live calls on Thursdays. Ask your Success Advisor for class times.</p>
-        </div>
-        <div class="en-card">
-          <span class="en-tag next">Next cohort</span>
+          <span class="en-tag"><span class="dot"></span>Now enrolling</span>
           <strong>Tuesday, February 16, 2027</strong>
           <p>Live calls on Tuesdays: 7:00 pm EST, which also suits Australia, or 5:30 pm UK time.</p>
+        </div>
+        <div class="en-card en-offer" data-tier="card">
+          <span class="en-tag next" data-tier="card-tag">Super Early Bird</span>
+          <strong data-tier="card-line">$5,900 until December 29</strong>
+          <p>Reduced from $7,200 standard tuition. Payment plans available.</p>
         </div>
       </div>
     </div>
@@ -926,9 +939,9 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
       <div class="price-card reveal">
         <span class="lbl">8 month comprehensive training</span>
         <h3>Eight months online, live on Zoom</h3>
-        <div class="amt"><sup>$</sup>7,200</div>
-        <div class="eb-note"><strong>Early bird tuition available</strong>Reach out to your Success Advisor for the latest rates.</div>
-        <p class="small">Standard tuition for the online training. Partial scholarships are awarded each cohort, based on need and commitment to the work.</p>
+        <div class="amt" data-tier="amt"><span class="price-was">$7,200</span><sup>$</sup>5,900</div>
+        <div class="eb-note" data-tier="flag-wrap"><strong data-tier="flag">Super Early Bird &middot; Ends December 29</strong><span data-tier="note">Tuition for the February 16, 2027 cohort, reduced from $7,200. Payment plans available.</span></div>
+        <p class="small">Partial scholarships are awarded each cohort, based on need and commitment to the work.</p>
         <ul>
           <li><span class="tick"></span>400 hour, triple accredited certification</li>
           <li><span class="tick"></span>Weekly live Zoom calls with Master Trainers</li>
@@ -1382,7 +1395,7 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
     </div>
     <div class="cal-card reveal" id="book">
       <h3>Pick a time for your call</h3>
-      <p class="sub">Free, about 45 minutes, and no obligation.</p>
+      <p class="sub">Free, about 45 minutes, with a Success Advisor.</p>
       <iframe src="https://link.alchemyofbreath.com/widget/booking/dgEobqDTFs9zKBhq7G6j" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="qBb5DtEhbVvJNM1Mp6IX_1794404298870" title="Book a call with a Success Advisor"></iframe>
       <script src="https://link.alchemyofbreath.com/js/form_embed.js" type="text/javascript"></script>
     </div>
@@ -1443,13 +1456,13 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
       <details class="reveal"><summary>Do I need prior breathwork experience?<span class="pl">+</span></summary><div class="faq-a">No. The training is designed for every level of experience. An introductory module guides you through the foundations of breathwork. What matters most is your willingness to do your own inner work.</div></details>
       <details class="reveal"><summary>What is Conscious Connected Breathwork?<span class="pl">+</span></summary><div class="faq-a">A technique where the inhale and exhale flow without pauses, often with specially curated music. It calms the nervous system, supports the parasympathetic response, and helps release held emotion and limiting beliefs.</div></details>
       <details class="reveal"><summary>What certification will I receive, and what can I offer with it?<span class="pl">+</span></summary><div class="faq-a">You receive the Alchemy of Breath Facilitator Certification. It prepares you to facilitate 1:1 sessions, group workshops and breath journeys in a safe, trauma informed way, both online and in person. Breathwork facilitation is not a licensed profession, and the certification is not a medical credential.</div></details>
-      <details class="reveal"><summary>How much does the training cost?<span class="pl">+</span></summary><div class="faq-a">Standard tuition for the 8 month online training is $7,200. Early bird tuition is available, so reach out to your Success Advisor for the latest rates. Partial scholarships are also available each cohort. The graduation BreathCamp at ASHA is booked separately. In 2027, student pricing runs from &euro;1,649 to &euro;3,995 per person, depending on your room, from bringing your own tent to a private cottage, with meals included. These rates are for Facilitator Training students only.</div></details>
-      <details class="reveal"><summary>When does the next cohort begin?<span class="pl">+</span></summary><div class="faq-a">We are enrolling the last few places for the cohort that begins on Thursday, November 19, 2026. The cohort after that begins on Tuesday, February 16, 2027, with two class times to choose from: 7:00 pm EST for the US, which also suits Australia, and 5:30 pm UK time. Your Success Advisor can help you choose the one that fits your life.</div></details>
+      <details class="reveal"><summary>How much does the training cost?<span class="pl">+</span></summary><div class="faq-a">Standard tuition for the 8 month online training is $7,200. <span data-tier="faq">For the February 16, 2027 cohort, Super Early Bird tuition is $5,900 until December 29, 2026.</span> Payment plans are available. Partial scholarships are also available each cohort. The graduation BreathCamp at ASHA is booked separately. In 2027, student pricing runs from &euro;1,649 to &euro;3,995 per person, depending on your room, from bringing your own tent to a private cottage, with meals included. These rates are for Facilitator Training students only.</div></details>
+      <details class="reveal"><summary>When does the next cohort begin?<span class="pl">+</span></summary><div class="faq-a">The next cohort begins on Tuesday, February 16, 2027, with two class times to choose from: 7:00 pm EST for the US, which also suits Australia, and 5:30 pm UK time. Your Success Advisor can help you choose the one that fits your life.</div></details>
       <details class="reveal"><summary>Are scholarships available?<span class="pl">+</span></summary><div class="faq-a">Yes. A limited number of partial scholarships are awarded each cohort, based on financial need and commitment to the work. Ask your Success Advisor about applying.</div></details>
       <details class="reveal"><summary>How much time will I need each week?<span class="pl">+</span></summary><div class="faq-a">Plan for one live Zoom call each week, plus time for the video modules, your own practice and your case studies. Your Success Advisor can help you see how it fits around your life and work.</div></details>
       <details class="reveal"><summary>Is this only for people who want to become facilitators?<span class="pl">+</span></summary><div class="faq-a">Not at all. Many people join for personal growth and healing. Others add breathwork to coaching, therapy, bodywork, yoga or wellness work they already do.</div></details>
       <details class="reveal"><summary>I am already a practitioner. How does this help my work?<span class="pl">+</span></summary><div class="faq-a">Breathwork offers a direct way to help clients release stored emotion and regulate their nervous system. Graduates often deepen their existing sessions and expand into workshops, private breath sessions and retreats.</div></details>
-      <details class="reveal"><summary>What happens on the Success Advisor call?<span class="pl">+</span></summary><div class="faq-a">A free, 45 minute call. Your advisor answers your questions, talks with you about where you are, and helps you decide whether the training is the right fit. There is no obligation to enroll.</div></details>
+      <details class="reveal"><summary>What happens on the Success Advisor call?<span class="pl">+</span></summary><div class="faq-a">A free, 45 minute call. Your advisor answers your questions, talks with you about where you are, and helps you decide whether the training is the right fit.</div></details>
     </div>
   </div>
 </section>
@@ -1722,6 +1735,40 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
       else img.style.display='none';
     });
   });
+})();
+</script>
+<script>
+/* T35 tuition schedule (cohort starts February 16, 2027), same dates as /facilitator-training/.
+   Each tier ends at 11:59 PM UK time on its last day (midnight UTC). Test a date with ?preview=2027-01-05 */
+(function(){
+  var TIERS=[
+    {name:'Super Early Bird',price:'5,900',next:'2026-12-30T00:00:00Z',ends:'December 29, 2026',short:'December 29'},
+    {name:'Early Bird',      price:'6,400',next:'2027-01-11T00:00:00Z',ends:'January 10, 2027', short:'January 10'},
+    {name:'Last Minute',     price:'6,800',next:'2027-02-03T00:00:00Z',ends:'February 2, 2027', short:'February 2'}
+  ];
+  var q=/[?&]preview=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+  var now=q?Date.parse(q[1]+'T12:00:00Z'):Date.now(), t=null;
+  for(var i=0;i<TIERS.length;i++){ if(now<Date.parse(TIERS[i].next)){ t=TIERS[i]; break; } }
+  function each(k,f){ document.querySelectorAll('[data-tier="'+k+'"]').forEach(f); }
+  if(t){
+    each('hero',function(e){ e.innerHTML='<span class="hc-sep">&middot; </span>'+t.name+' tuition until '+t.short; });
+    each('card-tag',function(e){ e.textContent=t.name; });
+    each('card-line',function(e){ e.textContent='$'+t.price+' until '+t.short; });
+    each('amt',function(e){ e.innerHTML='<span class="price-was">$7,200</span><sup>$</sup>'+t.price; });
+    each('flag',function(e){ e.innerHTML=t.name+' &middot; Ends '+t.short; });
+    each('note',function(e){ e.textContent='Tuition for the February 16, 2027 cohort, reduced from $7,200. Payment plans available.'; });
+    each('cmp-price',function(e){ e.textContent='$'+t.price; });
+    each('cmp-line',function(e){ e.textContent=t.name+' tuition until '+t.short+', reduced from $7,200.'; });
+    each('faq',function(e){ e.textContent='For the February 16, 2027 cohort, '+t.name+' tuition is $'+t.price+' until '+t.ends+'.'; });
+  } else {
+    each('hero',function(e){ e.remove(); });
+    each('card',function(e){ e.remove(); });
+    each('amt',function(e){ e.innerHTML='<sup>$</sup>7,200'; });
+    each('flag-wrap',function(e){ e.remove(); });
+    each('cmp-price',function(e){ e.textContent='$7,200'; });
+    each('cmp-line',function(e){ e.textContent='Tuition for the February 16, 2027 cohort.'; });
+    each('faq',function(e){ e.remove(); });
+  }
 })();
 </script>
 </body>
