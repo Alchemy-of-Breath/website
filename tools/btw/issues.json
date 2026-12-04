@@ -168,5 +168,18 @@
     "pm_role": "longtime Alchemy of Breath graduate",
     "closing": "Come a little closer.",
     "letter": "2026-48.html"
+  },
+  {
+    "date": "2026-12-06",
+    "title": "You’ve Survived. Now What?",
+    "title_html": "You&rsquo;ve Survived. <em>Now&nbsp;What?</em>",
+    "description": "You’ve survived. Now what? Breathe The World with Amy Rachelle, Alchemy of Breath facilitator Khalid and trainer Tina Marie.",
+    "am_host": "Khalid",
+    "am_role": "former NHS doctor and Alchemy of Breath facilitator",
+    "pm_host": "Tina Marie",
+    "pm_role": "Alchemy of Breath trainer",
+    "closing": "May your breath be your guide.",
+    "letter": "2026-49.html",
+    "pm_photo": "https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@main/assets/btw/tina-marie.jpg"
   }
 ]
