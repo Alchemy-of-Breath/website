@@ -852,6 +852,66 @@ section>.wrap{position:relative;z-index:1}
 .pill:hover .pill-label,.pill:focus .pill-label{max-width:240px;padding-left:24px;padding-right:48px}
 @media(max-width:560px){.pill{right:16px;bottom:16px}}
 .k-focus :focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px;border-radius:6px}
+
+/* Amy's feedback, ported from the Black Friday page (2026-12-08) */
+.bg-cream{background:var(--paper-2)}
+.center{text-align:center;max-width:42em;margin:0 auto}
+.hero-lim{margin-top:22px;font-size:.92rem;color:var(--ink);font-weight:400;display:flex;gap:10px;align-items:flex-start;max-width:34em}
+.hero-lim::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--gold);margin-top:.55em}
+.hero-quote{margin-top:26px;padding:18px 22px;border:1px solid rgba(225,182,104,.35);border-radius:16px;background:rgba(255,255,255,.75);max-width:34em}
+.hero-quote blockquote{font-family:var(--serif);font-size:1.06rem;line-height:1.5;color:var(--ink)}
+.hero-quote figcaption{margin-top:8px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.rq-time{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start;margin-top:46px;background:var(--paper);border:1px solid rgba(225,182,104,.3);border-radius:20px;padding:40px;box-shadow:var(--shadow-soft)}
+.rq-time h3{font-size:1.5rem;margin-bottom:14px}
+.rq-time p+p{margin-top:12px}
+.rq-facts{list-style:none;display:grid;gap:14px}
+.rq-facts li{display:flex;flex-direction:column;padding:14px 18px;border-radius:12px;background:var(--gold-wash)}
+.rq-facts b{font-weight:500;color:var(--ink)}
+.rq-facts span{font-size:.9rem;color:var(--slate)}
+.rq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.rq-card{background:var(--paper);border:1px solid rgba(225,182,104,.22);border-radius:18px;padding:30px 28px;box-shadow:var(--shadow-soft)}
+.rq-card h3{font-size:1.2rem;margin-bottom:10px}
+.rq-card p{font-size:.95rem}
+.rq-more{text-align:center;margin-top:30px;font-size:.95rem}
+.rq-card a,.rq-more a{color:var(--teal);font-weight:400}
+.lead-card{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.lead-photos{display:flex;gap:16px}
+.lead-photos img{width:180px;height:230px;object-fit:cover;border-radius:999px 999px 18px 18px;box-shadow:var(--shadow-soft)}
+.lead-big{font-family:var(--serif);font-size:1.3rem;line-height:1.45;color:var(--ink);margin:16px 0 14px}
+.lead-copy p+p{margin-top:12px}
+.lead-team{font-weight:400;color:var(--ink)}
+.lead-badges{text-align:center;margin-top:40px}
+.lead-badges .badges-crop{margin:0 auto 14px}
+.lead-badges p{font-size:.9rem;color:var(--slate)}
+.chg2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:46px}
+.chg{background:var(--paper);border:1px solid rgba(225,182,104,.22);border-radius:18px;padding:36px 34px;box-shadow:var(--shadow-soft)}
+.chg .k{display:inline-block;font-size:.76rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:14px}
+.chg p+p{margin-top:12px}
+.coh{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.coh-copy h2{margin:10px 0 18px}
+.coh-copy p+p{margin-top:12px}
+.coh-lim{font-weight:400;color:var(--ink)}
+.coh-quotes{display:grid;gap:20px}
+.qcard{background:var(--paper);border:1px solid rgba(225,182,104,.22);border-radius:18px;padding:26px 28px;box-shadow:var(--shadow-soft)}
+.qcard blockquote{font-family:var(--serif);font-size:1.05rem;line-height:1.5;color:var(--ink)}
+.qcard figcaption{margin-top:10px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.asha-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.asha-pics figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow-soft)}
+.asha-pics img{width:100%;height:100%;object-fit:cover;display:block}
+.asha-pics figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.9);border-radius:999px;padding:4px 14px;font-size:.78rem;color:var(--ink)}
+.amen{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.am{background:var(--paper);border:1px solid rgba(225,182,104,.22);border-radius:16px;padding:24px 24px;display:flex;flex-direction:column;gap:6px}
+.am b{font-weight:500;color:var(--ink)}
+.am span{font-size:.92rem}
+.asha-note{text-align:center;margin:28px auto 0;max-width:46em;font-size:.9rem;color:var(--slate)}
+.pc-lim{font-size:.86rem;color:var(--ink);margin:-4px 0 18px;font-weight:400}
+@media(max-width:900px){
+  .rq-time,.lead-card,.coh,.chg2{grid-template-columns:1fr;gap:28px}
+  .rq-grid,.amen,.asha-pics{grid-template-columns:1fr}
+  .lead-photos{justify-content:center}
+  .rq-time{padding:28px 22px}
+}
+@media(max-width:560px){.lead-photos img{width:140px;height:180px}.chg{padding:28px 22px}}
 </style>
 <script type="application/ld+json">
 {
@@ -947,7 +1007,7 @@ src="https://www.facebook.com/tr?id=713374525487066&ev=PageView&noscript=1"/></n
       "name": "What do I need to join this training?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A willingness to explore yourself honestly and deeply. An open mind and the motivation to learn and apply the healing power of breath are essential. No prior experience or professional background is required."
+        "text": "A willingness to explore yourself deeply. An open mind and the motivation to learn and apply the healing power of breath are essential. No prior experience or professional background is required."
       }
     }
   ]
@@ -989,15 +1049,17 @@ src="https://www.facebook.com/tr?id=713374525487066&ev=PageView&noscript=1"/></n
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span class="eyebrow reveal">For those called to guide others through the breath</span>
-        <h1 class="reveal d1">Become a Certified <span class="hl">Breathwork<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 6, 150 22, 296 10"/></svg></span> Facilitator</h1>
-        <p class="hero-sub reveal d2">An 8 month online training in the craft of breathwork facilitation, far more than a single technique. Conscious connected breathwork, woven with trauma informed practice, modern neuroscience, and time honored healing methods. Graduate ready to guide others and build a practice of your own, <em class="em-i">starting with your own healing</em>.</p>
+        <span class="eyebrow reveal">Online breathwork facilitator training</span>
+        <h1 class="reveal d1">Do work that <span class="hl">means something<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 6, 150 22, 296 10"/></svg></span></h1>
+        <p class="hero-sub reveal d2">Maybe you had a breakthrough with the breath and want to share it. Maybe you have outgrown a career that no longer fits, or you simply want your work to help people. In 8 months online you become a certified breathwork facilitator, trained in conscious connected breathwork and trauma informed practice, <em class="em-i">inside a community that walks it with you</em>.</p>
         <p class="hero-byline reveal d2">With founder and breathwork pioneer Anthony Abbagnano and co&#8209;founder Amy Rachelle</p>
         <div class="hero-actions reveal d3">
           <a class="btn btn-primary" href="https://go.alchemyofbreath.com/book-842709">Book your discovery call <span class="arr">&rarr;</span></a>
           <a class="btn btn-ghost" href="#curriculum">Explore the curriculum</a>
         </div>
-        <p class="cta-note reveal d3">Free discovery call. No pressure, just clarity on whether this path is right for you.</p>
+        <p class="cta-note reveal d3">A free call with a Success Advisor who has completed the training.</p>
+        <p class="hero-lim reveal d3">We can only graduate a limited number of facilitators at ASHA each year, so a place is a privilege.</p>
+        <figure class="hero-quote reveal d3"><blockquote>&ldquo;I feel like my heart has opened up again for the first time in decades, and the training group has become a new little community for all of us.&rdquo;</blockquote><figcaption>Nick &middot; Facilitator Training graduate</figcaption></figure>
         <div class="hero-proof reveal d3">
           <img class="avatars" src="https://alchemyofbreath.com/wp-content/uploads/people-updated.png" alt="Alchemy of Breath facilitators" width="140" height="46">
           <p>Triple accredited by <strong>FHT, GPBA, and AADP</strong>, with over 1,000 trained facilitators worldwide, from scientists and nurses to yoga teachers and coaches.</p>
@@ -1014,6 +1076,93 @@ src="https://www.facebook.com/tr?id=713374525487066&ev=PageView&noscript=1"/></n
         <div class="chip c2"><strong>Feb 16, 2027</strong>Next cohort &middot; 5:30 PM UK or 7 PM EST</div>
         <div class="chip c3"><strong>Triple accredited</strong>FHT, GPBA &amp; AADP</div>
       </div>
+    </div>
+  </div>
+</section>
+<!-- READER QUESTIONS -->
+<section class="bg-cream" id="questions">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow reveal" style="justify-content:center">Before you decide</span>
+      <h2 class="reveal d1">What you may be <em class="em-i">asking yourself</em></h2>
+    </div>
+    <div class="rq-time reveal">
+      <div>
+        <h3>How much time will this take each week?</h3>
+        <p>Think of it as time you invest in yourself. It is one live class a week, plus about 5 to 7 hours of home study. The next cohort starts February 16, 2027: 39 weekly classes over 8 months, then a 7 day graduation BreathCamp at ASHA in Tuscany.</p>
+      </div>
+      <ul class="rq-facts">
+        <li><b>One live class a week</b><span>Tuesdays at 5:30 pm UK or 7:00 pm EST</span></li>
+        <li><b>3 hours</b><span>Most classes. Orientations, sharing circles and masterclasses are 2 hours</span></li>
+        <li><b>5 to 7 hours</b><span>Home study each week, at times you choose</span></li>
+        <li><b>39 classes, 8 months</b><span>Then 7 days together at ASHA to graduate</span></li>
+      </ul>
+    </div>
+    <div class="rq-grid">
+      <div class="rq-card reveal"><h3>Can I do this alongside my job?</h3><p>Yes. The training is paced to fit around work and family. Every class is recorded and on the learning platform within 24 hours, and you choose the US or UK class time when you enroll.</p></div>
+      <div class="rq-card reveal d1"><h3>Will I be ready to guide others?</h3><p>You need no experience to begin. You do your own inner work first, then practice with real people: at least 10 one to one and 3 group sessions, with feedback from your trainers.</p></div>
+      <div class="rq-card reveal d2"><h3>What can I do with the certification?</h3><p>Start a practice of your own, bring breathwork into the work you already do, or grow into the Alchemy teaching network. <a href="#certificate">See your qualification</a></p></div>
+    </div>
+    <p class="rq-more reveal">Would you rather train in person? <a href="/live-residential-breathwork-facilitator-training/">See the 21 day Live Residential in Tuscany</a></p>
+  </div>
+</section>
+<!-- LEAD TEACHERS -->
+<section id="teachers">
+  <div class="wrap">
+    <div class="lead-card reveal">
+      <div class="lead-photos">
+        <img src="https://alchemyofbreath.com/wp-content/uploads/anthony-abbagnano-2-1.jpg" alt="Anthony Abbagnano" width="180" height="230" loading="lazy">
+        <img src="https://alchemyofbreath.com/wp-content/uploads/amy-rachelle-1.jpg" alt="Amy Rachelle" width="180" height="230" loading="lazy">
+      </div>
+      <div class="lead-copy">
+        <span class="eyebrow">Founders and lead teachers</span>
+        <h2>Who will I <em class="em-i">learn from</em>?</h2>
+        <p class="lead-big">Anthony Abbagnano and Amy Rachelle, who bring more than 50 years of experience with the breath.</p>
+        <p>They founded Alchemy of Breath, a school since 2012, and their work shapes everything taught in this training. Your weekly classes are led by our Master Trainers, who studied directly with Anthony. Amy and Anthony lead the masterclasses, and you train with them in person at ASHA.</p>
+        <p class="lead-team">Around them is a whole team: our Master Trainers, your Success Advisors, the support team, and the wellbeing team at ASHA.</p>
+      </div>
+    </div>
+    <div class="lead-badges reveal">
+      <div class="badges-crop" role="img" aria-label="Accreditation badges: FHT Accredited Course Provider, GPBA Certified Professional Breathwork School and AADP Board Certified"></div>
+      <p>A triple accredited training: FHT and AADP for the Facilitator Training, and GPBA for the practitioner program.</p>
+    </div>
+  </div>
+</section>
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="wrap">
+    <div style="text-align:center;max-width:42em;margin:0 auto">
+      <span class="eyebrow reveal">In their words</span>
+      <h2 class="reveal d1">What past facilitators say about the Facilitator Training</h2>
+    </div>
+    <div class="vt-grid">
+      <div class="vt-card reveal">
+        <div class="vt-frame" data-video="https://assets.cdn.filesafe.space/5lz2Wm44CNDwLSZWgAPf/media/6995a420b3d5f8859c41fe69.mp4" role="button" tabindex="0" aria-label="Play Melissa's video testimonial">
+          <img src="https://assets.cdn.filesafe.space/5lz2Wm44CNDwLSZWgAPf/media/6a187851054f002268c95385.png" alt="Melissa shares her experience of the Facilitator Training" data-initial="M" loading="lazy">
+          <div class="vt-play"><span class="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
+        </div>
+        <div class="vt-meta"><strong>Melissa</strong><span>Facilitator</span></div>
+      </div>
+      <div class="vt-card reveal d1">
+        <div class="vt-frame" data-video="https://assets.cdn.filesafe.space/5lz2Wm44CNDwLSZWgAPf/media/6995a439d614c97d7d439a20.mp4" role="button" tabindex="0" aria-label="Play Matt's video testimonial">
+          <img src="https://assets.cdn.filesafe.space/5lz2Wm44CNDwLSZWgAPf/media/6a187851ff82912d65843fd2.png" alt="Matt shares his experience of the Facilitator Training" data-initial="M" loading="lazy">
+          <div class="vt-play"><span class="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
+        </div>
+        <div class="vt-meta"><strong>Matt</strong><span>Facilitator</span></div>
+      </div>
+      <div class="vt-card reveal d2">
+        <div class="vt-frame" data-video="https://assets.cdn.filesafe.space/5lz2Wm44CNDwLSZWgAPf/media/6995a431b3d5f87a764204d4.mp4" role="button" tabindex="0" aria-label="Play Amira's video testimonial">
+          <video class="vt-poster" src="https://assets.cdn.filesafe.space/5lz2Wm44CNDwLSZWgAPf/media/6995a431b3d5f87a764204d4.mp4#t=0.1" preload="metadata" muted playsinline aria-hidden="true"></video>
+          <div class="vt-play"><span class="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
+        </div>
+        <div class="vt-meta"><strong>Amira</strong><span>Facilitator</span></div>
+      </div>
+    </div>
+    <div class="vt-rule reveal"><span>And in their written words</span></div>
+    <div class="testi-grid">
+      <div class="t-card reveal"><span class="q">&ldquo;</span><p>It creates the space for deep insight, connection and transformation in a safe and loving container. I deeply recommend Alchemy of Breath as an incredible experience to harness the power of true presence.</p><div class="t-who"><img src="https://alchemyofbreath.com/wp-content/uploads/tanya.jpg" alt="Tanya Lopez" width="50" height="50" loading="lazy"><div><strong>Tanya Lopez</strong><span>Facilitator</span></div></div></div>
+      <div class="t-card reveal d1"><span class="q">&ldquo;</span><p>An hour later, I knew this had just turned my life around. I feel like my heart has opened up again for the first time in decades, and the training group has become a new little community for all of us.</p><div class="t-who"><img src="https://alchemyofbreath.com/wp-content/uploads/Nick.jpg" alt="Nick" width="50" height="50" loading="lazy"><div><strong>Nick</strong><span>Facilitator</span></div></div></div>
+      <div class="t-card reveal d2"><span class="q">&ldquo;</span><p>Breathwork continues to open doors, and the training allows me to fully investigate and be supported in my experiences. I feel like I am growing and opening toward life's untapped potential.</p><div class="t-who"><img src="https://alchemyofbreath.com/wp-content/uploads/hannah-2.jpg" alt="Hannah Goodman" width="50" height="50" loading="lazy"><div><strong>Hannah Goodman</strong><span>Facilitator</span></div></div></div>
     </div>
   </div>
 </section>
@@ -1101,7 +1250,7 @@ src="https://www.facebook.com/tr?id=713374525487066&ev=PageView&noscript=1"/></n
       </div>
       <div>
         <span class="eyebrow reveal">Is this you?</span>
-        <h2 class="reveal d1">Tap what resonates, and be honest with yourself</h2>
+        <h2 class="reveal d1">Tap what resonates</h2>
         <p class="reveal d1" style="margin:18px 0 30px;max-width:32em">You have tried changing your diet, the workshops, the ice baths. Yet as Bessel van der Kolk says, the body keeps the score. If the same old patterns keep creeping back, the breath may be the doorway you have not yet opened.</p>
         <div id="checks">
           <div class="check-item reveal" tabindex="0"><span class="check-box"><svg viewBox="0 0 18 18"><path d="M2 9.5 L7 14 L16 3"/></svg></span><div><strong>Overwhelm</strong><p>Life's demands sometimes seem too great. Stress and anxiety have become constant companions.</p></div></div>
@@ -1115,6 +1264,27 @@ src="https://www.facebook.com/tr?id=713374525487066&ev=PageView&noscript=1"/></n
             <a href="https://go.alchemyofbreath.com/book-842709">Book your discovery call &rarr;</a>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- HOW CAN THIS CHANGE MY LIFE -->
+<section class="bg-cream" id="change">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow reveal" style="justify-content:center">Why people train</span>
+      <h2 class="reveal d1">How can this change <em class="em-i">my life</em>?</h2>
+    </div>
+    <div class="chg2">
+      <div class="chg reveal">
+        <span class="k">Personally</span>
+        <p>Most of us carry patterns we never chose: the same arguments, the same ceiling, the same tightness when life asks more of us. This work meets those patterns where they live, in the body and the breath, so they stop running your life from the background.</p>
+        <p>You learn to speak what needs to be said, to leave overwhelm behind, and to feel at home in yourself again. And you do it inside a community that walks the whole way with you, guided by Anthony and Amy and the trainers they have mentored personally.</p>
+      </div>
+      <div class="chg reveal d1">
+        <span class="k">Professionally</span>
+        <p>You leave with a trauma-informed method you can hold for others with confidence, a triple-accredited certification, and a global network of facilitators who share your values.</p>
+        <p>You might bring breathwork into work you already do, like coaching, therapy, yoga or bodywork. Or you might build a practice of your own. Either way, you&rsquo;ll be doing work that means something to you, with people who are on the same path.</p>
       </div>
     </div>
   </div>
@@ -1199,6 +1369,30 @@ src="https://www.facebook.com/tr?id=713374525487066&ev=PageView&noscript=1"/></n
     </div>
   </div>
 </section>
+<!-- ASHA -->
+<section class="bg-cream" id="asha">
+  <div class="wrap">
+    <div class="center" style="max-width:46em">
+      <span class="eyebrow reveal" style="justify-content:center">ASHA, Tuscany, Italy</span>
+      <h2 class="reveal d1">You graduate at <em class="em-i">ASHA</em></h2>
+      <p class="reveal d2" style="margin-top:16px">The training ends with a 7 day graduation BreathCamp, together with your cohort. ASHA is our school on the land: 15 hectares of forest, olive groves and gardens at the edge of a medieval village, in the ancient and sacred Etruscan part of southern Tuscany, about 2.5 hours from Rome.</p>
+    </div>
+    <div class="asha-pics reveal">
+      <figure><img src="https://static.wixstatic.com/media/c2dd9b_a6326dee928845669463b102e5053034~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85,enc_avif,quality_auto/c2dd9b_a6326dee928845669463b102e5053034~mv2.jpg" alt="The main house at ASHA among the trees" loading="lazy"><figcaption>The main house</figcaption></figure>
+      <figure><img src="https://assets.cdn.filesafe.space/5lz2Wm44CNDwLSZWgAPf/media/69b2e9c1277ba0f5589c57e2.jpg" alt="The pool at ASHA, with cypress trees and hills behind" loading="lazy" style="object-position:center 88%"><figcaption>The pool</figcaption></figure>
+      <figure><img src="https://alchemyofbreath.com/wp-content/uploads/DSCF5832.jpg" alt="Students holding their certificates at ASHA" loading="lazy"><figcaption>Graduation day</figcaption></figure>
+    </div>
+    <div class="amen">
+      <div class="am reveal"><b>Rites of Passage</b><span>Rites of Passage sites are marked across the land. Walking them is a path of remembrance and empowerment, a way to honor where you have been and what you are stepping into.</span></div>
+      <div class="am reveal d1"><b>The wellbeing team</b><span>Our wellbeing team on the land offers massage and sound healing, and you can book a private session with Anthony or Amy. Fees apply.</span></div>
+      <div class="am reveal d2"><b>A pool for the summer</b><span>Open through the summer months. Swim or rest in the gardens between sessions.</span></div>
+      <div class="am reveal"><b>Hiking from the door</b><span>Trails lead straight off the land toward Monte Amiata.</span></div>
+      <div class="am reveal d1"><b>Bagni San Filippo hot springs</b><span>One of several natural hot springs within half an hour of ASHA.</span></div>
+      <div class="am reveal d2"><b>Ancient Etruscan land</b><span>This is the ancient, sacred Etruscan part of Tuscany, with Etruscan sites in the hills around us.</span></div>
+    </div>
+    <p class="asha-note reveal">Your stay at the graduation BreathCamp is booked separately from tuition: &euro;1,649 to &euro;3,995, depending on your room. See the <a href="/breathcamps/">BreathCamp weeks</a>.</p>
+  </div>
+</section>
 <!-- TRAINERS -->
 <section style="overflow:hidden">
   <div class="orb orb-teal drift" style="width:460px;height:460px;top:-160px;left:-200px" aria-hidden="true"></div>
@@ -1219,41 +1413,21 @@ src="https://www.facebook.com/tr?id=713374525487066&ev=PageView&noscript=1"/></n
     </div>
   </div>
 </section>
-<!-- TESTIMONIALS -->
-<section class="testi">
+<!-- COHORT -->
+<section class="bg-cream" id="cohort">
   <div class="wrap">
-    <div style="text-align:center;max-width:42em;margin:0 auto">
-      <span class="eyebrow reveal">In their words</span>
-      <h2 class="reveal d1">What past facilitators say about the Facilitator Training</h2>
-    </div>
-    <div class="vt-grid">
-      <div class="vt-card reveal">
-        <div class="vt-frame" data-video="https://assets.cdn.filesafe.space/5lz2Wm44CNDwLSZWgAPf/media/6995a420b3d5f8859c41fe69.mp4" role="button" tabindex="0" aria-label="Play Melissa's video testimonial">
-          <img src="https://assets.cdn.filesafe.space/5lz2Wm44CNDwLSZWgAPf/media/6a187851054f002268c95385.png" alt="Melissa shares her experience of the Facilitator Training" data-initial="M" loading="lazy">
-          <div class="vt-play"><span class="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
-        </div>
-        <div class="vt-meta"><strong>Melissa</strong><span>Facilitator</span></div>
+    <div class="coh">
+      <div class="coh-copy reveal">
+        <span class="eyebrow">Your cohort</span>
+        <h2>You start and finish <em class="em-i">together</em></h2>
+        <p>You begin and end this training with the same people and the same trainers. People who start together want to finish together, and they carry each other through. That community is a big reason people complete the training.</p>
+        <p>You also have a study buddy and a mentor between classes, so you are never working through it alone.</p>
+        <p class="coh-lim">We can only graduate a limited number of facilitators at ASHA each year, so a place in a cohort is a privilege.</p>
       </div>
-      <div class="vt-card reveal d1">
-        <div class="vt-frame" data-video="https://assets.cdn.filesafe.space/5lz2Wm44CNDwLSZWgAPf/media/6995a439d614c97d7d439a20.mp4" role="button" tabindex="0" aria-label="Play Matt's video testimonial">
-          <img src="https://assets.cdn.filesafe.space/5lz2Wm44CNDwLSZWgAPf/media/6a187851ff82912d65843fd2.png" alt="Matt shares his experience of the Facilitator Training" data-initial="M" loading="lazy">
-          <div class="vt-play"><span class="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
-        </div>
-        <div class="vt-meta"><strong>Matt</strong><span>Facilitator</span></div>
+      <div class="coh-quotes">
+        <figure class="qcard reveal d1"><blockquote>&ldquo;When I first started I was quite guarded and closed off, but throughout this past year it&rsquo;s really the community that has helped me open up&hellip; I&rsquo;ve never found a more genuine, authentic community.&rdquo;</blockquote><figcaption>Cristina &middot; USA &middot; graduate</figcaption></figure>
+        <figure class="qcard reveal d2"><blockquote>&ldquo;I also connected with many amazing people in our cohort, and I believe that we actually became friends.&rdquo;</blockquote><figcaption>Jindriska &middot; Czech Republic &middot; graduate</figcaption></figure>
       </div>
-      <div class="vt-card reveal d2">
-        <div class="vt-frame" data-video="https://assets.cdn.filesafe.space/5lz2Wm44CNDwLSZWgAPf/media/6995a431b3d5f87a764204d4.mp4" role="button" tabindex="0" aria-label="Play Amira's video testimonial">
-          <video class="vt-poster" src="https://assets.cdn.filesafe.space/5lz2Wm44CNDwLSZWgAPf/media/6995a431b3d5f87a764204d4.mp4#t=0.1" preload="metadata" muted playsinline aria-hidden="true"></video>
-          <div class="vt-play"><span class="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
-        </div>
-        <div class="vt-meta"><strong>Amira</strong><span>Facilitator</span></div>
-      </div>
-    </div>
-    <div class="vt-rule reveal"><span>And in their written words</span></div>
-    <div class="testi-grid">
-      <div class="t-card reveal"><span class="q">&ldquo;</span><p>It creates the space for deep insight, connection and transformation in a safe and loving container. I deeply recommend Alchemy of Breath as an incredible experience to harness the power of true presence.</p><div class="t-who"><img src="https://alchemyofbreath.com/wp-content/uploads/tanya.jpg" alt="Tanya Lopez" width="50" height="50" loading="lazy"><div><strong>Tanya Lopez</strong><span>Facilitator</span></div></div></div>
-      <div class="t-card reveal d1"><span class="q">&ldquo;</span><p>An hour later, I knew this had just turned my life around. I feel like my heart has opened up again for the first time in decades, and the training group has become a new little community for all of us.</p><div class="t-who"><img src="https://alchemyofbreath.com/wp-content/uploads/Nick.jpg" alt="Nick" width="50" height="50" loading="lazy"><div><strong>Nick</strong><span>Facilitator</span></div></div></div>
-      <div class="t-card reveal d2"><span class="q">&ldquo;</span><p>Breathwork continues to open doors, and the training allows me to fully investigate and be supported in my experiences. I feel like I am growing and opening toward life's untapped potential.</p><div class="t-who"><img src="https://alchemyofbreath.com/wp-content/uploads/hannah-2.jpg" alt="Hannah Goodman" width="50" height="50" loading="lazy"><div><strong>Hannah Goodman</strong><span>Facilitator</span></div></div></div>
     </div>
   </div>
 </section>
@@ -1340,6 +1514,7 @@ src="https://www.facebook.com/tr?id=713374525487066&ev=PageView&noscript=1"/></n
         <span class="pc-flag" id="ftFlag">Super Early Bird &middot; Ends Dec 29</span>
         <div class="price-now" id="ftPrice"><span class="price-was">$7,200</span><sup>$</sup>5,900</div>
         <p class="price-note" id="ftNote">Super Early Bird tuition for the February 16, 2027 cohort, reduced from $7,200. This offer ends December 29, 2026. Payment plans available. Graduation BreathCamp at ASHA, Italy is paid separately. Ask your advisor about scholarships on the call.</p>
+        <p class="pc-lim">Places are limited: we can only graduate a limited number of facilitators at ASHA each year.</p>
         <ul class="price-list">
           <li>400 hour, triple accredited certification</li>
           <li>Weekly live calls with expert coaching</li>
@@ -1348,7 +1523,7 @@ src="https://www.facebook.com/tr?id=713374525487066&ev=PageView&noscript=1"/></n
           <li>Alumni network and marketing toolkit</li>
         </ul>
         <a class="btn btn-primary" href="https://go.alchemyofbreath.com/book-842709">Book your discovery call <span class="arr">&rarr;</span></a>
-        <p class="cta-note" style="text-align:center">The call is free and carries no obligation.</p>
+        <p class="cta-note" style="text-align:center">The call is free, with a Success Advisor who has completed the training.</p>
       </div>
     </div>
   </div>
@@ -1389,7 +1564,7 @@ src="https://www.facebook.com/tr?id=713374525487066&ev=PageView&noscript=1"/></n
       </details>
       <details>
         <summary>What do I need to join this training?<span class="pm">+</span></summary>
-        <div class="faq-a"><p>A willingness to explore yourself honestly and deeply. An open mind and the motivation to learn and apply the healing power of breath are essential. No prior experience or professional background is required.</p></div>
+        <div class="faq-a"><p>A willingness to explore yourself deeply. An open mind and the motivation to learn and apply the healing power of breath are essential. No prior experience or professional background is required.</p></div>
       </details>
     </div>
   </div>
@@ -1403,9 +1578,9 @@ src="https://www.facebook.com/tr?id=713374525487066&ev=PageView&noscript=1"/></n
         <div class="ring r3" style="position:absolute"></div>
         <div class="ring r2" style="position:absolute"></div>
       </div>
-      <span class="eyebrow reveal" style="justify-content:center">Start your life changing journey today</span>
-      <h2 class="reveal d1">Get certified by the world's <em class="em-i">leading</em> online breathwork school</h2>
-      <p class="lead reveal d2">In a free discovery call, you'll find out whether you, too, are ready to share the power of the breath with the world.</p>
+      <span class="eyebrow reveal" style="justify-content:center">Your next step</span>
+      <h2 class="reveal d1">Say yes to work that <em class="em-i">means something</em></h2>
+      <p class="lead reveal d2">It takes courage to begin, and you will not do it alone. In a free discovery call, a Success Advisor who has completed the training helps you see whether this is your next step.</p>
       <a class="btn btn-primary reveal d2" href="https://go.alchemyofbreath.com/book-842709">Book your discovery call <span class="arr">&rarr;</span></a>
       <img class="avatars reveal d3" src="https://alchemyofbreath.com/wp-content/uploads/people-updated.png" alt="Alchemy of Breath community" width="140" height="46" loading="lazy">
     </div>
@@ -1415,7 +1590,7 @@ src="https://www.facebook.com/tr?id=713374525487066&ev=PageView&noscript=1"/></n
   <div class="foot-wrap">
     <div class="foot-top">
       <img src="https://alchemyofbreath.com/wp-content/uploads/AoB-emblem-web-white.png" alt="Alchemy of Breath" width="120" height="40" loading="lazy">
-      <p class="foot-note"><strong>About the free discovery call:</strong> it is a relaxed conversation with a Success Advisor who has completed the full training, so they can walk you through everything you need to know, clearly and concisely. No pressure, and no obligation to enroll.</p>
+      <p class="foot-note"><strong>About the free discovery call:</strong> it is a relaxed conversation with a Success Advisor who has completed the full training, so they can walk you through everything you need to know, clearly and concisely.</p>
     </div>
     <div class="foot-explore">
       <span>Explore Alchemy of Breath</span>
