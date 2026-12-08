@@ -1,0 +1,13 @@
+# Black Friday 2026 is over: its pages were removed on 2026-12-08.
+# Old email and ad links land on the regular pages instead of a 404.
+/offer/breathcamp-2027-black-friday/          /breathcamps/                                  301
+/offer/facilitator-training-black-friday/     /facilitator-training/                         301
+/offer/facilitator-training-black-friday-call/ /facilitator-training/                        301
+/offer/facilitator-training-qa-thank-you/     /facilitator-training/                         301
+/offer/inner-journey-black-friday/            https://alchemyofbreath.com/inner-journey/     301
+/offer/intuition-black-friday/                /                                              301
+/offer/vip-black-friday/                      /                                              301
+/offer/black-friday/                          /                                              301
+/offer/black-friday-last-chance/              /                                              301
+/offer/black-friday-waitlist/                 /                                              301
+/offer/black-friday-qa-thank-you/             /                                              301
