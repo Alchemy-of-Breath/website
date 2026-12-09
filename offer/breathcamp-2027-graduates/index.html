@@ -865,14 +865,16 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
 .incl-col li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:8px}
 .incl-col.not li::before{background:rgba(91,120,137,.45)}
 @media(max-width:760px){.incl{grid-template-columns:1fr}}
-.weeks{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:960px;margin:44px auto 0}
+.weeks{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;max-width:1080px;margin:44px auto 0}
 .wk-card{background:#fff;border:1px solid rgba(225,182,104,.4);border-radius:20px;padding:30px;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;gap:10px}
 .wk-card small{font-size:.7rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
 .wk-card h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;letter-spacing:-.01em}
 .wk-card p{font-size:.95rem;color:#4a4547}
 .wk-card .btn{margin-top:auto;align-self:flex-start}
 .wk-note{max-width:760px;margin:24px auto 0;text-align:center;font-size:.92rem;color:#4a4547;line-height:1.65}
-@media(max-width:760px){.weeks{grid-template-columns:1fr}}
+.weeks .wk-card{grid-column:span 2}.weeks .wk-card:nth-child(4){grid-column:2/span 2}
+@media(max-width:900px){.weeks{grid-template-columns:1fr 1fr}.weeks .wk-card,.weeks .wk-card:nth-child(4){grid-column:auto}}
+@media(max-width:600px){.weeks{grid-template-columns:1fr}}
 .qa-grid.three{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){.qa-grid.three{grid-template-columns:1fr}}
 .lh-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -903,7 +905,7 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
   <div class="wrap bh-in">
     <span class="eyebrow reveal">For Facilitator Training students &middot; BreathCamp 2027</span>
     <h1 class="reveal d1">Book your graduation BreathCamp in <em>Tuscany, Italy</em></h1>
-    <p class="bh-meta reveal d1">June 6 to 12 or July 11 to 17, 2027 &middot; ASHA, southern Tuscany</p>
+    <p class="bh-meta reveal d1">Five weeks to choose from, June 6 to August 28, 2027 &middot; ASHA, southern Tuscany</p>
     <p class="bh-sub reveal d2">Your Facilitator Training ends with seven days at ASHA, where you facilitate a live session, receive feedback from your trainers and graduate with your cohort. Choose your week and your room at student prices.</p>
     <div class="cta-row reveal d3">
       <a class="btn btn-primary" href="#weeks">Book your week <span class="arr">&rarr;</span></a>
@@ -917,8 +919,8 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
       <iframe src="https://player.vimeo.com/video/943289488?h=7556a82a25&amp;background=1&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;autopause=0&amp;dnt=1&amp;quality=1080p" allow="autoplay; fullscreen" tabindex="-1" title="Arriving at ASHA in Tuscany"></iframe>
       </div>
       <div class="glance bh-glance">
-        <div><small>June week</small><b>June 6 to 12, 2027</b><span>BreathCamp 1</span></div>
-        <div><small>July week</small><b>July 11 to 17, 2027</b><span>BreathCamp 2</span></div>
+        <div><small>Five weeks</small><b>June 6 to Aug 28, 2027</b><span>BreathCamps 1 to 5</span></div>
+        <div><small>Your week</small><b>Ask your trainer</b><span>which week your class joins</span></div>
         <div><small>Student prices</small><b>From &euro;1,649</b><span>per person, all-inclusive</span></div>
         <div><small>Payment</small><b>In full or monthly</b><span>payment plans available</span></div>
       </div>
@@ -937,6 +939,9 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
     <div class="weeks">
       <div class="wk-card reveal"><small>June week</small><h3>BreathCamp 1</h3><p>Sunday, June 6 to Saturday, June 12, 2027</p><a class="btn btn-primary" href="https://asha.secure.retreat.guru/program/breathcamp-6-oct-3-oct-9-2027-graduates/?form=1&amp;lang=en">Book BreathCamp 1 <span class="arr">&rarr;</span></a></div>
       <div class="wk-card reveal d1"><small>July week</small><h3>BreathCamp 2</h3><p>Sunday, July 11 to Saturday, July 17, 2027</p><a class="btn btn-primary" href="https://asha.secure.retreat.guru/program/breathcamp-1-jul-11-jul-17-2027-graduates/?form=1&amp;lang=en">Book BreathCamp 2 <span class="arr">&rarr;</span></a></div>
+      <div class="wk-card reveal d2"><small>July week</small><h3>BreathCamp 3</h3><p>Sunday, July 18 to Saturday, July 24, 2027</p><a class="btn btn-primary" href="https://asha.secure.retreat.guru/program/breathcamp-2-jul-18-jul-24-2027-graduates/?form=1&amp;lang=en">Book BreathCamp 3 <span class="arr">&rarr;</span></a></div>
+      <div class="wk-card reveal"><small>July week</small><h3>BreathCamp 4</h3><p>Sunday, July 25 to Saturday, July 31, 2027</p><a class="btn btn-primary" href="https://asha.secure.retreat.guru/program/breathcamp-3-jul-25-jul-31-2027-graduates/?form=1&amp;lang=en">Book BreathCamp 4 <span class="arr">&rarr;</span></a></div>
+      <div class="wk-card reveal d1"><small>August week</small><h3>BreathCamp 5</h3><p>Sunday, August 22 to Saturday, August 28, 2027</p><a class="btn btn-primary" href="https://asha.secure.retreat.guru/program/breathcamp-4-aug-1-aug-7-2027-graduates/?form=1&amp;lang=en">Book BreathCamp 5 <span class="arr">&rarr;</span></a></div>
     </div>
     <p class="wk-note reveal">Cannot make your cohort&rsquo;s week? Speak with your trainer before you book, and we will help you find another 2027 camp at the same student price. You can attend BreathCamp up to 6 months after you finish the course.</p>
   </div>
@@ -1224,8 +1229,7 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
     <h2 class="reveal d1">Book your <em>graduation week</em></h2>
     <p class="lede reveal d2" style="margin:18px auto 34px">Choose your cohort&rsquo;s week and your room. Questions? Email info@asha.global or ask your trainer.</p>
     <div class="cta-row reveal d3">
-      <a class="btn btn-primary" href="https://asha.secure.retreat.guru/program/breathcamp-6-oct-3-oct-9-2027-graduates/?form=1&amp;lang=en">Book BreathCamp 1 <span class="arr">&rarr;</span></a>
-      <a class="btn btn-ghost" href="https://asha.secure.retreat.guru/program/breathcamp-1-jul-11-jul-17-2027-graduates/?form=1&amp;lang=en">Book BreathCamp 2</a>
+      <a class="btn btn-primary" href="#weeks">See all five weeks <span class="arr">&rarr;</span></a>
     </div>
   </div>
 </section>
