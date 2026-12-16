@@ -720,7 +720,7 @@ main p em,main li em{color:var(--gold-text)}
       <!-- 2027 WAITLIST (tag waitlist:ARM 2027 in GHL) -->
       <div class="wl-hero" id="waitlist">
         <p class="wl-lead reveal d2">The online Alchemy Regulation Method is coming in early 2027. Join the waitlist and you&rsquo;ll be the first to know the details, with waitlist discounts before anyone else.</p>
-        <div class="wl" data-hook="https://services.leadconnectorhq.com/hooks/5lz2Wm44CNDwLSZWgAPf/webhook-trigger/0504022d-ca80-4c56-a8ef-455298ae8b65" data-waitlist="ARM 2027" data-tag="waitlist:ARM 2027" data-source="Alchemy Regulation Method page">
+        <div class="wl" data-hook="https://services.leadconnectorhq.com/hooks/5lz2Wm44CNDwLSZWgAPf/webhook-trigger/0504022d-ca80-4c56-a8ef-455298ae8b65" data-waitlist="ARM 2027" data-tag="waitlist:ARM 2027" data-source="Alchemy Regulation Method page" data-done-url="/offer/arm-waitlist-thank-you/">
       <form class="wl-form" novalidate>
         <ul class="wl-perks">
           <li>First to know when we open</li>
@@ -937,7 +937,8 @@ main p em,main li em{color:var(--gold-text)}
 /* 2027 waitlist: posts first name + email to a GoHighLevel inbound webhook.
    The GHL workflow creates or updates the contact and adds the waitlist tag.
    Config per box: data-hook (webhook URL; empty = demo, nothing sent),
-   data-waitlist, data-tag, data-source. */
+   data-waitlist, data-tag, data-source, and optional data-done-url
+   (send them to a real thank-you page instead of the inline message). */
 (function(){
   var KEYS=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','fbclid','gclid','msclkid'];
   function utms(){
@@ -967,6 +968,11 @@ main p em,main li em{color:var(--gold-text)}
       try{ d.focus({preventScroll:true}); }catch(e){}
       if(window.fbq) fbq('track','Lead',{content_name:box.dataset.waitlist+' waitlist'});
       (window.dataLayer=window.dataLayer||[]).push({event:'waitlist_signup',waitlist:box.dataset.waitlist});
+      /* Optional redirect to a thank-you page. The inline block is already shown,
+         so it stays as the fallback if navigation is blocked. The short delay lets
+         the Lead pixel flush. No name or email ever goes into the URL. */
+      var to=box.dataset.doneUrl;
+      if(to) setTimeout(function(){ try{ location.assign(to); }catch(e){} },250);
     }
     form.addEventListener('submit',function(e){
       e.preventDefault();

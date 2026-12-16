@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- AOB-UTM:start -->
+<script>
+/* AoB UTM keeper: remembers the campaign tags a visitor arrived with and hands
+   them to GoHighLevel on whatever page they later sign up on.
+   - Stores utm_*, fbclid, gclid, msclkid from the landing URL for 90 days
+     (latest campaign wins), in localStorage and an .alchemyofbreath.com cookie.
+   - Seeds GHL's own form_embed.js memory (sessionStorage "UPS"), so GHL forms
+     attribute the contact to the campaign even when the form page has no tags.
+   - Adds the tags to GHL form/booking iframes and to links into GHL funnels
+     (go. / breathcamp. / link.alchemyofbreath.com), so hidden fields with a
+     matching query key are filled too.
+   - Adds them to links into the facilitator application (/facilitator-application/),
+     whose embed forwards its own query string into the form.
+   Source: tools/utm/aob-utm.js. Inlined into every page by tools/utm/inject.py. */
+(function(){
+  var KEYS=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','fbclid','gclid','msclkid'];
+  var STORE='aob_utm', DAYS=90, MS=DAYS*864e5;
+  var ls=function(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } };
+  var qs=new URLSearchParams(location.search), got={}, any=false;
+  KEYS.forEach(function(k){ var v=qs.get(k); if(v){ got[k]=v.slice(0,250); any=true; } });
+  var rec=null;
+  if(any){
+    rec={p:got,t:Date.now(),landing:location.origin+location.pathname};
+    ls(STORE,JSON.stringify(rec));
+    try{ document.cookie=STORE+'='+encodeURIComponent(JSON.stringify(got))+';path=/;max-age='+(DAYS*86400)+';SameSite=Lax'+
+      (/(^|\.)alchemyofbreath\.com$/.test(location.hostname)?';domain=.alchemyofbreath.com':''); }catch(e){}
+  } else {
+    try{ rec=JSON.parse(ls(STORE)||'null'); }catch(e){ rec=null; }
+    if(!rec || !rec.p || Date.now()-rec.t>MS) return;
+  }
+  var P=rec.p;
+
+  // GHL form_embed.js falls back to sessionStorage "UPS" when the page URL has no utm_ tags
+  try{
+    var ups=new URLSearchParams(sessionStorage.getItem('UPS')||''), changed=false;
+    for(var k in P){ if(k.indexOf('utm_')===0 && ups.get(k)!==P[k]){ ups.set(k,P[k]); changed=true; } }
+    if(changed) sessionStorage.setItem('UPS','?'+ups.toString());
+  }catch(e){}
+
+  var GHL=/^https:\/\/((link|api)\.(alchemyofbreath\.com|leadconnectorhq\.com)\/widget\/(form|survey|booking|quiz)\/|(go|breathcamp)\.alchemyofbreath\.com\/)/;
+  var APPLY=/^https:\/\/(www\.)?alchemyofbreath\.com\/facilitator-application\/?$/;
+  var withTags=function(url){
+    var u; try{ u=new URL(url,location.href); }catch(e){ return null; }
+    if(!GHL.test(u.href) && !APPLY.test(u.origin+u.pathname)) return null;
+    var ch=false;
+    for(var k in P){ if(!u.searchParams.has(k)){ u.searchParams.set(k,P[k]); ch=true; } }
+    return ch?u.href:null;
+  };
+  var fixFrame=function(f){
+    ['src','data-src'].forEach(function(a){ var v=f.getAttribute(a), n=v&&withTags(v); if(n) f.setAttribute(a,n); });
+  };
+  var scan=function(root){
+    if(root.tagName==='IFRAME'){ fixFrame(root); return; }
+    if(root.querySelectorAll) [].forEach.call(root.querySelectorAll('iframe'),fixFrame);
+  };
+  scan(document);
+  if('MutationObserver' in window){
+    new MutationObserver(function(ms){ ms.forEach(function(m){ [].forEach.call(m.addedNodes,function(n){ if(n.nodeType===1) scan(n); }); }); })
+      .observe(document.documentElement,{childList:true,subtree:true});
+  }
+  // links into GHL funnels: tag them at click time (covers links built by scripts too)
+  var tagLink=function(e){
+    var a=e.target && e.target.closest && e.target.closest('a[href]'); if(!a) return;
+    var n=withTags(a.getAttribute('href')); if(n) a.setAttribute('href',n);
+  };
+  document.addEventListener('mousedown',tagLink,true);
+  document.addEventListener('touchstart',tagLink,{capture:true,passive:true});
+  document.addEventListener('keydown',function(e){ if(e.key==='Enter') tagLink(e); },true);
+  document.addEventListener('click',tagLink,true);
+})();
+</script>
+<!-- AOB-UTM:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>You're on the waitlist | Alchemy Regulation Method</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Roboto:ital,wght@0,300;0,400;0,500;1,300&display=swap">
+<style>
+:root{
+  --paper:#FFFFFF;--paper-2:#FBF7EF;--cream:#FDF6E9;
+  --gold:#E1B668;--gold-deep:#D6A652;--gold-soft:#EFDCB6;--gold-wash:#F7EBD2;
+  --slate:#5B7889;--ink:#221F20;--foot:#191617;
+  --grad-gold:linear-gradient(135deg,#E1B668 0%,#D6A652 100%);
+  --shadow-soft:0 1px 2px rgba(34,31,32,.04), 0 8px 24px rgba(34,31,32,.06), 0 24px 64px rgba(34,31,32,.07);
+  --serif:'Marcellus', Georgia, 'Times New Roman', serif;
+  --sans:'Roboto', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);font-weight:300;font-size:18px;line-height:1.7;color:var(--ink);
+  background:var(--cream);-webkit-font-smoothing:antialiased;
+  min-height:100vh;display:flex;flex-direction:column}
+img{max-width:100%;height:auto;display:block}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:56px 22px}
+.card{background:var(--paper);border:1px solid rgba(225,182,104,.32);border-radius:20px;
+  box-shadow:var(--shadow-soft);max-width:600px;width:100%;padding:58px 44px 50px;text-align:center}
+.emblem{width:62px;height:62px;margin:0 auto 26px}
+.tick{width:66px;height:66px;margin:0 auto 26px;border-radius:50%;background:var(--gold-wash);
+  display:flex;align-items:center;justify-content:center}
+.tick svg{width:30px;height:30px;stroke:var(--gold-deep);stroke-width:2.4;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--slate);margin-bottom:16px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.95rem,4.4vw,2.6rem);
+  line-height:1.16;letter-spacing:-.01em;margin-bottom:20px}
+p.lead{font-size:1.06rem;line-height:1.75;max-width:30em;margin:0 auto}
+.rule{width:52px;height:1px;background:var(--gold-soft);margin:32px auto 0}
+.back{display:inline-block;margin-top:28px;font-size:.76rem;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold-soft);
+  padding-bottom:4px;transition:border-color .25s,color .25s}
+.back:hover{color:var(--gold-deep);border-color:var(--gold-deep)}
+footer{background:var(--foot);color:#B9AE99;text-align:center;padding:34px 22px;font-size:.82rem}
+footer a{color:#FBF7EF;text-decoration:none;border-bottom:1px solid rgba(225,182,104,.4)}
+@media(max-width:560px){.card{padding:44px 26px 38px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <img class="emblem" src="https://alchemyofbreath.com/wp-content/uploads/AOB-Gold-Black-Transparant-symbol.png" alt="" width="62" height="62">
+    <div class="tick" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <p class="eyebrow">Alchemy Regulation Method</p>
+    <h1>You&rsquo;re on the waitlist</h1>
+    <p class="lead">We&rsquo;ll email you first with the details of the online Alchemy Regulation Method, along with your waitlist discount.</p>
+    <div class="rule"></div>
+    <a class="back" href="/alchemy-regulation-method/">Back to the Alchemy Regulation Method</a>
+  </div>
+</main>
+<footer>
+  <a href="/">Alchemy of Breath</a>
+</footer>
+</body>
+</html>
