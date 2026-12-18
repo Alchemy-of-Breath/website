@@ -135,26 +135,44 @@ button{font:inherit;color:inherit}
 .mark img{display:block;height:34px;width:auto;max-width:none}
 .pill{white-space:nowrap;font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);border:1px solid var(--gold);border-radius:999px;padding:5px 11px;background:var(--paper)}
 
-/* screens */
-.stage{position:fixed;inset:0;z-index:1}
-.screen{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;display:flex;
+/* screens: a ring of cards. The current one is in front; the next one waits on the right and the one
+   before on the left, small, turned away and blurred. Moving on turns the ring. */
+.stage{position:fixed;inset:0;z-index:1;overflow:hidden;perspective:1800px;--card-w:min(720px,calc(100vw - 48px));--ring:cubic-bezier(.22,1,.36,1)}
+.screen{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;display:flex;z-index:1;
   padding:calc(var(--bar-h) + env(safe-area-inset-top,0px) + 24px) 24px calc(104px + env(safe-area-inset-bottom,0px));
-  opacity:0;visibility:hidden;transform:translateY(44px);
-  transition:opacity .35s var(--ease),transform .5s var(--ease),visibility 0s linear .5s}
-.screen.is-past{transform:translateY(-44px)}
-.screen.is-active{opacity:1;visibility:visible;transform:none;
-  transition:opacity .45s var(--ease) .1s,transform .6s var(--ease) .1s,visibility 0s}
-.screen.no-trans,.no-anim .screen{transition:none!important}
-.q{margin:auto;width:100%;max-width:680px;position:relative}
+  --x:calc(var(--card-w) * 1.5 + 120px);--r:60deg;--s:.5;
+  opacity:0;visibility:hidden;transform:translateX(var(--x)) rotateY(var(--r)) scale(var(--s));
+  transition:transform .8s var(--ring),opacity .6s var(--ring),visibility 0s linear .8s}
+.screen.r-p2{--x:calc(var(--card-w) * -1.5 - 120px);--r:-60deg}
+.screen.r-n1,.screen.r-p1{z-index:2;opacity:1;visibility:visible;transition:transform .8s var(--ring),opacity .6s var(--ring),visibility 0s}
+.screen.r-n1{--x:calc(var(--card-w) * .7 + 56px);--r:32deg;--s:.62}
+.screen.r-p1{--x:calc(var(--card-w) * -.7 - 56px);--r:-32deg;--s:.62}
+.screen.is-active{z-index:3;opacity:1;visibility:visible;--x:0px;--r:0deg;--s:1;transition:transform .8s var(--ring),opacity .6s var(--ring),visibility 0s}
+.no-anim .screen,.no-anim .q{transition:none!important}
+.q{margin:auto;width:100%;max-width:720px;position:relative;padding:48px;border:1px solid rgba(225,182,104,.4);border-radius:24px;
+  background:var(--paper);box-shadow:0 1px 2px rgba(34,31,32,.04),0 24px 64px rgba(74,69,70,.1);
+  transition:filter .8s var(--ring),opacity .8s var(--ring)}
+.screen:not(.is-active) .q{filter:blur(4px);opacity:.6}
+.screen.r-p1 .q{opacity:.4}
+.stage.peek-next .screen.is-active,.stage.peek-prev .screen.is-active{cursor:pointer}
+.stage.peek-next .screen.r-n1 .q,.stage.peek-prev .screen.r-p1 .q{filter:blur(1.5px);opacity:.9}
+@media(max-width:899px){
+  .stage{--card-w:calc(100vw - 40px)}
+  .screen{padding-inline:20px}
+  .q{padding:32px 24px}
+  .screen.r-n1{--x:calc(var(--card-w) * .11 + 28px);--r:28deg;--s:.88}
+  .screen.r-p1{--x:calc(var(--card-w) * -.11 - 28px);--r:-28deg;--s:.88}
+  .screen:not(.is-active) .q{filter:blur(2px)}
+  .screen.r-p1 .q{opacity:.25}
+}
+@media(max-width:560px){
+  .q{padding:24px 20px;border-radius:20px}
+  #s-end .q{padding:0;border:0;background:none;box-shadow:none}
+}
 
 .q-head{position:relative;font-size:clamp(1.4rem,1.05rem + 1.35vw,2rem)}
 .q-title{font-family:var(--serif);font-weight:400;font-size:1em;line-height:1.28;text-wrap:balance;outline:none}
 .q-num{display:flex;align-items:center;gap:5px;margin-bottom:12px;font:500 .9rem/1 var(--sans);color:var(--gold-text);letter-spacing:.02em}
-@media(min-width:900px){
-  .q-num{position:absolute;right:100%;top:0;height:1.28em;margin:0 18px 0 0;font-size:inherit}
-  .q-num span{font-size:.46em}
-  .q-num svg{width:.4em;height:.4em}
-}
 .q-help{margin-top:12px;color:var(--slate);font-size:1.02rem;max-width:60ch}
 .q-help a{color:var(--gold-text)}
 
@@ -329,7 +347,6 @@ button{font:inherit;color:inherit}
   body{font-size:17px}
   .bar{padding-inline:16px}
   .mark img{height:30px}
-  .screen{padding-inline:16px}
   .nav{right:16px}
   .embedded .nav{right:auto;left:16px}
   .choice{padding:11px 12px 11px 10px}
@@ -337,8 +354,8 @@ button{font:inherit;color:inherit}
 }
 @media(prefers-reduced-motion:reduce){
   .flow i,.flow i::before{animation:none}
-  .screen,.screen.is-past,.screen.is-active{transform:none!important;transition:opacity .2s,visibility 0s linear .2s}
-  .screen.is-active{transition:opacity .2s}
+  .screen,.screen.r-n1,.screen.r-p1,.screen.is-active{transition:opacity .2s,visibility 0s!important}
+  .q{transition:none}
   .choice.blink,.shake{animation:none}
 }
 </style>
@@ -378,8 +395,8 @@ button{font:inherit;color:inherit}
 <main class="stage" id="stage"></main>
 
 <nav class="nav" aria-label="Question navigation">
-  <button type="button" id="navUp" aria-label="Previous question"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <button type="button" id="navDown" aria-label="Next question"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" id="navUp" aria-label="Previous question"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" id="navDown" aria-label="Next question"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </nav>
 
 <noscript><p style="position:relative;z-index:9;padding:120px 24px;max-width:640px;margin:0 auto">This application needs JavaScript. You can also reach us at info@alchemyofbreath.com.</p></noscript>
@@ -701,39 +718,47 @@ button{font:inherit;color:inherit}
   function autosize(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
 
   /* ================= NAVIGATION ================= */
+  // The ring: welcome, then the questions this applicant will see, in order. Each screen gets its place
+  // relative to the current one (front, next on the right, previous on the left, the rest out of
+  // sight), and the CSS turns the ring to match. After submitting, only the end screen is on it.
+  function layout() {
+    var list = visibleList();
+    var order = currentId === 'end' ? ['end'] : ['welcome'].concat(list.map(function (q) { return q.id; }));
+    var at = order.indexOf(currentId), curQ = QUESTIONS.indexOf(qById(currentId));
+    Object.keys(screens).forEach(function (id) {
+      var s = screens[id], i = order.indexOf(id), pos;
+      if (i > -1) pos = i - at;
+      else if (currentId === 'end') pos = -9;
+      else pos = (id === 'end' || QUESTIONS.indexOf(qById(id)) > curQ) ? 9 : -9;
+      s.el.classList.toggle('is-active', pos === 0);
+      s.el.classList.toggle('r-n1', pos === 1);
+      s.el.classList.toggle('r-p1', pos === -1);
+      s.el.classList.toggle('r-p2', pos < -1);
+      if (pos === 0) { s.el.removeAttribute('aria-hidden'); s.el.inert = false; }
+      else { s.el.setAttribute('aria-hidden', 'true'); s.el.inert = true; }
+      var q = s.q, idx = q ? list.indexOf(q) : -1;
+      if (idx < 0) return;
+      s.num.textContent = String(idx + 1);
+      if (s.btn) {
+        var last = idx === list.length - 1;
+        s.btn.textContent = '';
+        s.btn.appendChild(document.createTextNode(last ? 'Submit' : 'OK'));
+        s.btn.appendChild(svg(last ? ARROW : CHECK, 14));
+      }
+    });
+  }
+
   function show(id, dir) {
-    var prev = currentId && screens[currentId];
     var nxt = screens[id];
-    if (prev && prev !== nxt) {
-      prev.el.classList.remove('is-active');
-      prev.el.classList.toggle('is-past', dir > 0);
-      prev.el.setAttribute('aria-hidden', 'true');
-      prev.el.inert = true;
-    }
-    nxt.el.classList.add('no-trans');
-    nxt.el.classList.toggle('is-past', dir < 0);
-    void nxt.el.offsetWidth;
-    nxt.el.classList.remove('no-trans');
-    nxt.el.classList.remove('is-past');
-    nxt.el.classList.add('is-active');
-    nxt.el.removeAttribute('aria-hidden');
-    nxt.el.inert = false;
-    nxt.el.scrollTop = 0;
     currentId = id;
+    layout();
+    nxt.el.scrollTop = 0;
 
     var q = qById(id);
     if (q) {
       var list = visibleList();
-      var idx = list.indexOf(q);
-      nxt.num.textContent = String(idx + 1);
-      if (nxt.btn) {
-        nxt.btn.textContent = '';
-        var last = idx === list.length - 1;
-        nxt.btn.appendChild(document.createTextNode(last ? 'Submit' : 'OK'));
-        nxt.btn.appendChild(svg(last ? ARROW : CHECK, 14));
-      }
       if (nxt.input && q.type === 'long') setTimeout(function () { autosize(nxt.input); }, 0);
-      setProgress(idx / list.length * 100);
+      setProgress(list.indexOf(q) / list.length * 100);
     } else setProgress(id === 'end' ? 100 : 0);
 
     document.getElementById('navUp').disabled = (id === 'welcome' || id === 'end');
@@ -1485,6 +1510,12 @@ button{font:inherit;color:inherit}
       next();
       return;
     }
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.shiftKey && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' &&
+        !(t.getAttribute && t.getAttribute('role') === 'radio')) {
+      e.preventDefault();
+      if (e.key === 'ArrowRight') next(); else prev();
+      return;
+    }
     var q = qById(currentId);
     if (q && q.type === 'choice' && tag !== 'INPUT' && tag !== 'TEXTAREA' && e.key.length === 1) {
       var i = q.keys.indexOf(e.key.toUpperCase());
@@ -1494,6 +1525,42 @@ button{font:inherit;color:inherit}
 
   document.getElementById('navUp').addEventListener('click', prev);
   document.getElementById('navDown').addEventListener('click', next);
+
+  // The side cards on the ring: clicking the next one moves on (after the usual check), the previous
+  // one goes back. The front screen covers the whole stage, so this goes by where the pointer is.
+  function sideAt(e) {
+    if (!currentId || currentId === 'end' || e.target !== screens[currentId].el) return 0;
+    var inside = function (sel) {
+      var n = stage.querySelector(sel); if (!n) return false;
+      var r = n.getBoundingClientRect();
+      return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    };
+    var front = screens[currentId].el.querySelector('.q').getBoundingClientRect();
+    if (e.clientX > front.left && e.clientX < front.right) return 0;
+    return inside('.screen.r-n1 .q') ? 1 : inside('.screen.r-p1 .q') ? -1 : 0;
+  }
+  stage.addEventListener('click', function (e) { var d = sideAt(e); if (d > 0) next(); else if (d < 0) prev(); });
+  stage.addEventListener('mousemove', function (e) {
+    var d = sideAt(e);
+    stage.classList.toggle('peek-next', d > 0);
+    stage.classList.toggle('peek-prev', d < 0);
+  });
+  stage.addEventListener('mouseleave', function () { stage.classList.remove('peek-next', 'peek-prev'); });
+
+  // On touch screens a sideways swipe turns the ring (not from inside a field or the day strip).
+  var swipe = null;
+  stage.addEventListener('touchstart', function (e) {
+    var t = e.target;
+    swipe = (e.touches.length === 1 && currentId !== 'end' && !(t.closest && t.closest('input,textarea,select,.days')))
+      ? { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Date.now() } : null;
+  }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (!swipe) return;
+    var t = e.changedTouches[0], dx = t.clientX - swipe.x, dy = t.clientY - swipe.y, quick = Date.now() - swipe.at < 700;
+    swipe = null;
+    if (!quick || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    if (dx < 0) next(); else prev();
+  }, { passive: true });
 
   /* ================= BOOT ================= */
   document.body.classList.add('no-anim');
