@@ -369,8 +369,11 @@ details.shutting .pm::after{transform:rotate(90deg)}
 
 /* enroll */
 .enroll{position:relative;background:var(--olive);color:#F7F5EA;overflow:hidden;overflow:clip}
-.enroll > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:82% 50%}
-.enroll::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(to right,rgba(20,33,24,.95),rgba(20,33,24,.88) 30%,rgba(20,33,24,.5) 52%,rgba(20,33,24,.06) 76%),linear-gradient(to top,rgba(30,53,41,.75),rgba(30,53,41,0) 34%)}
+.dusk{position:absolute;inset:0;overflow:hidden}
+.dusk img,.dusk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.dusk video{opacity:0;transition:opacity 1.2s linear}
+.dusk.on video{opacity:1}
+.enroll::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(to right,rgba(20,33,24,.95),rgba(20,33,24,.88) 30%,rgba(20,33,24,.66) 56%,rgba(20,33,24,.06) 82%),linear-gradient(to top,rgba(30,53,41,.75),rgba(30,53,41,0) 34%)}
 .enroll .wrap{position:relative;z-index:2;padding-top:118px;padding-bottom:112px}
 .enroll h2{font-size:clamp(52px,6.1vw,92px)}
 .enroll .does{margin:34px 0 30px}
@@ -479,6 +482,12 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   .facts .ic{width:38px;height:38px}
   .facts li:first-child{padding-left:0}.facts li:last-child{padding-right:0}
   .pair{gap:48px}.pair article{gap:26px}.pair img{width:150px;height:188px}
+}
+@media(max-width:1300px){
+  .enroll::before{background:linear-gradient(to right,rgba(20,33,24,.95),rgba(20,33,24,.86) 50%,rgba(20,33,24,.72) 76%,rgba(20,33,24,.12)),linear-gradient(to top,rgba(30,53,41,.75),rgba(30,53,41,0) 34%)}
+}
+@media(max-width:1020px){
+  .enroll::before{background:linear-gradient(to right,rgba(20,33,24,.95),rgba(20,33,24,.86) 50%,rgba(20,33,24,.76) 88%,rgba(20,33,24,.5)),linear-gradient(to top,rgba(30,53,41,.75),rgba(30,53,41,0) 34%)}
 }
 @media(max-width:1120px){
   .press{position:static;width:auto;max-width:600px;margin-top:34px;padding:20px 24px 18px}
@@ -617,7 +626,7 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   .faq .ans{padding:0 0 22px}
   .ring{max-width:240px}
   .enroll .wrap{padding-top:250px;padding-bottom:64px}
-  .enroll > img{height:400px;object-position:79% 50%}
+  .dusk{height:400px;bottom:auto}
   .enroll::before{height:401px;background:linear-gradient(to bottom,rgba(30,53,41,.1),rgba(30,53,41,.2) 45%,rgba(30,53,41,.88) 74%,var(--olive))}
   .price > span{font-size:68px}
   .price{gap:16px}.price small{padding-left:16px;font-size:16px}
@@ -901,7 +910,10 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   </section>
 
   <section class="enroll" id="enroll">
-    <img src="https://files.leadconnectorhq.com/file/6b24aa0608b5b4cd1912683d/hills-1948.webp" width="1948" height="627" loading="lazy" decoding="async" alt="">
+    <div class="dusk" id="dusk">
+      <picture><source media="(max-width:480px)" srcset="https://files.leadconnectorhq.com/file/6b251355d3d58a684bcc564b/dusk-tall-720.webp" width="720" height="720"><img src="https://files.leadconnectorhq.com/file/6b2513550fa10ffa2c9c2f4a/dusk-1280.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""></picture>
+      <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="https://files.leadconnectorhq.com/file/6b251355d3d58a684bcc563f/dusk-1280.mp4" data-tall="https://files.leadconnectorhq.com/file/6b251355ee09a920147be3fe/dusk-tall-720.mp4"></video>
+    </div>
     <div class="wrap">
       <p class="tag">Enrollment</p>
       <h2>Join The <em>Foundation</em></h2>
@@ -1063,6 +1075,29 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   var ask=$('#ask'), go7=null;
   $$('[data-close]').forEach(function(b){ b.addEventListener('click',function(){ b.closest('dialog').close(); }); });
   ask.addEventListener('click',function(e){ if(e.target===ask) ask.close(); });
+
+  /* the sunset behind the enrollment section: loads when it comes near, rests when it is out of sight.
+     The still picture stays if a phone refuses to start a film (Safari can still show the film file as a moving picture),
+     and for visitors who asked their device for less motion. */
+  (function(){
+    var box=$('#dusk'), v=$('video',box), near=false, tried=false;
+    if(calm) return;
+    function go(){
+      if(!near || document.hidden) return;
+      var want=matchMedia('(max-width:480px)').matches?v.dataset.tall:v.dataset.wide;
+      if(v.getAttribute('src')!==want){ box.classList.remove('on'); v.src=want; }
+      v.muted=true; var p=v.play(); if(p&&p.catch) p.catch(function(e){ if(e && e.name==='NotAllowedError') asPicture(); });
+    }
+    function asPicture(){
+      if(tried || !v.paused) return; tried=true;
+      var m=new Image(); m.alt=''; m.onload=function(){ box.appendChild(m); }; m.src=v.getAttribute('src');
+    }
+    v.addEventListener('playing',function(){ box.classList.add('on'); });
+    ['touchend','click'].forEach(function(e){ addEventListener(e,function(){ if(v.paused) go(); },{passive:true}); });
+    document.addEventListener('visibilitychange',go);
+    addEventListener('resize',go);
+    new IntersectionObserver(function(es){ near=es[es.length-1].isIntersecting; if(near) go(); else v.pause(); },{rootMargin:'400px 0px'}).observe(box);
+  })();
 
   /* past onsite students: the GoHighLevel request form, loaded the first time it opens */
   (function(){
