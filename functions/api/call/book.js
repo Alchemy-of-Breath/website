@@ -2,17 +2,20 @@
 // Body: { first_name, last_name, email, phone, start (ISO), timezone, source, website (honeypot, empty) }
 // Creates/updates the GHL contact, then the appointment on the round-robin calendar (GHL assigns the
 // host, makes the Zoom link and sends its usual confirmation). Answers:
-//   200 { ok, start, end, minutes, meetingUrl, key }   booked (meetingUrl '' if GHL hasn't made it yet;
-//                                    key lets the page move the call: /api/call/reschedule)
+//   200 { ok, start, end, minutes, meetingUrl, host, key }   booked (meetingUrl '' if GHL hasn't made it
+//                                    yet; host { name, photo } or null; key lets the page move the call:
+//                                    /api/call/reschedule)
 //   409 { code: 'slot_taken' }       the time is no longer free: the page reloads the times
 //   422 { fields }                   details to fix
+//   502 { code: 'unsure', error }    GHL didn't answer in time and the call may be booked: no second try
 //   502/503 { code }                 GHL unreachable or not set up: the page falls back to the booking page
 import {
   json, preflight, guardPost, readBody, clientIp, ipHash, rateLimited, str, validEmail, nameError,
   normalizePhone, phoneError,
 } from '../../../booking-lib/core.js';
 import {
-  callsEnabled, freeSlots, upsertContact, createAppointment, zoomUrl, meetingUrlOf, moveKey, CALL_MINUTES,
+  callsEnabled, freeSlots, upsertContact, createAppointment, callDetails, findAppointment,
+  noAnswer, moveKey, CALL_MINUTES, UNSURE,
 } from '../../../booking-lib/ghl-calls.js';
 
 export const onRequestOptions = ({ request, env }) => preflight(request, env);
@@ -59,12 +62,17 @@ export async function onRequestPost({ request, env }) {
   if (!contactId) return send({ ok: false, code: 'unavailable', step: 'contact' }, 502);
 
   const res = await createAppointment(env, { contactId, start, name: `${first} ${last}`.trim() });
-  if (res.ok && res.data && res.data.id) {
-    const meetingUrl = zoomUrl(res.data.address) || await meetingUrlOf(env, res.data.id);
+  let appt = res.ok && res.data && res.data.id ? res.data : null;
+  if (!appt && noAnswer(res)) { // it may be booked all the same: look before telling anyone it isn't
+    appt = await findAppointment(env, { contactId, start });
+    if (appt === undefined) return send(UNSURE, 502);
+  }
+  if (appt) {
+    const { meetingUrl, host } = await callDetails(env, appt, appt.id);
     return send({
       ok: true, start: new Date(start).toISOString(), end: new Date(start + CALL_MINUTES * 60000).toISOString(),
-      minutes: CALL_MINUTES, meetingUrl,
-      key: await moveKey(env, { id: res.data.id, contactId, start, name: `${first} ${last}`.trim() }),
+      minutes: CALL_MINUTES, meetingUrl, host,
+      key: await moveKey(env, { id: appt.id, contactId, start, name: `${first} ${last}`.trim() }),
     });
   }
   // GHL refuses a time it no longer has free with a 4xx; anything else is an outage or a setup problem.

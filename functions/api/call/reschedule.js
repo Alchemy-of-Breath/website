@@ -4,23 +4,25 @@
 // the page can be moved here, and only until they start. GHL keeps the host and sends its reschedule
 // notice. If GHL refuses because that host is not free at the new time, the call is booked again (the
 // round robin picks a free host) and the old one is cancelled without a notice.
-//   200 { ok, start, end, minutes, meetingUrl, key }   moved (key: for moving it again)
+//   200 { ok, start, end, minutes, meetingUrl, host, key }   moved (key: for moving it again)
 //   409 { code: 'slot_taken' }        the time is no longer free: the page reloads the times
 //   409 { code: 'started' }           the call has already started
 //   400 { code: 'invalid' }           not a key this server made
 //   429 { code: 'too_many' }          too many moves
+//   502 { code: 'unsure', error }     GHL didn't answer in time and the call may be moved
 //   502/503 { code }                  GHL unreachable or not set up: the page points to the confirmation email
 import {
   json, preflight, guardPost, readBody, clientIp, ipHash, rateLimited, str,
 } from '../../../booking-lib/core.js';
 import {
   callsEnabled, freeSlots, createAppointment, moveAppointment, cancelAppointment, readMoveKey, moveKey,
-  zoomUrl, meetingUrlOf, CALL_MINUTES,
+  readAppointment, callDetails, findAppointment, noAnswer, CALL_MINUTES, UNSURE,
 } from '../../../booking-lib/ghl-calls.js';
 
 export const onRequestOptions = ({ request, env }) => preflight(request, env);
 
 const TAKEN = { ok: false, code: 'slot_taken', error: 'That time has just been taken. Please choose another.' };
+const UNSURE_MOVE = { ...UNSURE, error: 'Our calendar is slow to answer, so your call may already be moved. Check your email for the new time before you try again.' };
 const refused = status => [400, 409, 422].includes(status); // GHL's answer for a time it can't give
 
 export async function onRequestPost({ request, env }) {
@@ -54,19 +56,30 @@ export async function onRequestPost({ request, env }) {
 
   let id = call.id;
   let res = await moveAppointment(env, id, start);
-  if (!res.ok) {
+  let appt = res.ok ? (res.data && (res.data.appointment || res.data)) || {} : null;
+  if (!appt && noAnswer(res)) { // it may have moved all the same
+    const now = await readAppointment(env, id);
+    if (!now) return send(UNSURE_MOVE, 502);
+    if (Date.parse(now.startTime) !== start) return send({ ok: false, code: 'unavailable' }, 502);
+    appt = now;
+  }
+  if (!appt) {
     if (!refused(res.status)) return send({ ok: false, code: 'unavailable' }, 502);
     // The host isn't free then, though someone else is: book the new time, then cancel the old call.
     res = await createAppointment(env, { contactId: call.contactId, start, name: call.name });
-    if (!res.ok || !res.data || !res.data.id) return refused(res.status) ? send(TAKEN, 409) : send({ ok: false, code: 'unavailable' }, 502);
-    id = res.data.id;
+    appt = res.ok && res.data && res.data.id ? res.data : null;
+    if (!appt && noAnswer(res)) {
+      appt = await findAppointment(env, { contactId: call.contactId, start });
+      if (appt === undefined) return send(UNSURE_MOVE, 502);
+    }
+    if (!appt) return refused(res.status) ? send(TAKEN, 409) : send({ ok: false, code: 'unavailable' }, 502);
+    id = appt.id;
     await cancelAppointment(env, call.id); // logged if it fails; the new call stands either way
   }
-  const appt = res.data && (res.data.appointment || res.data);
-  const meetingUrl = zoomUrl(appt && appt.address) || await meetingUrlOf(env, id);
+  const { meetingUrl, host } = await callDetails(env, appt, id);
   return send({
     ok: true, start: new Date(start).toISOString(), end: new Date(start + CALL_MINUTES * 60000).toISOString(),
-    minutes: CALL_MINUTES, meetingUrl,
+    minutes: CALL_MINUTES, meetingUrl, host,
     key: await moveKey(env, { id, contactId: call.contactId, start, name: call.name }),
   });
 }

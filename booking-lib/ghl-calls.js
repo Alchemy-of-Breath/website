@@ -4,8 +4,9 @@
 // Needs one Cloudflare Pages secret: GHL_API_TOKEN, a Private Integration token of the Alchemy of
 // Breath sub-account (GHL: Settings → Private Integrations) with the scopes
 //   calendars.readonly · calendars/events.write · contacts.write
-// and, optionally, calendars/events.readonly: if GHL adds the Zoom link a moment after the booking
-// rather than in its reply, that scope lets /api/call/book read it back so the page can show it.
+// and, recommended, calendars/events.readonly. With it /api/call/book can read a booking back: for the
+// Zoom link or the host if GHL's reply didn't carry them, and to find out whether a call was booked when
+// GHL took too long to answer. GET /api/booking/health?check=calls shows which scopes the token has.
 // Without it both endpoints answer 503 not_configured and the page sends people to the
 // speak-with-a-graduate booking page instead, as before.
 //
@@ -18,13 +19,23 @@ export const GHL_VERSION = 'v3';
 export const LOCATION_ID = '5lz2Wm44CNDwLSZWgAPf';
 export const CALL_CALENDAR_ID = 'dgEobqDTFs9zKBhq7G6j';
 export const CALL_MINUTES = 45;
+const SLOW = 25000; // GHL makes the Zoom meeting before it answers a booking, which can take well over 8 s
 const LOOKAHEAD_DAYS = 7; // the calendar itself only opens 4 days ahead; GHL leaves the rest out
 
 export const callsEnabled = env => !!(env && typeof env.GHL_API_TOKEN === 'string' && env.GHL_API_TOKEN.length >= 20);
+/* The calendar's hosts, by GHL user id, for the booked screen. Add a line when someone joins the round
+   robin; a host who isn't here is shown as "an Alchemy of Breath graduate". No photo: their initials. */
+const HOSTS = {
+  C4vaxui3ROulRGr6G0mz: { name: 'Kate Stephens', photo: '/assets/booking/advisors/kate-stephens.jpg' },
+  uo2znkh4hAV7mWMLiGOI: { name: 'Rhiannon Silver-Gilmore', photo: '/assets/booking/advisors/rhiannon-silver-gilmore.jpg' },
+  SdiAHkFlQDuOL9Se1RO9: { name: 'Daphne Cohn', photo: '' },
+};
+export const hostOf = id => (typeof id === 'string' && Object.hasOwn(HOSTS, id) ? HOSTS[id] : null);
+
 export const calendarId = env => (env && env.GHL_CALL_CALENDAR_ID) || CALL_CALENDAR_ID;
 
-/* One GHL request. Resolves { ok, status, data }; never throws. */
-export async function ghl(env, method, path, { query, body } = {}) {
+/* One GHL request. Resolves { ok, status, data }; never throws. Status 0: no answer in time. */
+export async function ghl(env, method, path, { query, body, wait = 8000 } = {}) {
   const u = new URL(GHL_API + path);
   if (query) Object.keys(query).forEach(k => { if (query[k] != null) u.searchParams.set(k, String(query[k])); });
   let r;
@@ -36,7 +47,7 @@ export async function ghl(env, method, path, { query, body } = {}) {
         ...(body ? { 'Content-Type': 'application/json' } : {}),
       },
       body: body ? JSON.stringify(body) : undefined,
-      signal: timeoutSignal(8000),
+      signal: timeoutSignal(wait),
     });
   } catch (e) {
     return { ok: false, status: 0, data: null };
@@ -68,6 +79,9 @@ export async function freeSlots(env, { fresh = false } = {}) {
   return { ok: true, slots: list };
 }
 
+/* GHL gave no usable answer, so whether it did the work is unknown. */
+export const noAnswer = res => res.status === 0 || res.status >= 500;
+
 /* Create or update the contact by email/phone (follows the location's duplicate-contact setting). */
 export async function upsertContact(env, c) {
   const body = {
@@ -76,7 +90,9 @@ export async function upsertContact(env, c) {
   };
   if (c.phone) body.phone = c.phone;
   if (c.timezone) body.timezone = c.timezone;
-  const res = await ghl(env, 'POST', '/contacts/upsert', { body });
+  let res = await ghl(env, 'POST', '/contacts/upsert', { body, wait: 12000 });
+  // Safe to send twice: the second one updates the same contact.
+  if (noAnswer(res) || res.status === 429) res = await ghl(env, 'POST', '/contacts/upsert', { body, wait: 12000 });
   const id = res.data && res.data.contact && res.data.contact.id;
   if (!res.ok || !id) { logError('call.contact.ghl', { status: res.status, type: 'ghl_error' }); return null; }
   return id;
@@ -85,20 +101,47 @@ export async function upsertContact(env, c) {
 /* The appointment's Zoom join link: GHL keeps it in `address`. Anything else is ignored. */
 export const zoomUrl = a => (typeof a === 'string' && /^https:\/\/([a-z0-9-]+\.)*zoom\.us\/[^\s"'<>]+$/i.test(a) ? a : '');
 
-/* Read the Zoom link of a just-booked appointment, for when GHL's booking reply didn't carry it yet. */
-export async function meetingUrlOf(env, appointmentId) {
-  if (!appointmentId) return '';
-  await new Promise(r => setTimeout(r, 1500));
-  const res = await ghl(env, 'GET', `/calendars/events/appointments/${encodeURIComponent(appointmentId)}`);
-  const appt = res.data && (res.data.appointment || res.data.event || res.data);
-  const url = res.ok && appt ? zoomUrl(appt.address) : '';
-  if (!url) logError('call.zoom.ghl', { status: res.status, type: res.ok ? 'no_link' : 'ghl_error' });
-  return url;
+/* One appointment as GHL has it now, or null (needs calendars/events.readonly). */
+export async function readAppointment(env, id) {
+  const res = await ghl(env, 'GET', `/calendars/events/appointments/${encodeURIComponent(id)}`);
+  return (res.ok && res.data && (res.data.appointment || res.data.event || res.data)) || null;
 }
+
+/* What the booked screen shows besides the time: the Zoom link and who the call is with. Both come from
+   GHL's reply; if one is missing (GHL can add them a moment later) the appointment is read once more. */
+export async function callDetails(env, appt, id) {
+  let url = zoomUrl(appt && appt.address), userId = (appt && appt.assignedUserId) || '';
+  if (!url || !userId) {
+    await new Promise(r => setTimeout(r, 1500));
+    const now = await readAppointment(env, id);
+    if (now) { url = url || zoomUrl(now.address); userId = userId || now.assignedUserId || ''; }
+    if (!url) logError('call.zoom.ghl', { type: now ? 'no_link' : 'not_readable' });
+  }
+  if (userId && !hostOf(userId)) logError('call.host', { type: 'unknown_host' });
+  return { meetingUrl: url, host: hostOf(userId) };
+}
+
+/* Did a booking GHL never answered go through? Resolves the appointment, null if there is none, or
+   undefined if that can't be told (no calendars/events.readonly scope, or GHL still isn't answering). */
+export async function findAppointment(env, { contactId, start }) {
+  const res = await ghl(env, 'GET', '/calendars/events', {
+    query: { locationId: LOCATION_ID, calendarId: calendarId(env), startTime: start - 60000, endTime: start + CALL_MINUTES * 60000 },
+  });
+  if (!res.ok || !res.data || !Array.isArray(res.data.events)) return undefined;
+  return res.data.events.find(e => e && e.contactId === contactId && Date.parse(e.startTime) === start &&
+    !e.deleted && e.appointmentStatus !== 'cancelled') || null;
+}
+
+/* The answer when it can't be told whether a call was booked or moved. */
+export const UNSURE = {
+  ok: false, code: 'unsure',
+  error: 'Our calendar is slow to answer, so your call may already be booked. Check your email for a confirmation before you choose another time.',
+};
 
 /* Book the call. No host is named, so the round robin assigns one and its Zoom link is used. */
 export async function createAppointment(env, { contactId, start, name }) {
   const res = await ghl(env, 'POST', '/calendars/events/appointments', {
+    wait: SLOW,
     body: {
       calendarId: calendarId(env), locationId: LOCATION_ID, contactId,
       startTime: new Date(start).toISOString(), endTime: new Date(start + CALL_MINUTES * 60000).toISOString(),
@@ -125,6 +168,7 @@ export async function callScopes(env) {
 /* Move a booked call. GHL keeps the host and the Zoom meeting, and sends its usual reschedule notice. */
 export async function moveAppointment(env, id, start) {
   const res = await ghl(env, 'PUT', `/calendars/events/appointments/${encodeURIComponent(id)}`, {
+    wait: SLOW,
     body: { startTime: new Date(start).toISOString(), endTime: new Date(start + CALL_MINUTES * 60000).toISOString(), toNotify: true },
   });
   if (!res.ok) logError('call.move.ghl', { status: res.status, type: 'ghl_error' });

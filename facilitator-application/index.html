@@ -353,6 +353,52 @@ button{font:inherit;color:inherit}
 .demo p{padding:0 16px 12px;font-size:.88rem;color:var(--slate)}
 .demo pre{margin:0 16px 14px;padding:14px;max-height:320px;overflow:auto;border-radius:8px;background:#221F20;color:#F3E6CB;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
 
+/* Behind the call times: a soft sky. The sun and moon turn round it like the hands of a 24-hour clock and
+   stop at the day and time being picked (see `sky` in the script). sky-dark: night, so light text on dark glass. */
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility 0s linear .9s}
+.sky-on .sky{opacity:1;visibility:visible;transition:opacity .9s var(--ease),visibility 0s}
+.sky-on .flow{visibility:hidden;transition:visibility 0s linear .9s}
+.sky i{position:absolute;inset:0;opacity:0;transition:opacity .7s linear}
+.sky .s-morning{opacity:1;background:linear-gradient(180deg,#B9D9EE 0%,#DFEEF4 46%,#FCE9CC 100%)}
+.sky .s-afternoon{background:linear-gradient(180deg,#9DCDEC 0%,#D3EAF5 52%,#FBE3A6 100%)}
+.sky .s-evening{background:linear-gradient(180deg,#8E9DC8 0%,#E3AFAE 52%,#F8C283 100%)}
+.sky .s-night{background:linear-gradient(180deg,#0B1430 0%,#1A2950 56%,#3A4778 100%)}
+.sky .s-night::before{content:"";position:absolute;inset:0;background:var(--stars) 0 0/192px 96px;filter:blur(.6px);opacity:.8;
+  -webkit-mask-image:linear-gradient(#000 30%,transparent 82%);mask-image:linear-gradient(#000 30%,transparent 82%)}
+.sky[data-part=afternoon] .s-afternoon,.sky[data-part=evening] .s-afternoon,.sky[data-part=night] .s-afternoon,
+.sky[data-part=evening] .s-evening,.sky[data-part=night] .s-evening,.sky[data-part=night] .s-night{opacity:1}
+.orb{position:absolute;left:0;top:0;width:var(--d);height:var(--d);margin:calc(var(--d) / -2);border-radius:50%;opacity:0;will-change:transform,opacity}
+.orb::before{content:"";position:absolute;inset:calc(var(--d) * -1.25);border-radius:50%;background:radial-gradient(closest-side,var(--halo) 0%,transparent 100%)}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--disc);filter:blur(5px)}
+.sun{--d:132px;--halo:rgba(255,214,120,.78);--disc:radial-gradient(circle,#FFF8E0 0%,#FFE08A 62%,#FFCB5C 100%)}
+.moon{--d:108px;--halo:rgba(196,210,255,.34);--disc:radial-gradient(circle at 34% 38%,rgba(150,160,190,.5) 0 11%,transparent 13%),radial-gradient(circle at 62% 60%,rgba(150,160,190,.42) 0 15%,transparent 17%),radial-gradient(circle at 60% 26%,rgba(150,160,190,.34) 0 8%,transparent 10%),radial-gradient(circle at 42% 42%,#FFFDF4 0%,#EDE6D2 70%,#D9D3C6 100%)}
+.sky-on .bar{background:none}
+.sky-on .mark img{transition:filter .6s var(--ease)}
+.sky-dark .mark img{filter:brightness(0) invert(1)}
+.sky-on .screen:not(.is-active){opacity:0;visibility:hidden}
+.sky-on #s-end{--fade:env(safe-area-inset-top,0px);-webkit-mask-image:linear-gradient(transparent calc(var(--fade) + 56px),#000 calc(var(--fade) + 84px));mask-image:linear-gradient(transparent calc(var(--fade) + 56px),#000 calc(var(--fade) + 84px))}
+.sky-on #s-end .q{--slate:#3C5060;--gold-text:#6F4A10;background:rgba(255,255,255,.64);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 64px rgba(34,31,32,.14);color:var(--ink);
+  transition:background-color .6s var(--ease),border-color .6s var(--ease),color .6s var(--ease)}
+.sky-on #s-end .tz{background:rgba(255,255,255,.94)}
+.sky-dark #s-end .q{--ink:#F4EFE6;--ink-soft:#DEDDDF;--slate:#C3CDDC;--gold-text:#EBDAA6;background:rgba(15,23,45,.66);border-color:rgba(244,239,230,.18)}
+.sky-dark #s-end :is(.sug,.time,.day,.when,.tz,.tz-select,.conf,.cal-btn,.err,.btn:not(.btn-quiet)){--ink:#221F20;--ink-soft:#4A4546;--slate:#4A6070;--gold-text:#8A5F1C}
+.sky-dark #s-end .p-night{--p-line:#5A6C94}
+.sky-dark #s-end .tlabel>span{color:var(--gold-text)}
+.sky-dark #s-end .btn-quiet:hover{background:rgba(244,239,230,.1)}
+@media(max-width:560px){
+  .sun{--d:104px}.moon{--d:84px}
+  .sky-on #s-end{padding-inline:8px}
+  .sky-on #s-end .q{padding:20px 14px 24px;border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){.sky,.sky i,.sky-on #s-end .q,.sky-on .mark img{transition-duration:.2s}}
+
+/* who the call is with */
+.conf-host{align-items:center;gap:16px}
+.avatar{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;overflow:hidden;background:var(--gold-wash);border:1px solid var(--gold);color:var(--gold-text);font:400 1.35rem/1 var(--serif)}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.host-name{font:400 1.25rem/1.75rem var(--serif);color:var(--ink)}
+.host-role{font-size:.875rem;line-height:1.25rem;color:var(--slate)}
+
 /* up / down */
 .nav{position:fixed;z-index:4;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(34,31,32,.12)}
 .nav button{width:44px;height:40px;border:0;background:var(--gold-deep);color:var(--ink);display:grid;place-items:center;cursor:pointer}
@@ -403,6 +449,7 @@ button{font:inherit;color:inherit}
 <body class="no-anim">
 
 <div class="flow" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>
+<div class="sky" id="sky" data-part="morning" aria-hidden="true"><i class="s-morning"></i><i class="s-afternoon"></i><i class="s-evening"></i><i class="s-night p-night"></i><b class="orb sun"></b><b class="orb moon"></b></div>
 <div class="progress" role="progressbar" aria-label="Application progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress"></i></div>
 <header class="bar">
   <a class="mark" href="https://alchemyofbreath.com/" target="_top" aria-label="Alchemy of Breath home">
@@ -796,6 +843,7 @@ button{font:inherit;color:inherit}
   function show(id, dir) {
     var nxt = screens[id];
     currentId = id;
+    if (id !== 'end') sky.off();
     layout();
     nxt.el.scrollTop = 0;
 
@@ -828,6 +876,7 @@ button{font:inherit;color:inherit}
     if (currentId === 'welcome') { show(visibleList()[0].id, 1); return; }
     var q = qById(currentId);
     if (!q) return;
+    readFields(q);
     var msg = validate(q);
     setError(q, msg);
     if (msg) {
@@ -878,6 +927,15 @@ button{font:inherit;color:inherit}
     s.otherField.hidden = false;
     setError(q, '');
     setTimeout(function () { s.otherInput.focus({ preventScroll: true }); }, 30);
+  }
+
+  // Take what the fields show. A browser that brings a returning visitor's text back (Back, reload,
+  // autofill) doesn't always tell the page, and the answer would then count as missing.
+  function readFields(q) {
+    var s = screens[q.id];
+    if (s.inputs) s.inputs.forEach(function (n, i) { answers[q.fields[i].id] = n.value; });
+    else if (s.input) answers[q.id] = s.input.value;
+    if (s.otherInput && answers[q.id] === OTHER) answers[q.id + '_other'] = s.otherInput.value;
   }
 
   function validate(q) {
@@ -960,7 +1018,7 @@ button{font:inherit;color:inherit}
       busy = false;
       s.status.hidden = true;
       if (s.btn) s.btn.disabled = false;
-      clearDraft();
+      saveDraft(); // kept (14 days, this browser only), so someone who comes back to book doesn't start over
       if (window.fbq && !isDemo()) {
         // Coach ad: a standard Lead, only for qualified applicants (Q1 "Yes"), so Meta learns from them.
         if (COACHES) { if (o === 'booking') fbq('track', 'Lead', { content_name: 'Coach Application', content_category: 'coach-ad' }); }
@@ -995,9 +1053,9 @@ button{font:inherit;color:inherit}
 
   /* ================= CALL BOOKING (step 2) ================= */
   // Resolves the API's JSON with its HTTP status; network failures resolve { ok: false, code: 'network' }.
-  function api(path, opts) {
+  function api(path, opts, wait) {
     var ctrl = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, wait || 15000);
     var o = { signal: ctrl ? ctrl.signal : undefined };
     Object.keys(opts || {}).forEach(function (k) { o[k] = opts[k]; });
     return fetch(CONFIG.apiBase + path, o).then(function (r) {
@@ -1088,13 +1146,59 @@ button{font:inherit;color:inherit}
   var ZONES_FALLBACK = ['Pacific/Honolulu', 'America/Los_Angeles', 'America/Denver', 'America/Chicago', 'America/New_York',
     'America/Sao_Paulo', 'Europe/London', 'Europe/Paris', 'Europe/Athens', 'Africa/Johannesburg', 'Asia/Dubai', 'Asia/Kolkata',
     'Asia/Bangkok', 'Asia/Makassar', 'Asia/Singapore', 'Asia/Tokyo', 'Australia/Perth', 'Australia/Sydney', 'Pacific/Auckland', 'UTC'];
-  function periodOf(t) {
-    var hr = localHour(t);
+  function periodAt(hr) {
     for (var i = 0; i < PERIODS.length; i++) if (hr >= PERIODS[i].from && hr < PERIODS[i].to) return PERIODS[i].id;
     return 'night';
   }
+  function periodOf(t) { return periodAt(localHour(t)); }
   function isNight(t) { return periodOf(t) === 'night'; }
   function isBest(t) { var hr = localHour(t); return hr >= BEST_FROM && hr < BEST_TO; }
+
+  /* The sky behind the call times. `cur` is a moment in hours of the visitor's calendar (day number x 24 +
+     hour). Going to another moment turns the sun and moon round the screen, noon and midnight at the top,
+     through every hour between, so the next day is one full turn. */
+  var sky = (function () {
+    var el = document.getElementById('sky'), sun = el.querySelector('.sun'), moon = el.querySelector('.moon');
+    var cur = null, raf = 0, on = false;
+    function hoursOf(t) {
+      var d = F.key.format(t).split('/');
+      return Date.UTC(+d[2], +d[1] - 1, +d[0]) / 36e5 + localHour(t);
+    }
+    function hourOf(x) { return ((x % 24) + 24) % 24; }
+    function clamp(x) { return Math.max(0, Math.min(1, x)); }
+    function put(orb, a, seen) {
+      var w = window.innerWidth, hgt = window.innerHeight;
+      orb.style.transform = 'translate3d(' + (w / 2 + Math.min(w * .4, 560) * Math.sin(a)).toFixed(1) + 'px,' + (hgt * .52 - (hgt * .52 - 92) * Math.cos(a)).toFixed(1) + 'px,0)';
+      orb.style.opacity = seen.toFixed(3);
+    }
+    function place(x) {
+      cur = x;
+      var hr = hourOf(x), a = (hr - 12) / 12 * Math.PI, up = Math.cos(a);
+      put(sun, a, clamp((up + .35) / .45));
+      put(moon, a + Math.PI, clamp(-up / .4));
+      el.setAttribute('data-part', periodAt(hr));
+    }
+    function dark(x) { document.body.classList.toggle('sky-dark', periodAt(hourOf(x)) === 'night'); }
+    function to(t) {
+      var goal = hoursOf(t);
+      if (!on) { on = true; place(hoursOf(Date.now())); dark(cur); document.body.classList.add('sky-on'); }
+      cancelAnimationFrame(raf);
+      var gap = goal - cur;
+      if (Math.abs(gap) > 48) { cur = goal - (gap > 0 ? 1 : -1) * (24 + Math.abs(gap) % 24); gap = goal - cur; } // two turns at most
+      if (reduceMotion || document.hidden || Math.abs(gap) < .01) { place(goal); dark(goal); return; }
+      var from = cur, ms = 900 + Math.abs(gap) * 28, t0 = 0, flipped = false;
+      raf = requestAnimationFrame(function step(now) {
+        t0 = t0 || now;
+        var k = Math.min(1, (now - t0) / ms);
+        if (!flipped && k > .4) { flipped = true; dark(goal); } // the text turns once, not at every night passed
+        place(k < 1 ? from + gap * (.5 - Math.cos(Math.PI * k) / 2) : goal);
+        if (k < 1) raf = requestAnimationFrame(step);
+      });
+    }
+    function off() { cancelAnimationFrame(raf); on = false; document.body.classList.remove('sky-on', 'sky-dark'); }
+    window.addEventListener('resize', function () { if (on) place(cur); });
+    return { to: to, off: off };
+  })();
 
   // A clock face showing t in the visitor's time zone. When t changes the hands turn the short way round.
   function clockEl(t, size) {
@@ -1158,10 +1262,10 @@ button{font:inherit;color:inherit}
   }
 
   // Add-to-calendar links for the booked call: Google, Outlook.com and an .ics file for everything else.
-  function calendarLinks(t, end, zoom) {
+  function calendarLinks(t, end, zoom, host) {
     var title = 'Free Facilitator Training call · Alchemy of Breath';
     var place = zoom || 'Zoom (link in your confirmation email)';
-    var body = 'Your free call with an Alchemy of Breath graduate.\n\n' +
+    var body = 'Your free call with ' + (host ? host + ' from Alchemy of Breath' : 'an Alchemy of Breath graduate') + '.\n\n' +
       (zoom ? 'Join on Zoom: ' + zoom : 'Your Zoom link is in your confirmation email.') +
       '\n\nNothing to prepare. Find a quiet spot and bring your questions.';
     var stamp = function (x) { return new Date(x).toISOString().replace(/[-:]|\.\d{3}/g, ''); };
@@ -1183,6 +1287,19 @@ button{font:inherit;color:inherit}
         startdt: new Date(t).toISOString(), enddt: new Date(end).toISOString(), body: body, location: place }),
       ics: icsHref, icsText: ics
     };
+  }
+  // The advisor's photo, or their initials if there is none or it doesn't load.
+  function avatar(host) {
+    var el = h('span', { class: 'avatar', 'aria-hidden': 'true' });
+    var letters = host.name.split(/\s+/).map(function (w) { return w.charAt(0); });
+    var initials = letters[0] + (letters.length > 1 ? letters[letters.length - 1] : '');
+    if (typeof host.photo === 'string' && /^\/assets\/[\w\/.-]+$/.test(host.photo)) {
+      var img = h('img', { alt: '', width: '64', height: '64' });
+      img.onerror = function () { el.textContent = initials; };
+      img.src = CONFIG.apiBase + host.photo;
+      el.appendChild(img);
+    } else el.textContent = initials;
+    return el;
   }
   function copyBtn(text) {
     var label = h('span', { 'aria-live': 'polite', text: 'Copy link' });
@@ -1338,6 +1455,12 @@ button{font:inherit;color:inherit}
       each(sugs.children, function (b) { b.setAttribute('aria-pressed', String(b._t === st.start)); });
       each(times.querySelectorAll('.time'), function (b) { b.setAttribute('aria-pressed', String(b._t === st.start)); });
       each(days.children, function (b, i) { b.setAttribute('aria-pressed', String(st.order[i] === st.day)); });
+      aimSky();
+    }
+    function aimSky() { // the picked time, or the middle of the picked day
+      var at = st.start, off = 99;
+      if (!at) (st.byDay[st.day] || []).forEach(function (t) { var o = Math.abs(localHour(t) - 13); if (o < off) { off = o; at = t; } });
+      if (at) sky.to(at);
     }
     function drawWhen() {
       when.hidden = !st.start || !check.hidden;
@@ -1348,7 +1471,7 @@ button{font:inherit;color:inherit}
       tzBtn.disabled = tzSel.disabled = st.busy;
       bookBtn.disabled = !st.start || st.busy;
       bookBtn.textContent = '';
-      if (st.busy) { bookBtn.textContent = move ? 'Moving your call…' : 'Booking…'; return; }
+      if (st.busy) { bookBtn.textContent = st.slow ? 'Still working, please wait…' : move ? 'Moving your call…' : 'Booking…'; return; }
       if (!st.start) { bookBtn.textContent = 'Choose a time'; return; }
       bookBtn.appendChild(document.createTextNode((move ? 'Move to ' : 'Book ') + shortWhen(st.start)));
       bookBtn.appendChild(svg(ARROW));
@@ -1479,6 +1602,7 @@ button{font:inherit;color:inherit}
       }
       if (isNight(t) && st.nightOk !== t) { askNight(t); return; }
       st.busy = true; err.hidden = true; updateBtn();
+      var slowTimer = setTimeout(function () { st.slow = true; updateBtn(); }, 7000);
       api(move ? '/api/call/reschedule' : '/api/call/book', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1486,8 +1610,8 @@ button{font:inherit;color:inherit}
           first_name: p.first_name, last_name: p.last_name, email: p.email, phone: p.phone,
           start: new Date(t).toISOString(), timezone: TZ, source: CONFIG.source, website: ''
         })
-      }).then(function (d) {
-        st.busy = false;
+      }, 60000).then(function (d) { // the calendar makes the Zoom meeting first, which can take a while
+        st.busy = st.slow = false; clearTimeout(slowTimer);
         if (d.ok) { var was = move; move = null; return booked(Date.parse(d.start) || t, d, was ? 'moved' : ''); }
         if (d.code === 'slot_taken') {
           st.gone[t] = true; st.start = null; st.taken++;
@@ -1496,7 +1620,12 @@ button{font:inherit;color:inherit}
           return;
         }
         updateBtn();
-        if ((d.code === 'too_many' || d.code === 'started') && d.error) { showErr(d.error); return; }
+        if ((d.code === 'too_many' || d.code === 'started' || d.code === 'unsure') && d.error) { showErr(d.error); return; }
+        if (d.code === 'network') { // no answer reached this page, so it may have gone through
+          showErr(navigator.onLine === false ? 'You seem to be offline. Check your connection and try again.'
+            : 'We didn’t get an answer, so your call may already be ' + (move ? 'moved' : 'booked') + '. Check your email for a confirmation before you try again.');
+          return;
+        }
         if (move) { showErr('We couldn’t move your call just now. Your current time is still booked. ' + EMAIL_LINK); return; }
         showErr('We couldn’t book that time just now. You can choose a time on our booking page instead.');
         useBookingPage('Open the booking page');
@@ -1506,10 +1635,12 @@ button{font:inherit;color:inherit}
     // how: '' a new booking, 'moved' after a reschedule, 'kept' back from choosing a new time
     function booked(t, d, how) {
       shown = { t: t, d: d, how: how };
+      sky.to(t);
       if (!how && window.fbq) fbq('track', 'Schedule', { content_name: COACHES ? 'Coach Application Call' : 'Facilitator Application Call' });
       var mins = (d && +d.minutes) || CALL_MIN, end = t + mins * 60000;
       var zoom = d && typeof d.meetingUrl === 'string' && /^https:\/\/([a-z0-9-]+\.)*zoom\.us\//i.test(d.meetingUrl) ? d.meetingUrl : '';
-      var cal = calendarLinks(t, end, zoom);
+      var host = d && d.host && typeof d.host.name === 'string' && d.host.name ? d.host : null;
+      var cal = calendarLinks(t, end, zoom, host && host.name);
       function row(icon, kids) { return h('div', { class: 'conf-row' }, [h('span', { class: 'conf-ico' }, [svg(icon, 18)]), h('div', { class: 'conf-body' }, kids)]); }
       box.textContent = '';
       box.appendChild(h('p', { class: 'eyebrow', text: how === 'moved' ? 'Call moved' : 'Call booked' }));
@@ -1518,6 +1649,10 @@ button{font:inherit;color:inherit}
       var canMove = !!(d && d.key);
       if (canMove) box.appendChild(h('p', { class: 'when-fix' }, ['Wrong time? ', h('button', { type: 'button', class: 'linkish', onclick: startMove }, ['Reschedule'])]));
       box.appendChild(h('div', { class: 'conf' }, [
+        host ? h('div', { class: 'conf-row conf-host' }, [avatar(host), h('div', { class: 'conf-body' }, [
+          h('p', { class: 'host-role', text: 'You’ll speak with' }),
+          h('p', { class: 'host-name', text: host.name }),
+          h('p', { class: 'host-role', text: 'Success advisor at Alchemy of Breath' })])]) : null,
         row(VIDEO, zoom ? [
           h('p', { class: 'conf-v', text: mins + ' minutes on Zoom' }),
           h('div', { class: 'conf-join' }, [
@@ -1528,7 +1663,7 @@ button{font:inherit;color:inherit}
           h('p', { class: 'conf-v', text: mins + ' minutes on Zoom' }),
           h('p', { class: 'zoom-url', text: 'Your Zoom link is in your confirmation email.' })
         ]),
-        row(USER, [h('p', { class: 'conf-v', text: 'With an Alchemy of Breath graduate' })]),
+        host ? null : row(USER, [h('p', { class: 'conf-v', text: 'With an Alchemy of Breath graduate' })]),
         row(MAIL, [h('p', { class: 'conf-v', text: (how === 'moved' ? 'Booking updated for ' : 'Confirmation sent to ') + p.email })])
       ]));
       box.appendChild(h('div', { class: 'addcal' }, [
