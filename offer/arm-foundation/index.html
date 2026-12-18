@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- AOB-UTM:start -->
+<script>
+/* AoB UTM keeper: remembers the campaign tags a visitor arrived with and hands
+   them to GoHighLevel on whatever page they later sign up on.
+   - Stores utm_*, fbclid, gclid, msclkid from the landing URL for 90 days
+     (latest campaign wins), in localStorage and an .alchemyofbreath.com cookie.
+   - Seeds GHL's own form_embed.js memory (sessionStorage "UPS"), so GHL forms
+     attribute the contact to the campaign even when the form page has no tags.
+   - Adds the tags to GHL form/booking iframes and to links into GHL funnels
+     (go. / breathcamp. / link.alchemyofbreath.com), so hidden fields with a
+     matching query key are filled too.
+   - Adds them to links into the facilitator application (/facilitator-application/),
+     whose embed forwards its own query string into the form.
+   Source: tools/utm/aob-utm.js. Inlined into every page by tools/utm/inject.py. */
+(function(){
+  var KEYS=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','fbclid','gclid','msclkid'];
+  var STORE='aob_utm', DAYS=90, MS=DAYS*864e5;
+  var ls=function(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } };
+  var qs=new URLSearchParams(location.search), got={}, any=false;
+  KEYS.forEach(function(k){ var v=qs.get(k); if(v){ got[k]=v.slice(0,250); any=true; } });
+  var rec=null;
+  if(any){
+    rec={p:got,t:Date.now(),landing:location.origin+location.pathname};
+    ls(STORE,JSON.stringify(rec));
+    try{ document.cookie=STORE+'='+encodeURIComponent(JSON.stringify(got))+';path=/;max-age='+(DAYS*86400)+';SameSite=Lax'+
+      (/(^|\.)alchemyofbreath\.com$/.test(location.hostname)?';domain=.alchemyofbreath.com':''); }catch(e){}
+  } else {
+    try{ rec=JSON.parse(ls(STORE)||'null'); }catch(e){ rec=null; }
+    if(!rec || !rec.p || Date.now()-rec.t>MS) return;
+  }
+  var P=rec.p;
+
+  // GHL form_embed.js falls back to sessionStorage "UPS" when the page URL has no utm_ tags
+  try{
+    var ups=new URLSearchParams(sessionStorage.getItem('UPS')||''), changed=false;
+    for(var k in P){ if(k.indexOf('utm_')===0 && ups.get(k)!==P[k]){ ups.set(k,P[k]); changed=true; } }
+    if(changed) sessionStorage.setItem('UPS','?'+ups.toString());
+  }catch(e){}
+
+  var GHL=/^https:\/\/((link|api)\.(alchemyofbreath\.com|leadconnectorhq\.com)\/widget\/(form|survey|booking|quiz)\/|(go|breathcamp)\.alchemyofbreath\.com\/)/;
+  var APPLY=/^https:\/\/(www\.)?alchemyofbreath\.com\/facilitator-application\/?$/;
+  var withTags=function(url){
+    var u; try{ u=new URL(url,location.href); }catch(e){ return null; }
+    if(!GHL.test(u.href) && !APPLY.test(u.origin+u.pathname)) return null;
+    var ch=false;
+    for(var k in P){ if(!u.searchParams.has(k)){ u.searchParams.set(k,P[k]); ch=true; } }
+    return ch?u.href:null;
+  };
+  var fixFrame=function(f){
+    ['src','data-src'].forEach(function(a){ var v=f.getAttribute(a), n=v&&withTags(v); if(n) f.setAttribute(a,n); });
+  };
+  var scan=function(root){
+    if(root.tagName==='IFRAME'){ fixFrame(root); return; }
+    if(root.querySelectorAll) [].forEach.call(root.querySelectorAll('iframe'),fixFrame);
+  };
+  scan(document);
+  if('MutationObserver' in window){
+    new MutationObserver(function(ms){ ms.forEach(function(m){ [].forEach.call(m.addedNodes,function(n){ if(n.nodeType===1) scan(n); }); }); })
+      .observe(document.documentElement,{childList:true,subtree:true});
+  }
+  // links into GHL funnels: tag them at click time (covers links built by scripts too)
+  var tagLink=function(e){
+    var a=e.target && e.target.closest && e.target.closest('a[href]'); if(!a) return;
+    var n=withTags(a.getAttribute('href')); if(n) a.setAttribute('href',n);
+  };
+  document.addEventListener('mousedown',tagLink,true);
+  document.addEventListener('touchstart',tagLink,{capture:true,passive:true});
+  document.addEventListener('keydown',function(e){ if(e.key==='Enter') tagLink(e); },true);
+  document.addEventListener('click',tagLink,true);
+})();
+</script>
+<!-- AOB-UTM:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alchemy Regulation Method: The Foundation | Alchemy of Breath</title>
+<meta name="description" content="Learn to notice stress as it starts, and use your breath before you react. Four live online Sunday classes with Amy Rachelle and Anthony Abbagnano, starting January 31, 2027.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://alchemyofbreath.com/offer/arm-foundation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alchemy of Breath">
+<meta property="og:title" content="Alchemy Regulation Method: The Foundation">
+<meta property="og:description" content="Learn to notice stress as it starts, and use your breath before you react. Four live online Sunday classes with Amy Rachelle and Anthony Abbagnano, starting January 31, 2027.">
+<meta property="og:url" content="https://alchemyofbreath.com/offer/arm-foundation/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@main/assets/arm/film/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1E3529">
+<link rel="icon" type="image/png" href="https://alchemyofbreath.com/wp-content/uploads/AOB-Gold-Black-Transparant-symbol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<!-- Google Tag Manager + Ontraport. GTM carries GA4 G-254V03EFF0, Meta Pixel
+     713374525487066 and Hotjar 3447424 — manage those inside GTM, not here.
+
+     Allowlisted to the production domain on purpose: a blocklist of localhost
+     let a *.pages.dev staging deploy through, which sent real pageviews to the
+     client's GA4. Anything that is not the live domain stays silent. -->
+<script>(function(){
+  var h=location.hostname;
+  if(h!=='alchemyofbreath.com'&&h!=='www.alchemyofbreath.com') return;
+  window.dataLayer=window.dataLayer||[];
+  window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+  var f=document.getElementsByTagName('script')[0],j=document.createElement('script');
+  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-NBBK2GQ8';
+  f.parentNode.insertBefore(j,f);
+  var o=document.createElement('script');
+  o.async=true;o.src='https://optassets.ontraport.com/tracking.js';
+  o.onload=function(){try{_mri="183405";_mr_domain="alchemyofbreath.ontraport.com";mrtracking();}catch(e){}};
+  f.parentNode.insertBefore(o,f);
+})();</script>
+<style>
+/* ===== ARM: The Foundation, film version 2 =====
+   Follows the layout the client liked: words left, film right, cream strip with line icons, sage, forest green,
+   one italic olive word in each heading. Cormorant for the voice, DM Sans for reading. Gold is for actions and labels on green. */
+:root{
+  --night:#16241B;--olive:#1E3529;--moss:#56652F;--paper:#FFFEF9;--cream:#F7F4E9;--tint:#EDF0E7;--ink:#233828;--text:#435046;--sun:#F5D591;--line:#C3CBBB;
+  --serif:"Cormorant","Cormorant Garamond","Times New Roman",serif;--sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --gut:max(24px,calc((100vw - 1260px)/2));--in:max(24px,calc((100vw - 1196px)/2));--move:cubic-bezier(.22,1,.36,1);--calm:cubic-bezier(.45,.05,.35,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--paper);color:var(--text);font:400 18px/1.62 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3,.say{font-family:var(--serif);font-weight:500;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(64px,7.5vw,118px);line-height:.99;letter-spacing:-.045em}
+h2{font-size:clamp(46px,4.85vw,74px);line-height:1.02;letter-spacing:-.035em}
+h3{font-size:clamp(28px,2.4vw,36px);line-height:1.1;letter-spacing:-.02em}
+h2 em{color:var(--moss)}
+p{text-wrap:pretty}
+.lead{font-size:clamp(18px,1.46vw,22px);line-height:1.5}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;cursor:pointer}
+b{font-weight:600}
+::selection{background:var(--sun);color:var(--ink)}
+:focus-visible{outline:3px solid var(--moss);outline-offset:4px}
+.top :focus-visible,.hero :focus-visible,.gift :focus-visible,.tile :focus-visible,.enroll :focus-visible,.end :focus-visible,dialog :focus-visible{outline-color:var(--sun)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:60;background:var(--sun);color:var(--ink);padding:12px 20px}
+.skip:focus{top:16px}
+html:not(.js) .js-only{display:none}
+.wrap{padding-left:var(--in);padding-right:var(--in)}
+.two{display:grid;grid-template-columns:minmax(0,420fr) minmax(0,659fr);column-gap:117px;align-items:start}
+.ic{width:44px;height:44px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tag{font-size:14px;line-height:20px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--moss);margin-bottom:20px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:14px 33px;border:0;border-radius:999px;font:600 17px/1.25 var(--sans);text-align:center;text-decoration:none;transition:transform .3s var(--move),background-color .2s}
+.btn.go{background:var(--sun);color:var(--ink)}
+.btn.go:hover{background:#FBE3B0;transform:translateY(-1px)}
+.btn.ghost,.btn.line{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ghost:hover,.btn.line:hover{background:rgba(255,255,255,.14)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:default;transform:none}
+.txt{min-height:44px;padding:8px 0;border:0;background:none;font-size:17px;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.txt:hover{text-decoration-thickness:2px}
+.lnk{display:inline-flex;align-items:center;gap:12px;min-height:44px;border:0;background:none;font-weight:600;font-size:17px;color:var(--ink);text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.lnk:hover{text-decoration-thickness:2px}
+.lnk .ic{width:28px;height:28px;stroke-width:2.2}
+.gift .lnk{color:#fff}
+.play{display:inline-flex;align-items:center;gap:16px;min-height:48px;border:0;background:none;font-size:17px;font-weight:500;text-align:left}
+.play span{width:48px;height:48px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;flex:none;transition:background-color .25s,color .25s}
+.play .ic{width:26px;height:26px;stroke-width:1;transform:translateX(-1px)}
+.play:hover span{background:#fff;color:var(--ink);border-color:#fff}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 36px;margin-top:36px}
+
+/* header, over the film */
+.top{position:absolute;z-index:6;left:0;right:0;top:0;display:flex;align-items:center;min-height:101px;margin:0 var(--gut);color:#fff;border-bottom:1px solid rgba(255,255,255,.34)}
+.logo{display:flex;align-items:center;min-height:48px}
+.logo img{width:176px}
+.top nav{display:flex;gap:16px;margin:0 auto}
+.top nav a{padding:10px 14px;text-decoration:none;font-size:17px}
+.top nav a:hover{text-decoration:underline}
+.top .btn{min-height:48px;padding:8px 26px;font-size:16px;font-weight:500;white-space:nowrap}
+.menu-b{display:none}
+
+/* hero */
+.hero{position:relative;display:flex;align-items:center;min-height:max(680px,100svh);background:var(--night);color:#fffef9;overflow:hidden;overflow:clip}
+.film,.film img,.film video{position:absolute;inset:0;width:100%;height:100%}
+.film img,.film video{object-fit:cover;object-position:78% 30%}
+.film video{opacity:0;transition:opacity .6s var(--calm)}
+.film.on video{opacity:1}
+.film.pic video,.film.pic picture{display:none}
+.film .moving{animation:show .6s var(--calm)}
+@keyframes show{from{opacity:0}}
+.film img{transition:visibility 0s .7s}
+.film.on img{visibility:hidden}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(20,33,24,.95),rgba(20,33,24,.88) 26%,rgba(20,33,24,.62) 44%,rgba(20,33,24,.16) 62%,rgba(20,33,24,0) 76%),linear-gradient(to bottom,rgba(20,33,24,.84),rgba(20,33,24,.5) 90px,rgba(20,33,24,0) 200px),linear-gradient(to top,rgba(20,33,24,.9),rgba(20,33,24,.55) 96px,rgba(20,33,24,0) 210px)}
+.hero-t{position:relative;padding:130px var(--gut) 84px;max-width:calc(var(--gut) + 800px);box-sizing:content-box;padding-right:0}
+.hero .tag{display:flex;align-items:center;gap:14px;color:var(--sun);font-weight:500;font-size:15px;letter-spacing:.14em;margin-bottom:22px}
+.hero .tag .ic{width:40px;height:40px;margin:-8px 0}
+.hero .tag span{margin:0 -4px}
+.hero h1,.gift h2,.enroll h2,.say{color:#FFFEF9}
+.hero .lead{max-width:25em;margin-top:26px;text-wrap:balance}
+
+/* start date and online, on the first screen */
+.when{list-style:none;display:flex;flex-wrap:wrap;gap:16px 0;margin-top:30px}
+.when li{display:flex;align-items:center;gap:16px;font-size:16px;line-height:22px}
+.when li + li{margin-left:30px;padding-left:30px;border-left:1px solid rgba(255,255,255,.4)}
+.when b{display:block;font-size:20px;line-height:27px;letter-spacing:-.01em}
+.when .ic{color:var(--sun);width:40px;height:40px}
+.when + .act{margin-top:34px}
+/* "We have worked with": the homepage's logos, in one light colour, in one row along the bottom of the first screen */
+.hero-t{padding-bottom:156px}
+.worked{--k:1;position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:30px;padding-top:18px;border-top:1px solid rgba(255,254,249,.22)}
+.worked p{font:600 12px/16px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,254,249,.8);margin-bottom:14px}
+.worked ul{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.worked li{flex:none}
+.worked img{height:calc(var(--h) * var(--k) * 1px);width:auto;opacity:.86}
+@media(max-width:1199px){.worked{--k:.9}}
+
+/* facts */
+/* graduates and reach, under the hero */
+.reach{display:flex;align-items:center;gap:20px 56px;flex-wrap:wrap;background:var(--olive);color:#F7F5EA;padding:34px var(--gut)}
+.reach p{flex:none;display:flex;align-items:center;gap:18px;font-size:17px;line-height:1.35}
+.reach span{max-width:12.5em;text-wrap:balance}
+.reach b{font:500 54px/1 var(--serif);letter-spacing:-.03em;color:var(--sun);white-space:nowrap}
+.reach .lnk{margin-left:auto;color:#fff}
+.facts{background:var(--cream);border-bottom:1px solid #DDD9CB;padding:46px var(--gut)}
+.facts ul{list-style:none;display:flex;justify-content:space-between}
+.facts li{display:flex;align-items:center;gap:22px;flex:1 1 auto;justify-content:center;color:var(--ink);font-size:16px;line-height:22px}
+.facts li + li{border-left:1px solid #C9CBB9}
+.facts li:first-child{justify-content:flex-start;padding-left:24px}
+.facts li:last-child{justify-content:flex-end;padding-right:16px}
+.facts p{color:var(--text)}
+.facts b{display:block;font:600 28px/33px var(--serif);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+
+/* the method */
+.method{display:grid;grid-template-columns:minmax(0,509fr) minmax(0,551fr);column-gap:136px;align-items:center;padding-top:120px;padding-bottom:120px}
+.method h2 + p{margin-top:28px}
+.method p + p:not(:first-child){margin-top:20px}
+.tile{position:relative;aspect-ratio:551/524;border-radius:4px;overflow:hidden;background:var(--night);color:#fff}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:51% 50%}
+.tile::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(to top,rgba(20,33,24,.9),rgba(20,33,24,0))}
+.tile .play{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:120px 32px 32px;font-weight:600}
+
+/* plan your 2027: the four dates */
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--cream)}
+.plan .pic{position:relative;min-height:660px;background:var(--night)}
+.plan .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 50%}
+.plan .t{padding:112px var(--in) 108px clamp(48px,6.6vw,112px)}
+.plan h2 + p{margin-top:24px;max-width:31em}
+.dates{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:36px 0 32px;border-top:1px solid #B9BDA9;border-bottom:1px solid #B9BDA9}
+.dates li{padding:18px 0 18px 22px;font-size:15px;line-height:20px}
+.dates li + li{border-left:1px solid #C9CBB9}
+.dates li:first-child{padding-left:0}
+.dates time{display:block;color:var(--moss);font-weight:600}
+.dates time b{display:block;font:500 62px/60px var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.03em;color:var(--ink)}
+.offer{display:flex;align-items:center;gap:20px;font-size:17px;line-height:1.45}
+.offer b{font:500 58px/1 var(--serif);letter-spacing:-.04em;color:var(--ink)}
+.offer span{padding-left:20px;border-left:1px solid #B9BDA9}
+.btn.deep{background:var(--olive);color:#FFFEF9}
+.btn.deep:hover{background:#2B4A3A;transform:translateY(-1px)}
+.plan .btn{margin-top:30px}
+.more{margin-top:26px;max-width:31em;font-size:16px;line-height:1.55;color:var(--text)}
+.more a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* four Sundays */
+.classes{background:var(--tint);padding:118px 0}
+.side .tag{margin-top:10px}
+.side h2 + p{margin-top:24px}
+.times{display:flex;align-items:center;gap:16px;margin:26px 0 18px;line-height:1.45;font-size:17px;color:var(--text)}
+.times .ic{width:38px;height:38px;color:var(--moss)}
+.times b{display:block;color:var(--ink)}
+.rows{border-top:1px solid #B4BDAC}
+.rows details{border-bottom:1px solid #B4BDAC}
+.rows summary{display:flex;align-items:center;gap:26px;list-style:none;cursor:pointer;padding:24px 8px 24px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+.rows summary > .ic{color:var(--moss);width:46px;height:46px}
+.rows summary > span{flex:1}
+.rows small{display:block;font:600 13px/20px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--moss);margin-bottom:4px}
+.rows h3{font:500 21px/1.35 var(--sans);letter-spacing:-.015em}
+.rows details > p{padding:0 52px 28px 72px;font-size:17px;margin-top:-4px}
+.rows .cx{padding:0 52px 30px 72px;font-size:17px;margin-top:-4px}
+.cx p + p{margin-top:12px}
+.cx .daily{display:flex;align-items:flex-start;gap:14px;margin-top:20px;padding:16px 20px 17px 16px;background:var(--paper);border-radius:12px;font-size:16px;line-height:1.5;color:var(--ink)}
+.daily .ic{flex:none;width:30px;height:30px;color:var(--moss);margin-top:1px}
+.daily b{display:block;font:600 12px/18px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--moss);margin-bottom:3px}
+.pm{position:relative;width:18px;height:18px;flex:none}
+.pm::before,.pm::after{content:"";position:absolute;left:0;right:0;top:8px;height:1.5px;background:currentColor;transition:transform .35s var(--move)}
+.pm::after{transform:rotate(90deg)}
+details[open] .pm::after{transform:rotate(0)}
+details.shutting .pm::after{transform:rotate(90deg)}
+.faq .rows summary{font-size:20px;line-height:1.35;font-weight:500;letter-spacing:-.01em;padding:24px 8px 24px 0}
+.faq .rows details > p{padding:0 52px 26px 0}
+
+/* teachers */
+.teach{padding-top:118px;padding-bottom:112px;text-align:center}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;margin-top:56px;text-align:left}
+.pair article{display:flex;gap:36px;align-items:flex-start}
+.pair img{width:184px;height:230px;object-fit:cover;border-radius:50%;flex:none}
+.role{font-size:15px;line-height:22px;font-weight:600;color:var(--moss);margin:8px 0 16px}
+.pair p:not(.role){font-size:17px}
+.who{margin-top:16px;font-size:18px;line-height:1.5;color:var(--text)}
+/* the full value, with a red slash through it */
+.cut{position:relative;display:inline-block;text-decoration:none}
+.cut::after{content:"";position:absolute;left:-7%;right:-7%;top:50%;height:2px;border-radius:2px;background:#E5483D;transform:rotate(-16deg)}
+.nums{max-width:45em;margin:64px auto 0;padding-top:34px;border-top:1px solid var(--line);font-size:17px;text-wrap:balance}
+
+/* the app */
+.gift{background:var(--olive);color:#F0F0E4;padding:118px 0}
+.gift .two{align-items:center}
+.gift .tag,.enroll .tag{color:var(--sun)}
+.gift h2 em,.enroll h2 em{color:var(--sun)}
+.gift h2 + p{margin-top:26px}
+.ring{width:100%;max-width:440px;margin:0 auto;fill:none;stroke:#E3C680;stroke-width:.9}
+.does{list-style:none;display:grid;gap:14px;margin:24px 0}
+.does li{display:flex;align-items:center;gap:18px;font-size:18px;line-height:1.4;color:#fff}
+.does .ic{color:var(--sun);width:40px;height:40px}
+
+.faq{padding-top:118px;padding-bottom:118px}
+.faq .side{position:sticky;top:40px}
+.small{margin-top:30px;font-size:16px;line-height:1.55}
+
+/* enroll */
+.enroll{position:relative;background:var(--olive);color:#F7F5EA;overflow:hidden;overflow:clip}
+.enroll > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:82% 50%}
+.enroll::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(to right,rgba(20,33,24,.95),rgba(20,33,24,.88) 30%,rgba(20,33,24,.5) 52%,rgba(20,33,24,.06) 76%),linear-gradient(to top,rgba(30,53,41,.75),rgba(30,53,41,0) 34%)}
+.enroll .wrap{position:relative;z-index:2;padding-top:118px;padding-bottom:112px}
+.enroll h2{font-size:clamp(52px,6.1vw,92px)}
+.enroll .does{margin:34px 0 30px}
+.price{display:flex;align-items:center;gap:22px;margin:0 0 30px}
+.price > span{font:500 76px/1 var(--serif);letter-spacing:-.04em;color:#fff}
+.price small{font-size:17px;line-height:1.45;padding-left:22px;border-left:1px solid rgba(255,255,255,.55)}
+.pick{margin:0 0 16px;font-size:17px;line-height:1.5;color:#F7F5EA}
+.buy{display:flex;flex-wrap:wrap;gap:14px}
+.buy .btn{flex-direction:column;gap:1px;min-width:262px;padding:11px 32px}
+.buy .btn small{font-size:14px;line-height:20px;font-weight:500}
+.msg:not(:empty){margin-top:18px;max-width:30em;padding:14px 18px;background:rgba(20,33,24,.86);border-radius:4px}
+
+/* footer */
+.end{background:var(--olive);color:#D9DFCF;padding:52px 0 60px;font-size:16px;line-height:1.55}
+.end .wrap > div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 48px;margin-bottom:28px}
+.end nav{display:flex;flex-wrap:wrap;gap:0 28px}
+.end nav a{padding:10px 0}
+.end p{max-width:46em}
+.end p + p{margin-top:12px}
+
+/* dialogs */
+dialog{border:0;color:#fff;background:var(--night);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(16,26,19,.82)}
+.x{position:absolute;z-index:3;right:28px;top:20px;padding:8px 4px}
+.breathe{width:100vw;height:100vh;height:100dvh;overflow:hidden}
+.breathe[open]{display:block}
+.sky{position:absolute;left:50%;top:50%;width:max(100vw,178vh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.sky img{width:100%;height:100%;object-fit:cover}
+.sky i{position:absolute;left:50.5%;top:39%;width:30%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.28);opacity:.55;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,236,178,1) 0,rgba(255,206,110,.75) 16%,rgba(240,160,60,.28) 44%,rgba(240,150,50,0) 70%);transition:transform 6s var(--calm),opacity 6s var(--calm)}
+.breathe.in .sky i{transform:translate(-50%,-50%) scale(1.9);opacity:1;transition-duration:4s}
+.breathe::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,26,19,.94),rgba(16,26,19,.8) 22%,rgba(16,26,19,0) 56%),linear-gradient(to bottom,rgba(16,26,19,.6),rgba(16,26,19,0) 140px);pointer-events:none}
+.words{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 var(--gut) 64px;min-height:250px}
+.say{font-size:clamp(54px,8vw,124px);line-height:1;letter-spacing:-.025em}
+.words .lead{margin-top:14px;max-width:34em}
+.act[hidden]{display:none}
+.ask{width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;overflow:auto;background:var(--olive)}
+.ask .x{right:56px;top:14px;padding:8px 0}
+.quiz{padding:64px 56px 40px}
+.quiz h2{color:#fff;font-size:50px}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+.track{height:4px;background:rgba(255,255,255,.24);margin:8px 0 32px}
+.track i{display:block;height:100%;background:var(--sun);transform:scaleX(.125);transform-origin:left;transition:transform .5s var(--move)}
+.quiz fieldset{border:0;min-width:0}
+.js .quiz fieldset:not(.now){display:none}
+.quiz legend{font:500 clamp(29px,2.6vw,38px)/1.1 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.quiz legend:focus,.done:focus{outline:none}
+.hint{font-size:17px;line-height:1.5;margin-top:8px}
+.opts{display:grid;gap:8px;margin-top:22px}
+.opt{display:flex;align-items:center;gap:14px;min-height:52px;padding:10px 18px;border:1.5px solid rgba(255,255,255,.62);border-radius:8px;cursor:pointer;line-height:1.35;transition:background-color .2s,color .2s}
+.opt:hover{background:rgba(255,255,255,.1)}
+.opt:has(input:checked){background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.opt:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.opt input{width:20px;height:20px;flex:none;accent-color:var(--ink)}
+.opt input:focus-visible{outline:none}
+.fld{display:block;margin-top:22px}
+.fld > span{display:block;font-weight:600;margin-bottom:8px}
+.fld input,.fld textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #fff;border-radius:8px;padding:12px 16px;min-height:56px}
+.fld textarea{min-height:140px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:3px solid var(--sun);outline-offset:2px}
+.fld [aria-invalid=true]{border-color:#FFB4A6}
+.err{display:block;color:#FFD3CA;font-size:17px;line-height:1.45;font-weight:500}
+.err:not(:empty){margin-top:8px}
+.agree{display:flex;gap:12px;align-items:flex-start;margin-top:24px;font-size:17px;line-height:1.5;cursor:pointer}
+.agree input{width:24px;height:24px;flex:none;accent-color:var(--sun)}
+.q-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:32px}
+.q-nav .btn{min-width:144px}
+.hp{position:absolute;left:-9999px}
+.done{display:none}
+.quiz.is-done > form{display:none}
+.quiz.is-done .done{display:block}
+.done p{margin-top:16px}
+
+.bar{display:none}
+
+/* review notes (preview only) */
+.rv-open{position:fixed;right:16px;bottom:16px;z-index:45;min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--ink);font:600 15px/24px var(--sans)}
+.rv{width:min(680px,calc(100vw - 32px));max-height:min(84dvh,780px);margin:auto;padding:32px;background:#fff;color:var(--text);overflow:auto}
+.rv h2{font-size:34px;margin-bottom:8px}
+.rv ol{padding-left:24px;margin:16px 0 24px}
+.rv li{padding:8px 0}
+
+@media(max-width:1240px){
+  .reach{column-gap:34px}
+  .two{column-gap:72px}
+  .method{column-gap:72px}
+  .facts li{gap:14px;font-size:15px}
+  .facts b{font-size:25px}
+  .facts .ic{width:38px;height:38px}
+  .facts li:first-child{padding-left:0}.facts li:last-child{padding-right:0}
+  .pair{gap:48px}.pair article{gap:26px}.pair img{width:150px;height:188px}
+}
+@media(max-width:1020px){
+  .reach .lnk{margin-left:0}
+  .worked{--k:.8;right:0}
+  .worked ul{justify-content:flex-start;gap:32px;overflow-x:auto;scrollbar-width:none;padding:2px var(--gut) 2px 0;-webkit-mask-image:linear-gradient(90deg,#000 76%,transparent);mask-image:linear-gradient(90deg,#000 76%,transparent)}
+  .worked ul::-webkit-scrollbar{display:none}
+  .top nav{position:absolute;left:calc(-1*var(--gut));right:calc(-1*var(--gut));top:100%;display:none;flex-direction:column;gap:0;margin:0;padding:8px var(--gut) 20px;background:var(--olive)}
+  .top nav a{padding:15px 0;font-size:19px;border-bottom:1px solid rgba(255,255,255,.2)}
+  .top nav a:last-child{border:0}
+  .top.open nav{display:flex}
+  .top.open{z-index:8}
+  html:not(.js) .top nav{display:none}
+  .top .btn{margin-left:auto}
+  .menu-b{display:grid;place-content:center;gap:8px;width:48px;height:48px;margin-left:8px;margin-right:-10px;border:0;background:none}
+  .menu-b i{display:block;width:26px;height:2px;background:currentColor;transition:transform .35s var(--move)}
+  .open .menu-b i:first-child{transform:translateY(5px) rotate(45deg)}
+  .open .menu-b i:last-child{transform:translateY(-5px) rotate(-45deg)}
+  html:not(.js) .menu-b{display:none}
+  .facts ul{display:grid;grid-template-columns:1fr 1fr;gap:30px 0}
+  .facts li,.facts li:first-child,.facts li:last-child{justify-content:flex-start;padding:0}
+  .facts li:nth-child(even){padding-left:40px}
+  .facts li:nth-child(odd){border:0}
+  .method,.two{grid-template-columns:minmax(0,1fr);row-gap:48px}
+  .tile{aspect-ratio:16/11}
+  .side{max-width:640px}
+  .plan{grid-template-columns:minmax(0,1fr)}
+  .plan .pic{min-height:0;aspect-ratio:16/9}
+  .plan .pic img{object-position:60% 50%}
+  .plan .t{padding:72px var(--in)}
+  .faq .side{position:static}
+  .pair{grid-template-columns:minmax(0,1fr);max-width:620px;margin-left:auto;margin-right:auto}
+  .ring{max-width:320px}
+  .gift .art{order:2}
+  .film::after{background:linear-gradient(to right,rgba(20,33,24,.94),rgba(20,33,24,.8) 40%,rgba(20,33,24,.3) 78%,rgba(20,33,24,.1)),linear-gradient(to bottom,rgba(20,33,24,.72),rgba(20,33,24,0) 190px),linear-gradient(to top,rgba(20,33,24,.9),rgba(20,33,24,.55) 96px,rgba(20,33,24,0) 210px)}
+}
+@media(max-width:1100px){
+  .reach{column-gap:28px}.reach b{font-size:44px}.reach p{gap:14px}.reach span{max-width:11em}
+}
+@media(max-width:900px){
+  .reach{flex-direction:column;align-items:flex-start;gap:16px}
+  .reach .lnk{margin-left:0}
+  .reach b{min-width:3.7em}
+}
+@media(max-width:700px){
+  body{font-size:17px}
+  .top{min-height:76px}
+  .logo img{width:138px}
+  .top .btn{min-height:44px;padding:8px 18px;font-size:15px}
+  h1{font-size:clamp(38px,12.9vw,62px)}
+  h2{font-size:clamp(40px,11.4vw,54px)}
+  .tag{margin-bottom:14px}
+  /* phone: film above, words below, as on the reference */
+  .hero{align-items:flex-end;min-height:max(740px,100svh)}
+  .film{bottom:auto;height:min(143vw,100%)}
+  .film img,.film video{object-position:50% 0}
+  .film::after{background:linear-gradient(to top,var(--night),rgba(22,36,27,.88) 18%,rgba(22,36,27,.6) 38%,rgba(22,36,27,0) 62%),linear-gradient(to bottom,rgba(20,33,24,.74),rgba(20,33,24,0) 140px)}
+  .hero-t{padding:0 var(--gut) 66px;width:100%;box-sizing:border-box;max-width:none}
+  .hero .tag{font-size:13px;gap:11px;margin-bottom:14px}
+  .hero .tag .ic{width:32px;height:32px}
+  .hero .lead{margin-top:16px}
+  .when{flex-direction:column;gap:10px;margin-top:18px}
+  .when li{gap:13px;font-size:15px;line-height:20px}
+  .when li + li{margin-left:0;padding-left:0;border:0}
+  .when b{font-size:17px;line-height:22px}
+  .when .ic{width:32px;height:32px}
+  .hero .act,.when + .act{margin-top:22px;gap:12px}
+  .hero .btn,.gift .btn,.enroll .btn,.breathe .btn{width:100%}
+  .hero .play{margin:0 auto}
+  .hero-t{padding-bottom:128px}
+  .worked{bottom:22px;padding-top:16px}
+  .worked p{margin-bottom:12px}
+  .play{gap:12px}.play span{width:44px;height:44px}
+  .facts{padding:34px var(--gut)}
+  .facts li{display:block;font-size:14.5px;line-height:21px}
+  .facts li:nth-child(even){padding-left:16px}
+  .facts .ic{width:36px;height:36px;margin-bottom:10px}
+  .facts b{font-size:24px;line-height:28px;white-space:normal;margin-bottom:3px}
+  .method{padding-top:72px;padding-bottom:72px;row-gap:36px}
+  .tile{aspect-ratio:1}
+  .tile .play{padding:100px 20px 20px}
+  .classes,.gift{padding:72px 0}
+  .plan .pic{aspect-ratio:5/4}
+  .plan .pic img{object-position:72% 50%}
+  .plan .t{padding:56px var(--gut) 72px}
+  .dates{margin:28px 0}
+  .dates li{padding:14px 0 14px 12px;font-size:14px}
+  .dates time b{font-size:46px;line-height:46px}
+  .offer{gap:16px;font-size:16px}.offer span{padding-left:16px}.offer b{font-size:50px}
+  .plan .btn{width:100%}
+  .more{font-size:15px}
+  .reach{flex-direction:column;align-items:flex-start;gap:16px;padding:30px var(--gut) 24px}
+  .reach p{gap:14px;font-size:16px}
+  .reach p{flex:auto}.reach span{max-width:none}
+  .reach b{font-size:42px;min-width:3.6em}
+  .reach .lnk{margin-left:0}
+  .offer br{display:none}
+  .two{row-gap:36px}
+  .rows summary{gap:16px;padding:20px 4px 20px 0}
+  .rows summary > .ic{width:38px;height:38px}
+  .rows h3{font-size:19px}
+  .rows details > p{padding:0 0 24px 54px}
+  .rows .cx{padding:0 0 24px 54px}
+  .cx .daily{margin-left:-54px;margin-top:18px;padding:14px 16px 15px 14px;gap:12px;font-size:15px}
+  .daily .ic{width:26px;height:26px}
+  .faq{padding-top:72px;padding-bottom:72px}
+  .faq .rows summary{font-size:18px;padding:20px 4px 20px 0}
+  .faq .rows details > p{padding:0 0 22px}
+  .teach{padding-top:72px;padding-bottom:72px}
+  .pair{gap:56px;margin-top:40px}
+  .pair article{flex-direction:column;align-items:center;text-align:center;gap:20px}
+  .pair img{width:172px;height:215px}
+  .nums{margin-top:48px;padding-top:28px;text-align:left}
+  .ring{max-width:240px}
+  .enroll .wrap{padding-top:250px;padding-bottom:64px}
+  .enroll > img{height:400px;object-position:79% 50%}
+  .enroll::before{height:401px;background:linear-gradient(to bottom,rgba(30,53,41,.1),rgba(30,53,41,.2) 45%,rgba(30,53,41,.88) 74%,var(--olive))}
+  .price > span{font-size:68px}
+  .price{gap:16px}.price small{padding-left:16px;font-size:16px}
+  .pick{font-size:16px}.buy{flex-direction:column;gap:12px}.buy .btn{min-width:0}
+  .words{padding-bottom:40px}
+  .ask{width:100vw;height:100dvh;max-height:none}
+  .quiz{padding:64px var(--gut) 40px}
+  .ask .x{right:var(--gut);top:12px}
+  .x{right:20px;top:14px}
+  .q-nav .btn{min-width:0;flex:1;padding:12px 18px}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--paper);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);visibility:hidden;transition:transform .4s var(--move),visibility 0s .4s}
+  .bar.up{transform:none;visibility:visible;transition:transform .4s var(--move)}
+  .bar p{font-size:15px;line-height:1.3}
+  .bar b{color:var(--ink);font:600 25px/1 var(--serif)}
+  .bar .btn{min-height:48px;padding:8px 22px;font-size:16px}
+  .rv-open{right:12px;bottom:12px;padding:8px 14px}
+  .bar.up ~ .rv-open{bottom:84px}
+  .rv-open .lg{display:none}
+}
+@media(max-width:360px){
+  .top .btn{padding:8px 14px}
+  .logo img{width:94px}
+  .bar{gap:10px}.bar p{font-size:14px;white-space:nowrap}.bar .btn{padding:8px 14px;font-size:15px}
+  .play{gap:10px;font-size:16px}
+}
+@media(min-width:701px) and (max-height:760px){
+  .hero-t{padding-top:116px;padding-bottom:140px}
+  h1{font-size:clamp(56px,6.4vw,92px)}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .hero{min-height:420px}
+  .top{min-height:64px}
+  .hero-t{padding-top:76px;padding-bottom:118px}
+  .worked{bottom:16px;padding-top:12px}.worked p{margin-bottom:8px}.worked{--k:.66}
+  h1{font-size:46px}
+  .hero .tag{margin-bottom:8px}
+  .hero .lead{margin-top:10px}
+  .act{margin-top:16px}
+  .bar{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important;animation:none !important}
+  .sky i,.breathe.in .sky i{transform:translate(-50%,-50%) scale(1);transition:opacity 1s linear !important}
+  .sky i{opacity:.35}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ARM?", "acceptedAnswer": {"@type": "Answer", "text": "An experiential method that combines nervous system science, breathing practices, somatic awareness and emotional release."}}, {"@type": "Question", "name": "Do I need to understand science or have experience?", "acceptedAnswer": {"@type": "Answer", "text": "No. Amy makes the science accessible and engaging for beginners and experienced practitioners alike."}}, {"@type": "Question", "name": "How is the program delivered?", "acceptedAnswer": {"@type": "Answer", "text": "In four live, interactive online Sunday classes of 1.5 hours each. They combine education, guided practices and reflection."}}, {"@type": "Question", "name": "What if I can’t attend a class?", "acceptedAnswer": {"@type": "Answer", "text": "No worries. The recording is posted within 24 hours of each class."}}, {"@type": "Question", "name": "What type of people take this course?", "acceptedAnswer": {"@type": "Answer", "text": "People from all walks of life, including those navigating transitions, parents, professionals, coaches, therapists and anyone curious about change."}}, {"@type": "Question", "name": "Can ARM help with stress or emotional overwhelm?", "acceptedAnswer": {"@type": "Answer", "text": "ARM teaches skills that may support awareness, regulation and resilience. Experiences vary."}}, {"@type": "Question", "name": "Will I learn about emotional release?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in every class. Each one gives you a daily breath practice that supports emotional release. The course also includes an introduction to The Healing Breath."}}, {"@type": "Question", "name": "What if I already practice breathwork or meditation?", "acceptedAnswer": {"@type": "Answer", "text": "ARM deepens your understanding of when, why and how to apply different tools."}}, {"@type": "Question", "name": "What is the ARM app?", "acceptedAnswer": {"@type": "Answer", "text": "A companion to track your practices, observe your patterns and become aware of your progress."}}, {"@type": "Question", "name": "Can I become a Certified Breath Coach?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with further training and certification requirements."}}, {"@type": "Question", "name": "Does ARM replace therapy or medical care?", "acceptedAnswer": {"@type": "Answer", "text": "No. ARM is educational. It can complement medical or mental health care, but it does not replace it."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="head">
+  <a class="logo" href="/"><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/logo-light.png" width="420" height="119" alt="Alchemy of Breath home"></a>
+  <nav id="menu" aria-label="On this page"><a href="#method">The method</a><a href="#classes">Classes</a><a href="#teachers">Teachers</a><a href="#faq">FAQ</a></nav>
+  <a class="btn ghost" href="#enroll">Join for $432</a>
+  <button class="menu-b js-only" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="film" id="film">
+      <picture>
+        <source media="(max-aspect-ratio:4/5)" srcset="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/start-tall-756.webp">
+        <img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/start-right-1920.webp" width="1920" height="1080" alt="" fetchpriority="high">
+      </picture>
+      <video id="vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+        data-tall="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/hero-portrait.mp4" data-moving="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/hero-moving.webp" data-mid="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/hero-right-720.mp4" data-wide="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/hero-right-1080.mp4"></video>
+    </div>
+    <div class="hero-t">
+      <p class="tag"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 35h38M11 40h26"/><path d="M14 35a10 10 0 0 1 20 0"/><path d="M24 9v9M10.6 14.8l5 6.6M37.4 14.8l-5 6.6M4.6 26.4l7.2 3M43.4 26.4l-7.2 3"/></svg> Part 1 <span aria-hidden="true">&middot;</span> The Foundation</p>
+      <h1>Alchemy <br>Regulation <em>Method</em></h1>
+      <p class="lead">Notice stress as it starts, and use your breath before you react.</p>
+      <ul class="when">
+        <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M15.5 26h.01M24 26h.01M32.5 26h.01M15.5 33.5h.01M24 33.5h.01" stroke-width="3"/><circle cx="32.5" cy="33.5" r="3.4"/></svg><p><b>Starts January 31, 2027</b>Four Sundays in a row</p></li>
+        <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="10" width="30" height="21" rx="3"/><path d="M4 37.500h40"/><path d="M15.500 22c2.800-5.200 5.600-5.200 8.500 0s5.700 5.200 8.500 0"/></svg><p><b>Live online</b>Join from anywhere</p></li>
+      </ul>
+      <p class="act"><a class="btn go" href="#enroll" data-hero-cta>Begin your inner journey</a><button class="play js-only" type="button" data-practice><span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13.500v21l17-10.500z" fill="currentColor"/></svg></span>Try one minute of breathing</button></p>
+    </div>
+    <div class="worked">
+      <p id="workedT">We have worked with</p>
+      <ul aria-labelledby="workedT"><li><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/logos/jamie-kern-lima.webp" width="201" height="141" style="--h:37.5" alt="Jamie Kern Lima" decoding="async"></li><li><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/logos/healing-company.webp" width="201" height="87" style="--h:29.4" alt="The Healing Company" decoding="async"></li><li><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/logos/mindvalley.webp" width="201" height="71" style="--h:26.6" alt="Mindvalley" decoding="async"></li><li><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/logos/intelligent-change.webp" width="201" height="151" style="--h:38.8" alt="Intelligent Change" decoding="async"></li><li><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/logos/sunday-paper.webp" width="200" height="65" style="--h:25.5" alt="Maria Shriver&#x27;s Sunday Paper" decoding="async"></li><li><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/logos/usa-today-life.webp" width="200" height="52" style="--h:22.8" alt="USA Today Life" decoding="async"></li><li><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/logos/shift.webp" width="157" height="110" style="--h:37.4" alt="Shift" decoding="async"></li><li><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/logos/kula-collective.webp" width="191" height="40" style="--h:20.5" alt="Kula Collective" decoding="async"></li><li><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/logos/nbc.webp" width="161" height="162" style="--h:40" alt="NBC" decoding="async"></li><li><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/logos/firebase.webp" width="111" height="138" style="--h:40" alt="Firebase" decoding="async"></li><li><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/logos/plant-wave.webp" width="175" height="61" style="--h:26.4" alt="PlantWave" decoding="async"></li><li><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/logos/bali-spirit.webp" width="184" height="187" style="--h:40" alt="BaliSpirit Festival" decoding="async"></li></ul>
+    </div>
+  </section>
+
+  <section class="reach" aria-label="Our community">
+    <p><b>1,500+</b><span>certified breathwork graduates</span></p>
+    <p><b>2 million+</b><span>people reached through Breathe The World</span></p>
+    <a class="lnk" href="#enroll">Join the movement</a>
+  </section>
+
+  <section class="facts" aria-label="The course in short">
+    <ul>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M15.5 26h.01M24 26h.01M32.5 26h.01M15.5 33.5h.01M24 33.5h.01" stroke-width="3"/><circle cx="32.5" cy="33.5" r="3.4"/></svg><p><b>4 live classes</b>Online, from January 31</p></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17.5"/><path d="M24 13v11l7.4 5"/><path d="M24 6.5v2.6M24 38.9v2.6M6.5 24h2.6M38.9 24h2.6"/></svg><p><b>90 minutes each</b>6 hours in total</p></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4.5"/><path d="M20.5 18.6v10.8l9-5.4z"/></svg><p><b>Class recordings</b>Posted within 24 hours</p></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V23"/><path d="M24 28C24 19 18 13.500 7.500 13.500 7.500 23 13.500 28 24 28z"/><path d="M24 22.500C24 13 30 7 40.500 7 40.500 17 34.500 22.500 24 22.500z"/><path d="M14 42h20"/></svg><p><b>Beginner friendly</b>No experience needed</p></li>
+    </ul>
+  </section>
+
+  <section class="method wrap" id="method">
+    <div>
+      <p class="tag">The method</p>
+      <h2>What happens just before you <em>react?</em></h2>
+      <p>A message arrives. Your jaw sets, your breath goes shallow, and the reply is already forming.</p>
+      <p>The Alchemy Regulation Method (ARM) teaches you to catch that moment. You learn what your nervous system is doing, then use your breath to choose what happens next. Your brain keeps its capacity to learn and adapt throughout life, so with practice, new responses can become your own.</p>
+      <p><a class="lnk" href="#classes">See what you&rsquo;ll learn</a></p>
+    </div>
+    <div class="tile">
+      <img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/sunset-1100.webp" srcset="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/sunset-1100.webp 1100w, https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/sunset-1920.webp 1920w" sizes="(max-width:900px) 178vw, 70vw" width="1100" height="619" loading="lazy" decoding="async" alt="A woman walking through an olive grove towards the setting sun">
+      <button class="play js-only" type="button" data-practice><span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13.500v21l17-10.500z" fill="currentColor"/></svg></span>One minute of breathing</button>
+    </div>
+  </section>
+
+  <section class="plan" id="plan">
+    <div class="pic"><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/start-1100.webp" srcset="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/start-1100.webp 1100w, https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/start-1920.webp 1920w" sizes="(max-width:1020px) 130vw, 1560px" width="1100" height="619" loading="lazy" decoding="async" alt="A woman sitting with her laptop and a notebook at a table under an olive tree"></div>
+    <div class="t">
+      <p class="tag">Plan your 2027 self&#8209;care</p>
+      <h2>Give your intentions <em>a date</em></h2>
+      <p>You know what you want more of in 2027. Here are four Sundays to begin, live online with Amy and Anthony, wherever you are.</p>
+      <ol class="dates">
+        <li><time datetime="2027-01-31">January <b>31</b></time>Class 1</li>
+        <li><time datetime="2027-02-07">February <b>7</b></time>Class 2</li>
+        <li><time datetime="2027-02-14">February <b>14</b></time>Class 3</li>
+        <li><time datetime="2027-02-21">February <b>21</b></time>Class 4</li>
+      </ol>
+      <p class="offer"><b>$432</b><span>The launch price of ARM Online, Part 1. <br><s class="cut">$1,440</s> Value, so you save $1,008.</span></p>
+      <a class="btn deep" href="#enroll">Begin your inner journey</a>
+      <p class="more">Keep learning with us and reach your goals in 2027 with our <a href="/calendar-2027/">ongoing education</a>.</p>
+    </div>
+  </section>
+
+  <section class="classes" id="classes">
+    <div class="wrap two">
+      <div class="side">
+        <p class="tag">The curriculum</p>
+        <h2>Four Sundays <br>of <em>practice</em></h2>
+        <p>Every class is live and online, and gives you a daily breath practice for the week ahead. Each practice supports emotional release, so it builds from the first class to the last. If you miss a class, the recording is posted within 24 hours.</p>
+        <p class="times" id="times"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17.5"/><path d="M24 13v11l7.4 5"/><path d="M24 6.5v2.6M24 38.9v2.6M6.5 24h2.6M38.9 24h2.6"/></svg><span><b>Sundays, January 31 to February 21</b>11:00 am UK (6:00 am New York), or 3:30 pm UK (10:30 am New York)</span></p>
+        <p><a class="lnk" href="#enroll">See how to join</a></p>
+      </div>
+      <div class="rows" id="classList">
+        <details name="class" open><summary><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17.500"/><circle cx="24" cy="24" r="4.600"/><path d="M6.900 20.600c5.300-1.500 9.200-1.500 12.800 1.700M41.100 20.600c-5.300-1.500-9.200-1.500-12.800 1.700M24 28.600v12.900"/></svg><span><small>Class 1</small><h3>Get your hands on the wheel of how you feel</h3></span><i class="pm"></i></summary><div class="cx"><p>Learn The Alchemy Regulation Method, and experience how it can help you. Recognize your states and learn how to work with them. This is nervous system regulation, and the rest of the course builds on it.</p><p>Learn Your Breath Toolbox with ARM, and how to apply it when you need it, by developing a daily routine and practice. Anthony introduces One Breath, and you get started with the ARM app.</p><p class="daily"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 10c5.600 5.400 8 10.600 8 15.600 0 4.800-3 8.800-8 12.400-5-3.600-8-7.600-8-12.400 0-5 2.400-10.200 8-15.600z"/><path d="M15 17.500c-3.400-.9-5.500-1-7-.9-.2 9.600 5 18.400 16 21.400 11-3 16.200-11.800 16-21.400-1.500-.1-3.600 0-7 .9"/><path d="M8.800 25.200c-2.200.2-3.900.7-5.300 1.400C7 34 14 38.400 24 38c10 .4 17-4 20.500-11.400-1.400-.7-3.100-1.200-5.300-1.400"/></svg><span><b>Daily breath practice</b>A few minutes each day with your new toolbox. Noticing what you feel, without pushing it away, is where release begins.</span></p></div></details>
+        <details name="class"><summary><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11.500c0-3.600-2.700-6-6-6-3.500 0-6 2.600-6 5.800-3.600.6-6 3.500-6 7 0 1.700.6 3.200 1.500 4.400A7.600 7.600 0 0 0 5 28.500c0 4 2.700 7.100 6.500 7.600.6 3.700 3.500 6.400 6.900 6.400 3.200 0 5.600-2.500 5.600-5.800z"/><path d="M24 11.500c0-3.600 2.700-6 6-6 3.500 0 6 2.600 6 5.800 3.600.6 6 3.500 6 7 0 1.700-.6 3.200-1.500 4.400a7.600 7.600 0 0 1 2.500 5.800c0 4-2.700 7.100-6.500 7.600-.6 3.700-3.500 6.400-6.900 6.400-3.200 0-5.600-2.500-5.600-5.800z"/><path d="M12 11.300c0 2.600 1.500 4.600 4 5.200M36 11.300c0 2.600-1.500 4.600-4 5.200M11.500 36.100c0-3 1.600-5.200 4.500-6M36.500 36.100c0-3-1.600-5.200-4.500-6"/></svg><span><small>Class 2</small><h3>The science of how you feel</h3></span><i class="pm"></i></summary><div class="cx"><p>Understand how your brain learns and adapts, and how breathing influences your brain, heart, and nervous system. Get instant results in shifting your state - with your breath.</p><p class="daily"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 10c5.600 5.400 8 10.600 8 15.600 0 4.800-3 8.800-8 12.400-5-3.600-8-7.600-8-12.400 0-5 2.400-10.200 8-15.600z"/><path d="M15 17.500c-3.400-.9-5.500-1-7-.9-.2 9.600 5 18.400 16 21.400 11-3 16.200-11.800 16-21.400-1.500-.1-3.600 0-7 .9"/><path d="M8.800 25.200c-2.200.2-3.900.7-5.300 1.400C7 34 14 38.400 24 38c10 .4 17-4 20.500-11.400-1.400-.7-3.100-1.200-5.300-1.400"/></svg><span><b>Daily breath practice</b>Coherence Breath, a slow and even breath that helps strong feelings settle and pass.</span></p></div></details>
+        <details name="class"><summary><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M3.500 24l4.200-11 5 22 5-22 4 15.500"/><path d="M21.700 28.500c2.300 6.500 6 6.500 9 0s6.600-6.500 9.300-1.600c1.300 2.300 2.700 3.200 4.500 3.200"/></svg><span><small>Class 3</small><h3>From reaction to response</h3></span><i class="pm"></i></summary><div class="cx"><p>Discover the language of your body, and practice new ways of feeling, responding and relating.</p><p class="daily"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 10c5.600 5.400 8 10.600 8 15.600 0 4.800-3 8.800-8 12.400-5-3.600-8-7.600-8-12.400 0-5 2.400-10.200 8-15.600z"/><path d="M15 17.500c-3.400-.9-5.500-1-7-.9-.2 9.600 5 18.400 16 21.400 11-3 16.200-11.800 16-21.400-1.500-.1-3.600 0-7 .9"/><path d="M8.800 25.200c-2.200.2-3.900.7-5.300 1.400C7 34 14 38.400 24 38c10 .4 17-4 20.500-11.400-1.400-.7-3.100-1.200-5.300-1.400"/></svg><span><b>Daily breath practice</b>Notice where a reaction sits in your body, and breathe with it until it softens, so old feelings can move instead of taking over.</span></p></div></details>
+        <details name="class"><summary><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.500c6 7.400 9 12.600 9 17a9 9 0 0 1-18 0c0-4.400 3-9.600 9-17z"/><path d="M13.500 35.200c-3.500 1-5.500 2.100-5.500 3.300 0 2.500 7 4 16 4s16-1.500 16-4c0-1.200-2-2.300-5.500-3.300"/><path d="M19.500 23a4.500 4.500 0 0 0 4.500 4.500"/></svg><span><small>Class 4</small><h3>Emotional release and creating lasting change</h3></span><i class="pm"></i></summary><div class="cx"><p>Meet and process emotions at a manageable pace, without forcing an outcome.</p><p class="daily"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 10c5.600 5.400 8 10.600 8 15.600 0 4.800-3 8.800-8 12.400-5-3.600-8-7.600-8-12.400 0-5 2.400-10.200 8-15.600z"/><path d="M15 17.500c-3.400-.9-5.500-1-7-.9-.2 9.600 5 18.400 16 21.400 11-3 16.200-11.800 16-21.400-1.500-.1-3.600 0-7 .9"/><path d="M8.800 25.200c-2.200.2-3.900.7-5.300 1.400C7 34 14 38.400 24 38c10 .4 17-4 20.500-11.400-1.400-.7-3.100-1.200-5.300-1.400"/></svg><span><b>Daily breath practice</b>Give long held feelings room to move, at your own pace, and set the routine you will keep after the course, with your progress in the ARM app.</span></p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="teach wrap" id="teachers">
+    <p class="tag">Alchemy of Breath</p>
+    <h2>Meet your <em>teachers</em></h2>
+    <p class="who">Founders of Alchemy of Breath / ASHA, Tuscany</p>
+    <div class="pair">
+      <article><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/anthony-oval.webp" width="480" height="600" loading="lazy" decoding="async" alt="Anthony Abbagnano smiling"><div><h3>Anthony Abbagnano</h3><p class="role">Founder, author and teacher</p><p>His work explores breathwork, consciousness and human connection. He created the ARM app, so you can follow your practice between classes.</p></div></article>
+      <article><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/amy-oval.webp" width="480" height="600" loading="lazy" decoding="async" alt="Amy Rachelle among olive branches"><div><h3>Amy Rachelle</h3><p class="role">Naturopath, teacher and co&#8209;founder</p><p>More than two decades of holistic health and experiential education shape her accessible, engaging and playful approach to science.</p></div></article>
+    </div>
+    <p class="nums" id="numbers">Together they bring 60+ years of combined experience and 15 years of guiding transformation, with 1,500+ certified breathwork graduates and 2 million+ people reached through Breathe The World.</p>
+  </section>
+
+  <section class="gift" id="gift">
+    <div class="wrap two">
+      <div class="art"><svg class="ring" viewBox="0 0 440 440" aria-hidden="true"><path d="M400 220C403.7 244.2 398.9 276.0 387.0 298.0C375.2 320.1 350.7 339.8 328.8 352.4C307.0 365.0 280.2 370.7 256.2 373.8C232.1 376.9 207.3 376.2 184.5 370.9C161.7 365.7 138.0 356.0 119.5 342.2C101.0 328.5 84.8 308.7 73.7 288.3C62.7 267.9 55.4 243.8 53.1 220.0C50.8 196.2 51.3 168.5 60.0 145.3C68.7 122.0 85.0 95.4 105.2 80.4C125.4 65.3 156.2 56.0 181.1 54.8C206.0 53.5 232.8 64.1 254.6 73.0C276.4 82.0 293.5 95.1 311.8 108.3C330.1 121.6 349.7 133.9 364.4 152.5C379.1 171.1 396.2 195.8 400.0 220.0z"/><path d="M402 220C405.8 244.4 400.8 276.7 388.7 298.8C376.5 320.9 351.1 340.3 329.0 352.6C306.9 365.0 280.1 370.0 256.0 372.9C231.9 375.9 207.4 375.5 184.6 370.5C161.7 365.5 137.6 356.6 118.9 343.0C100.2 329.4 83.5 309.4 72.6 288.9C61.6 268.4 54.9 243.8 53.0 220.0C51.1 196.2 52.3 168.9 61.2 145.8C70.1 122.7 86.2 96.6 106.2 81.6C126.2 66.6 156.7 57.2 181.4 55.9C206.1 54.6 232.7 65.1 254.4 73.9C276.0 82.7 293.0 95.7 311.5 108.7C329.9 121.8 349.9 133.7 365.0 152.3C380.0 170.8 397.9 195.6 401.8 220.0z"/><path d="M404 220C407.7 244.6 402.6 277.4 390.2 299.5C377.8 321.7 351.6 340.7 329.2 352.8C306.8 364.9 279.9 369.2 255.8 372.1C231.7 375.0 207.6 374.9 184.7 370.1C161.7 365.4 137.1 357.2 118.2 343.8C99.3 330.3 82.2 310.1 71.3 289.5C60.4 268.8 54.4 243.8 52.9 220.0C51.4 196.2 53.4 169.3 62.5 146.4C71.5 123.6 87.4 97.8 107.3 82.9C127.1 68.0 157.2 58.4 181.7 57.1C206.1 55.7 232.6 66.0 254.2 74.7C275.8 83.4 292.7 96.2 311.2 109.1C329.8 122.0 350.1 133.5 365.5 152.0C380.9 170.5 399.5 195.4 403.6 220.0z"/><path d="M405 220C409.5 244.7 404.4 278.0 391.7 300.2C379.1 322.4 352.1 341.2 329.4 353.1C306.7 364.9 279.7 368.4 255.6 371.2C231.5 374.0 207.8 374.2 184.8 369.8C161.8 365.3 136.7 357.9 117.6 344.6C98.4 331.3 80.8 310.9 70.0 290.1C59.2 269.3 53.8 243.8 52.8 220.0C51.7 196.2 54.5 169.7 63.8 147.0C73.1 124.4 88.8 99.1 108.4 84.3C128.1 69.5 157.7 59.7 181.9 58.2C206.2 56.7 232.5 66.8 254.0 75.3C275.6 83.8 292.3 96.6 311.0 109.3C329.7 122.0 350.3 133.4 366.0 151.8C381.7 170.3 401.0 195.3 405.3 220.0z"/><path d="M407 220C411.2 244.9 406.1 278.7 393.2 300.9C380.4 323.1 352.6 341.8 329.6 353.3C306.7 364.9 279.5 367.7 255.4 370.4C231.3 373.1 207.9 373.5 184.9 369.4C161.8 365.2 136.3 358.5 116.9 345.4C97.5 332.3 79.3 311.7 68.5 290.7C57.8 269.8 53.2 243.8 52.6 220.0C52.1 196.2 55.8 170.1 65.3 147.7C74.8 125.4 90.2 100.6 109.7 85.8C129.2 71.1 158.2 61.1 182.2 59.4C206.2 57.7 232.5 67.5 253.9 75.8C275.4 84.2 292.1 96.8 310.9 109.4C329.6 122.1 350.5 133.2 366.5 151.6C382.5 170.0 402.3 195.1 406.8 220.0z"/><path d="M408 220C412.8 245.0 407.7 279.3 394.6 301.6C381.6 323.8 353.1 342.3 329.9 353.6C306.6 365.0 279.4 367.1 255.2 369.6C231.1 372.2 208.1 372.9 184.9 369.0C161.8 365.1 135.8 359.2 116.2 346.3C96.5 333.4 77.7 312.5 67.1 291.4C56.5 270.4 52.5 243.8 52.5 220.0C52.4 196.2 57.1 170.5 66.8 148.4C76.6 126.4 91.8 102.1 111.0 87.5C130.3 72.8 158.7 62.4 182.5 60.5C206.3 58.7 232.4 68.0 253.8 76.2C275.2 84.4 292.0 97.0 310.8 109.5C329.7 122.0 350.7 133.0 366.9 151.4C383.1 169.8 403.6 195.0 408.2 220.0z"/><path d="M409 220C414.3 245.2 409.2 279.9 396.0 302.2C382.7 324.5 353.6 342.8 330.1 353.9C306.6 365.0 279.2 366.4 255.0 368.9C230.9 371.3 208.3 372.2 185.0 368.6C161.8 365.0 135.4 359.9 115.5 347.2C95.5 334.4 76.1 313.3 65.6 292.1C55.0 270.9 51.8 243.8 52.3 220.0C52.8 196.2 58.4 171.0 68.5 149.2C78.5 127.4 93.4 103.7 112.4 89.2C131.5 74.6 159.2 63.8 182.7 61.7C206.3 59.6 232.4 68.5 253.8 76.4C275.1 84.4 292.0 97.0 310.9 109.5C329.8 121.9 350.9 132.8 367.3 151.2C383.8 169.6 404.7 194.8 409.5 220.0z"/><path d="M411 220C415.6 245.3 410.6 280.4 397.2 302.8C383.9 325.2 354.1 343.4 330.4 354.3C306.7 365.2 279.1 365.9 254.9 368.2C230.7 370.5 208.5 371.6 185.1 368.2C161.8 364.9 134.9 360.6 114.7 348.0C94.6 335.5 74.5 314.2 64.0 292.9C53.6 271.5 51.1 243.8 52.1 220.0C53.1 196.2 59.9 171.5 70.2 150.0C80.5 128.5 95.1 105.5 113.9 91.0C132.7 76.4 159.7 65.2 183.0 62.8C206.3 60.4 232.4 68.8 253.8 76.5C275.1 84.3 292.0 96.9 311.0 109.3C330.0 121.7 351.1 132.6 367.7 151.0C384.3 169.5 405.7 194.7 410.6 220.0z"/><path d="M412 220C416.7 245.4 411.9 280.9 398.4 303.4C385.0 325.8 354.6 343.9 330.7 354.6C306.7 365.3 279.0 365.4 254.7 367.6C230.5 369.8 208.7 371.0 185.2 367.9C161.7 364.8 134.5 361.3 114.0 348.9C93.6 336.5 72.8 315.1 62.5 293.6C52.1 272.1 50.3 243.8 51.9 220.0C53.5 196.2 61.3 172.0 71.9 150.8C82.5 129.6 96.9 107.3 115.5 92.8C134.0 78.4 160.2 66.7 183.3 64.0C206.3 61.3 232.5 69.0 253.8 76.5C275.1 84.0 292.1 96.7 311.2 109.1C330.2 121.5 351.3 132.4 368.1 150.8C384.8 169.3 406.6 194.6 411.6 220.0z"/><path d="M412 220C417.7 245.5 413.1 281.4 399.6 303.9C386.0 326.4 355.2 344.5 331.0 355.0C306.9 365.6 278.9 365.0 254.6 367.1C230.3 369.2 208.8 370.5 185.3 367.6C161.7 364.7 134.0 362.0 113.3 349.8C92.6 337.6 71.1 316.0 60.9 294.3C50.6 272.7 49.5 243.8 51.7 220.0C53.8 196.2 62.9 172.5 73.8 151.7C84.7 130.8 98.8 109.2 117.1 94.8C135.4 80.4 160.8 68.2 183.6 65.1C206.4 62.1 232.5 69.0 253.8 76.3C275.1 83.6 292.4 96.3 311.5 108.7C330.6 121.1 351.5 132.1 368.4 150.7C385.2 169.2 407.3 194.5 412.5 220.0z"/><path d="M413 220C418.5 245.6 414.2 281.8 400.6 304.4C387.0 326.9 355.7 345.1 331.4 355.5C307.0 365.9 278.9 364.7 254.5 366.7C230.2 368.6 209.0 370.0 185.3 367.3C161.7 364.6 133.6 362.6 112.6 350.6C91.6 338.6 69.5 316.8 59.3 295.1C49.1 273.3 48.7 243.8 51.4 220.0C54.2 196.2 64.4 173.1 75.6 152.6C86.8 132.0 100.7 111.2 118.7 96.8C136.8 82.5 161.3 69.8 183.8 66.3C206.4 62.8 232.6 69.0 253.9 76.0C275.2 83.0 292.7 95.9 311.8 108.3C331.0 120.7 351.8 131.9 368.7 150.6C385.6 169.2 407.8 194.4 413.2 220.0z"/><path d="M414 220C419.1 245.7 415.2 282.1 401.5 304.8C387.9 327.5 356.3 345.7 331.8 356.0C307.3 366.2 278.8 364.5 254.4 366.4C230.0 368.2 209.2 369.5 185.4 367.0C161.7 364.5 133.2 363.3 112.0 351.4C90.7 339.6 67.8 317.7 57.7 295.8C47.6 273.9 47.9 243.7 51.2 220.0C54.5 196.3 66.0 173.6 77.6 153.5C89.1 133.3 102.7 113.3 120.5 98.9C138.2 84.6 161.9 71.4 184.1 67.5C206.4 63.6 232.6 68.8 254.0 75.6C275.3 82.3 293.1 95.3 312.3 107.8C331.4 120.3 352.0 131.7 368.9 150.4C385.8 169.1 408.3 194.3 413.7 220.0z"/><path d="M414 220C419.6 245.8 416.0 282.4 402.4 305.2C388.8 328.0 356.9 346.4 332.2 356.5C307.6 366.7 278.9 364.5 254.4 366.2C229.9 367.9 209.3 369.1 185.5 366.8C161.6 364.5 132.9 363.9 111.3 352.2C89.8 340.5 66.2 318.6 56.1 296.5C46.1 274.5 47.1 243.7 51.0 220.0C54.8 196.3 67.6 174.2 79.5 154.4C91.4 134.6 104.8 115.4 122.3 101.1C139.7 86.8 162.4 73.0 184.4 68.6C206.4 64.3 232.7 68.6 254.1 75.0C275.5 81.4 293.6 94.6 312.8 107.2C331.9 119.7 352.3 131.5 369.2 150.3C386.0 169.1 408.5 194.2 414.1 220.0z"/><path d="M414 220C419.9 245.9 416.7 282.7 403.2 305.6C389.6 328.4 357.5 347.0 332.7 357.1C307.9 367.2 278.9 364.5 254.4 366.1C229.8 367.7 209.4 368.8 185.5 366.6C161.6 364.4 132.5 364.5 110.7 353.0C88.9 341.4 64.6 319.4 54.6 297.3C44.6 275.1 46.2 243.7 50.7 220.0C55.2 196.3 69.2 174.7 81.5 155.3C93.7 135.8 106.9 117.6 124.1 103.3C141.3 89.1 163.0 74.6 184.7 69.8C206.4 65.0 232.8 68.3 254.3 74.4C275.7 80.5 294.2 93.8 313.4 106.4C332.6 119.1 352.5 131.3 369.4 150.2C386.2 169.2 408.6 194.1 414.3 220.0z"/><path d="M414 220C420.0 246.0 417.3 282.9 403.8 305.9C390.3 328.8 358.2 347.7 333.3 357.8C308.4 367.8 279.0 364.7 254.4 366.2C229.8 367.6 209.6 368.6 185.5 366.5C161.5 364.4 132.2 365.1 110.1 353.7C88.0 342.2 63.1 320.2 53.1 297.9C43.2 275.7 45.4 243.6 50.4 220.0C55.5 196.4 70.9 175.3 83.5 156.2C96.0 137.2 109.0 119.8 125.9 105.6C142.8 91.4 163.5 76.3 184.9 71.0C206.4 65.7 232.9 67.9 254.4 73.6C276.0 79.4 294.9 92.9 314.0 105.6C333.2 118.4 352.8 131.1 369.5 150.1C386.2 169.2 408.6 194.0 414.3 220.0z"/><path d="M414 220C419.9 246.0 417.8 283.0 404.4 306.1C391.0 329.2 358.8 348.4 333.8 358.5C308.8 368.5 279.2 365.0 254.4 366.4C229.7 367.7 209.7 368.4 185.5 366.4C161.4 364.4 131.9 365.6 109.6 354.3C87.3 343.0 61.6 321.0 51.7 298.6C41.8 276.2 44.6 243.6 50.2 220.0C55.8 196.4 72.5 175.8 85.4 157.1C98.4 138.5 111.2 122.0 127.8 107.9C144.5 93.7 164.1 78.0 185.2 72.2C206.4 66.3 233.0 67.4 254.6 72.8C276.2 78.2 295.6 91.8 314.8 104.7C334.0 117.6 353.1 130.9 369.7 150.1C386.3 169.3 408.4 194.0 414.2 220.0z"/><path d="M414 220C419.7 246.1 418.1 283.1 404.8 306.3C391.6 329.5 359.5 349.1 334.5 359.2C309.4 369.3 279.3 365.5 254.5 366.7C229.7 367.9 209.8 368.4 185.6 366.4C161.3 364.4 131.6 366.1 109.1 354.9C86.5 343.7 60.2 321.7 50.4 299.2C40.5 276.8 43.7 243.5 49.9 220.0C56.1 196.5 74.1 176.4 87.4 158.1C100.7 139.8 113.4 124.3 129.7 110.2C146.1 96.1 164.7 79.8 185.5 73.4C206.4 67.0 233.2 66.8 254.9 71.9C276.5 76.9 296.4 90.7 315.6 103.7C334.8 116.8 353.4 130.6 369.8 150.0C386.2 169.4 408.0 193.9 413.9 220.0z"/><path d="M413 220C419.3 246.1 418.2 283.2 405.2 306.5C392.1 329.8 360.2 349.9 335.1 360.0C310.0 370.1 279.6 366.2 254.6 367.2C229.7 368.3 209.9 368.4 185.5 366.4C161.2 364.5 131.4 366.6 108.6 355.5C85.9 344.4 58.9 322.4 49.1 299.8C39.2 277.3 42.9 243.5 49.7 220.0C56.4 196.5 75.7 176.9 89.4 159.0C103.1 141.1 115.6 126.6 131.7 112.6C147.7 98.5 165.2 81.6 185.8 74.6C206.4 67.7 233.3 66.2 255.1 70.8C276.9 75.5 297.3 89.5 316.5 102.7C335.6 115.8 353.8 130.4 369.9 150.0C386.1 169.5 407.6 193.9 413.4 220.0z"/></svg></div>
+      <div>
+        <p class="tag">The ARM app</p>
+        <h2>Your practice <br><em>between classes</em></h2>
+        <p>Anthony&rsquo;s ARM app is our gift to you.</p>
+        <ul class="does">
+          <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 17.500h22.500a5.600 5.600 0 1 0-5.400-7.200"/><path d="M5 25h32a5.800 5.800 0 1 1-5.500 7.600"/><path d="M5 32.500h15.500a4.700 4.700 0 1 1-4.500 6.200"/></svg>Track your breathing practices</li>
+          <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18c3.300-7.500 6.700-7.500 10 0s6.700 7.500 10 0 6.700-7.500 10 0 6.700 7.500 10 0"/><path d="M4 31c3.300-7.500 6.700-7.500 10 0s6.700 7.500 10 0 6.700-7.500 10 0 6.700 7.500 10 0"/><circle cx="24" cy="18" r="3.600" fill="currentColor" stroke="none"/><circle cx="24" cy="31" r="3.600" fill="currentColor" stroke="none"/></svg>Recognize your patterns</li>
+          <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 42h38"/><path d="M6 33.500l10.500-9 8 5.500L41 12.500"/><path d="M31.500 11.500H42V22"/></svg>See your progress</li>
+        </ul>
+        <p>You get started with it in Class 1.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq wrap two" id="faq">
+    <div class="side">
+      <p class="tag">FAQ</p>
+      <h2>Common <br><em>questions</em></h2>
+      <p>Something else on your mind?</p>
+      <p><a class="lnk with" href="https://go.alchemyofbreath.com/book-842709"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M41 33.200v4.600a3.400 3.400 0 0 1-3.700 3.400C22.200 39.700 8.500 26 7 10.900A3.400 3.400 0 0 1 10.400 7.200H15a3.400 3.400 0 0 1 3.400 2.900c.3 2 .8 3.800 1.500 5.600a3.400 3.400 0 0 1-.8 3.600l-2 2a27 27 0 0 0 10 10l2-2a3.400 3.400 0 0 1 3.600-.8c1.800.7 3.600 1.200 5.600 1.500A3.400 3.400 0 0 1 41 33.200z"/></svg>Book a call with our team</a></p>
+    </div>
+    <div class="rows">
+      <details open><summary><span>What is ARM?</span><i class="pm"></i></summary><p>An experiential method that combines nervous system science, breathing practices, somatic awareness and emotional release.</p></details>
+      <details><summary><span>Do I need to understand science or have experience?</span><i class="pm"></i></summary><p>No. Amy makes the science accessible and engaging for beginners and experienced practitioners alike.</p></details>
+      <details><summary><span>How is the program delivered?</span><i class="pm"></i></summary><p>In four live, interactive online Sunday classes of 1.5 hours each. They combine education, guided practices and reflection.</p></details>
+      <details><summary><span>What if I can&rsquo;t attend a class?</span><i class="pm"></i></summary><p>No worries. The recording is posted within 24 hours of each class.</p></details>
+      <details><summary><span>What type of people take this course?</span><i class="pm"></i></summary><p>People from all walks of life, including those navigating transitions, parents, professionals, coaches, therapists and anyone curious about change.</p></details>
+      <details><summary><span>Can ARM help with stress or emotional overwhelm?</span><i class="pm"></i></summary><p>ARM teaches skills that may support awareness, regulation and resilience. Experiences vary.</p></details>
+      <details><summary><span>Will I learn about emotional release?</span><i class="pm"></i></summary><p>Yes, in every class. Each one gives you a daily breath practice that supports emotional release. The course also includes an introduction to The Healing Breath.</p></details>
+      <details><summary><span>What if I already practice breathwork or meditation?</span><i class="pm"></i></summary><p>ARM deepens your understanding of when, why and how to apply different tools.</p></details>
+      <details><summary><span>What is the ARM app?</span><i class="pm"></i></summary><p>A companion to track your practices, observe your patterns and become aware of your progress.</p></details>
+      <details><summary><span>Can I become a Certified Breath Coach?</span><i class="pm"></i></summary><p>Yes, with further training and certification requirements.</p></details>
+      <details><summary><span>Does ARM replace therapy or medical care?</span><i class="pm"></i></summary><p>No. ARM is educational. It can complement medical or mental health care, but it does not replace it.</p></details>
+      <p class="small">Additional ARM accreditations are pending. Alchemy of Breath Facilitator Training is accredited by FHT, GPBA and AADP, and Alchemy of Breath is a member of IBF. These credentials refer to the Facilitator Training, not to ARM.</p>
+    </div>
+  </section>
+
+  <section class="enroll" id="enroll">
+    <img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/hills-1948.webp" width="1948" height="627" loading="lazy" decoding="async" alt="">
+    <div class="wrap">
+      <p class="tag">Enrollment</p>
+      <h2>Join The <em>Foundation</em></h2>
+      <ul class="does">
+        <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M15.5 26h.01M24 26h.01M32.5 26h.01M15.5 33.5h.01M24 33.5h.01" stroke-width="3"/><circle cx="32.5" cy="33.5" r="3.4"/></svg>Four live online classes with Amy and Anthony, on Sundays from January 31</li>
+        <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 10c5.600 5.400 8 10.600 8 15.600 0 4.800-3 8.800-8 12.400-5-3.600-8-7.600-8-12.400 0-5 2.400-10.200 8-15.600z"/><path d="M15 17.500c-3.400-.9-5.500-1-7-.9-.2 9.600 5 18.400 16 21.400 11-3 16.200-11.800 16-21.400-1.500-.1-3.600 0-7 .9"/><path d="M8.800 25.200c-2.200.2-3.900.7-5.300 1.400C7 34 14 38.400 24 38c10 .4 17-4 20.500-11.400-1.400-.7-3.100-1.200-5.300-1.400"/></svg>Daily breath practices that support emotional release</li>
+        <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4.5"/><path d="M20.5 18.6v10.8l9-5.4z"/></svg>A recording of every class</li>
+        <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4.500" width="22" height="39" rx="5"/><path d="M21 38h6"/><path d="M18 22.500c2-4.600 4-4.600 6 0s4 4.600 6 0"/></svg>The ARM app</li>
+      </ul>
+      <p class="price"><span><span class="sr">Your price </span>$432</span><small><s class="cut">$1,440</s> Value<br>SAVE $1,008, 70% Savings</small></p>
+      <p class="pick">Choose your class time. Both groups meet on the same four Sundays.</p>
+      <div class="buy">
+        <a class="btn go" href="https://link.alchemyofbreath.com/payment-link/6b23f067a17ab0498e056e9e" data-buy="am"><span>Join at 11:00 am UK</span><small>6:00 am New York</small></a>
+        <a class="btn go" href="https://link.alchemyofbreath.com/payment-link/6b23f131a17ab0498e056ea3" data-buy="pm"><span>Join at 3:30 pm UK</span><small>10:30 am New York</small></a>
+      </div>
+      <p class="msg" id="buyMsg" role="status"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="end" id="foot"><div class="wrap">
+  <div>
+    <a class="logo" href="/"><img src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/logo-light.png" width="420" height="119" loading="lazy" alt="Alchemy of Breath home"></a>
+    <nav aria-label="Legal and contact"><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy policy</a><a href="/terms-and-conditions/">Terms and conditions</a><a href="/cookie-policy/">Cookie policy</a></nav>
+  </div>
+  <p>The Foundation is an educational program. It complements, and does not replace, medical or mental health care. Individual results vary and are not guaranteed. Certification as a Breath Coach requires further training.</p>
+  <p>&copy; 2026 Alchemy of Breath</p>
+</div></footer>
+
+<div class="bar" id="bar"><p><b>$432</b><br>Online, from Jan 31</p><a class="btn go" href="#enroll">Begin your journey</a></div>
+
+<dialog class="breathe" id="breathe" aria-label="One minute of breathing">
+  <div class="sky"><img data-src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/sunset-1920.webp" data-srcset="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/sunset-1100.webp 1100w, https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@274ae272c76c702ffb360ccb5d6c15f6c6e7c009/assets/arm/film/sunset-1920.webp 1920w" sizes="max(100vw,178vh)" width="1920" height="1080" alt=""><i></i></div>
+  <button class="txt x" type="button" data-close>Close</button>
+  <div class="words">
+    <p class="say" id="say">Get comfortable</p>
+    <p class="lead" id="more">Six slow breaths, about one minute. In for four seconds, out for six. Let the sun set your pace.</p>
+    <p class="act" id="after" hidden><a class="btn go" href="#enroll" data-close>Begin your inner journey</a><button class="txt" type="button" id="again">Breathe again</button></p>
+  </div>
+  <p class="sr" role="status" id="live"></p>
+</dialog>
+
+<dialog class="ask" id="ask" aria-label="Seven questions and your ARM app">
+  <button class="txt x" type="button" data-close>Close</button>
+  <div class="quiz" id="quiz" data-hook="" data-source="ARM Foundation page">
+    <form novalidate>
+      <div class="q-top"><p id="qCount">Question 1 of 7</p><button class="txt" type="button" data-skip>Skip to the app</button></div>
+      <div class="track" aria-hidden="true"><i></i></div>
+        <fieldset class="now"><legend tabindex="-1">What brings you to ARM at this moment in your life?</legend><p class="hint">Choose any that fit.</p><div class="opts"><label class="opt"><input type="checkbox" name="q1" value="Stress, anxiety or overwhelm"><span>Stress, anxiety or overwhelm</span></label><label class="opt"><input type="checkbox" name="q1" value="Repeating old patterns"><span>Repeating old patterns</span></label><label class="opt"><input type="checkbox" name="q1" value="Healthier relationships"><span>Healthier relationships</span></label><label class="opt"><input type="checkbox" name="q1" value="A life transition"><span>A life transition</span></label><label class="opt"><input type="checkbox" name="q1" value="The science of breath and regulation"><span>The science of breath and regulation</span></label><label class="opt"><input type="checkbox" name="q1" value="Personal or spiritual growth"><span>Personal or spiritual growth</span></label><label class="opt"><input type="checkbox" name="q1" value="Professional development"><span>Professional development</span></label><label class="opt"><input type="checkbox" name="q1" value="Something else"><span>Something else</span></label></div></fieldset>
+        <fieldset><legend tabindex="-1">If you could change one thing about how you experience your life right now, what would it be?</legend><label class="fld"><span>Your reflection (optional)</span><textarea name="q2" maxlength="1000" rows="5"></textarea></label></fieldset>
+        <fieldset><legend tabindex="-1">If old emotions and patterns no longer held you back, what might become possible?</legend><label class="fld"><span>Your reflection (optional)</span><textarea name="q3" maxlength="1000" rows="5"></textarea></label></fieldset>
+        <fieldset><legend tabindex="-1">What has kept you from creating the change you most long for?</legend><p class="hint">Choose any that fit.</p><div class="opts"><label class="opt"><input type="checkbox" name="q4" value="I have not known how"><span>I have not known how</span></label><label class="opt"><input type="checkbox" name="q4" value="Other approaches have not brought lasting results"><span>Other approaches have not brought lasting results</span></label><label class="opt"><input type="checkbox" name="q4" value="Lack of support or community"><span>Lack of support or community</span></label><label class="opt"><input type="checkbox" name="q4" value="Fear of change"><span>Fear of change</span></label><label class="opt"><input type="checkbox" name="q4" value="Time or finances"><span>Time or finances</span></label><label class="opt"><input type="checkbox" name="q4" value="I have not made myself a priority"><span>I have not made myself a priority</span></label><label class="opt"><input type="checkbox" name="q4" value="Something else"><span>Something else</span></label></div></fieldset>
+        <fieldset><legend tabindex="-1">How ready are you to turn what you have been longing for into the life you are living?</legend><div class="opts"><label class="opt"><input type="radio" name="q5" value="Curious and exploring"><span>Curious and exploring</span></label><label class="opt"><input type="radio" name="q5" value="Ready, with guidance"><span>Ready, with guidance</span></label><label class="opt"><input type="radio" name="q5" value="Actively seeking tools and support"><span>Actively seeking tools and support</span></label><label class="opt"><input type="radio" name="q5" value="Deeply committed to change now"><span>Deeply committed to change now</span></label></div></fieldset>
+        <fieldset><legend tabindex="-1">Would you love to empower others as a Certified ARM Breath Coach?</legend><p class="hint">A Breath Coach teaches breath science, nervous system regulation and practical tools for everyday life.</p><div class="opts"><label class="opt"><input type="radio" name="q6" value="Yes, as a new career"><span>Yes, as a new career</span></label><label class="opt"><input type="radio" name="q6" value="Yes, within my profession"><span>Yes, within my profession</span></label><label class="opt"><input type="radio" name="q6" value="Curious"><span>Curious</span></label><label class="opt"><input type="radio" name="q6" value="I am focused on my own transformation"><span>I am focused on my own transformation</span></label></div></fieldset>
+        <fieldset><legend tabindex="-1">Are you interested in becoming a Certified Alchemy of Breath Facilitator?</legend><p class="hint">A Facilitator guides individuals and groups through breathwork journeys, including Conscious Connected Breathwork.</p><div class="opts"><label class="opt"><input type="radio" name="q7" value="Yes"><span>Yes</span></label><label class="opt"><input type="radio" name="q7" value="I am interested in both pathways"><span>I am interested in both pathways</span></label><label class="opt"><input type="radio" name="q7" value="Curious"><span>Curious</span></label><label class="opt"><input type="radio" name="q7" value="I am already a facilitator"><span>I am already a facilitator</span></label><label class="opt"><input type="radio" name="q7" value="I am focused on myself"><span>I am focused on myself</span></label></div></fieldset>
+        <fieldset><legend tabindex="-1">Where shall we send your ARM app?</legend>
+          <label class="fld"><span>First name</span><input name="first_name" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="e-name"><span class="err" id="e-name"></span></label>
+          <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="e-mail"><span class="err" id="e-mail"></span></label>
+          <label class="agree"><input type="checkbox" name="marketing" value="yes"><span>Optional: I would like to receive educational resources and invitations. I can unsubscribe at any time.</span></label>
+          <p class="hint">Your answers stay private. Read our <a href="/privacy-policy/">privacy policy</a>.</p>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input name="hp" type="text" tabindex="-1" autocomplete="off"></label></div>
+        </fieldset>
+      <p class="err" id="qErr" role="alert"></p>
+      <div class="q-nav">
+        <button class="btn line" type="button" data-back>Back</button>
+        <button class="btn go" type="button" data-next>Next</button>
+        <button class="btn go" type="submit" data-send>Send me the ARM app</button>
+      </div>
+    </form>
+    <div class="done" tabindex="-1">
+      <h2>Thank you<span id="doneName"></span></h2>
+      <p id="doneText">Your ARM app is on its way to your inbox. Your journey begins with your next breath.</p>
+      <p><a href="#enroll" data-close>See the Foundation program</a></p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ARM Foundation: the hero film, the class pictures, one minute of breathing, the form, buttons.
+   [data-buy] href = checkout links, 11:00 am UK and 3:30 pm UK groups (no link: the button says enrollment opens soon).
+   The app form (#ask) has no buttons on this page until #quiz data-hook holds a GoHighLevel inbound webhook. */
+(function(){
+  var $=function(s,r){ return (r||document).querySelector(s); }, $$=function(s,r){ return [].slice.call((r||document).querySelectorAll(s)); };
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var review=document.documentElement.classList.contains('review');
+
+  /* the film: upright cut on phones, 720p on tablets and slow connections, 1080p on desktop.
+     It plays on its own and loops without stopping. It only rests while it is out of sight.
+     Phones in battery saver, and browsers inside other apps, refuse to start a film. There the same film is shown as a moving picture,
+     which they do allow: Safari takes the film file itself, other browsers get a moving WebP. */
+  var film=$('#film'), vid=$('#vid'), net=navigator.connection||{}, light=!!net.saveData||/2g|3g/.test(net.effectiveType||''), rest=false, inView=true, moving=null;
+  function pick(){ return innerWidth/innerHeight<=.8?vid.dataset.tall:(innerWidth<=1100||light)?vid.dataset.mid:vid.dataset.wide; }
+  function play(){
+    if(rest || moving) return;
+    var want=pick(); if(vid.getAttribute('src')!==want){ film.classList.remove('on'); vid.src=want; }
+    vid.muted=true; var p=vid.play(); if(p&&p.catch) p.catch(function(e){ if(e && e.name==='NotAllowedError') asPicture(); });
+  }
+  function asPicture(){
+    if(moving || !vid.paused) return;
+    var m=moving=new Image(); m.alt=''; m.className='moving'; m.width=672; m.height=960;
+    m.onload=function(){ film.appendChild(m); film.classList.add('pic'); };
+    m.onerror=function(){ m.onerror=function(){ moving=null; }; m.src=vid.dataset.moving; };
+    m.src=pick();
+  }
+  function nudge(){ if(vid.paused && !document.hidden) play(); }
+  vid.addEventListener('playing',function(){ film.classList.add('on'); });
+  vid.addEventListener('pause',function(){ setTimeout(nudge,200); });
+  ['touchend','click','keydown','scroll'].forEach(function(e){ addEventListener(e,nudge,{passive:true}); });
+  document.addEventListener('visibilitychange',nudge);
+  play();
+  var wide=innerWidth;
+  addEventListener('resize',function(){ if(innerWidth!==wide){ wide=innerWidth; if(!vid.paused && vid.getAttribute('src')!==pick()) play(); } });
+  new IntersectionObserver(function(es){ inView=es[es.length-1].isIntersecting; rest=!inView; if(inView) play(); else vid.pause(); }).observe(film);
+
+  /* the gold shape beside the app: 18 thin lines that slowly change shape and breathe, in for 4 seconds and out for 6.
+     It starts from the shape that is already drawn in the page, and only moves while it is on screen. */
+  (function(){
+    var svg=$('.ring'), lines=$$('path',svg), n=lines.length, k=14, T=0, last=0, on=false, raf=0, cos=[], sin=[];
+    for(var j=0;j<k;j++){ cos.push(Math.cos(2*Math.PI*j/k)); sin.push(Math.sin(2*Math.PI*j/k)); }
+    function breath(s){ s%=10; return s<4?.5-.5*Math.cos(Math.PI*s/4):.5+.5*Math.cos(Math.PI*(s-4)/6); }
+    function draw(){
+      var b=breath(T), a1=T*.42, a2=T*.31, a3=T*.24;
+      for(var i=0;i<n;i++){
+        var t=i/(n-1), x=[], y=[], d, j, a, r;
+        for(j=0;j<k;j++){ a=2*Math.PI*j/k;
+          r=(168-14*b)*(1+.06*b)+14*Math.sin(2*a+.4+t*1.3+a1)+(7+9*t)*Math.sin(3*a+1.2-t*1.1-a2)+t*(16+12*b)*Math.cos(a-.9-a3);
+          x.push(220+r*cos[j]); y.push(220+r*sin[j]*.97); }
+        d='M'+x[0].toFixed(1)+' '+y[0].toFixed(1);
+        for(j=0;j<k;j++){ var p=(j+k-1)%k, q=(j+1)%k, z=(j+2)%k;
+          d+='C'+(x[j]+(x[q]-x[p])/6).toFixed(1)+' '+(y[j]+(y[q]-y[p])/6).toFixed(1)+' '+(x[q]-(x[z]-x[j])/6).toFixed(1)+' '+(y[q]-(y[z]-y[j])/6).toFixed(1)+' '+x[q].toFixed(1)+' '+y[q].toFixed(1); }
+        lines[i].setAttribute('d',d+'z');
+      }
+    }
+    function tick(now){ if(!on) return; raf=requestAnimationFrame(tick); var s=now-last; if(s<30) return; last=now; T+=Math.min(s,60)/1000; draw(); }
+    new IntersectionObserver(function(es){ var v=es[es.length-1].isIntersecting; if(v===on) return; on=v; cancelAnimationFrame(raf); if(on){ last=performance.now(); raf=requestAnimationFrame(tick); } },{rootMargin:'80px'}).observe(svg);
+  })();
+
+  /* menu on phones and tablets */
+  var head=$('#head'), mb=$('#menuBtn');
+  function menu(on){ head.classList.toggle('open',on); mb.setAttribute('aria-expanded',on); }
+  mb.addEventListener('click',function(){ menu(!head.classList.contains('open')); });
+  $$('#menu a').forEach(function(x){ x.addEventListener('click',function(){ menu(false); }); });
+  head.addEventListener('keydown',function(e){ if(e.key==='Escape' && head.classList.contains('open')){ menu(false); mb.focus(); } });
+  document.addEventListener('click',function(e){ if(!head.contains(e.target)) menu(false); });
+
+  /* dialogs */
+  var ask=$('#ask'), go7=null;
+  $$('[data-close]').forEach(function(b){ b.addEventListener('click',function(){ b.closest('dialog').close(); }); });
+  ask.addEventListener('click',function(e){ if(e.target===ask) ask.close(); });
+
+  /* one minute of breathing: in for 4 seconds, out for 6, six times. The sun grows and settles with it. */
+  (function(){
+    var box=$('#breathe'), say=$('#say'), more=$('#more'), live=$('#live'), after=$('#after'), img=$('.sky img',box), t=[], intro=more.textContent, TOTAL=6;
+    function wait(fn,ms){ t.push(setTimeout(fn,ms)); }
+    function stop(){ t.forEach(clearTimeout); t=[]; box.classList.remove('in'); }
+    function tell(x){ say.textContent=x; live.textContent=x; }
+    function inn(n){ tell('Breathe in'); more.textContent='Breath '+n+' of '+TOTAL; box.classList.add('in'); wait(function(){ out(n); },4000); }
+    function out(n){ tell('Breathe out'); box.classList.remove('in'); wait(function(){ if(n<TOTAL) inn(n+1); else end(); },6000); }
+    function end(){ stop(); tell('How do you feel now?'); more.textContent='That was one small practice. The Foundation shows you when, why and how to use it.'; after.hidden=false; }
+    function begin(){ stop(); after.hidden=true; tell('Get comfortable'); more.textContent=intro; wait(function(){ inn(1); },4500); }
+    $$('[data-practice]').forEach(function(b){ b.addEventListener('click',function(){
+      if(img.dataset.src){ img.srcset=img.dataset.srcset; img.src=img.dataset.src; img.removeAttribute('data-src'); }
+      rest=true; vid.pause();
+      box.showModal(); begin();
+    }); });
+    $('#again').addEventListener('click',begin);
+    box.addEventListener('close',function(){ stop(); rest=!inView; play(); });
+  })();
+
+  $$('[data-ask]').forEach(function(b){ b.addEventListener('click',function(){
+    var p=b.closest('dialog'); if(p) p.close();
+    go7(+b.dataset.ask); ask.showModal(); ask.scrollTop=0;
+    var q=$('#quiz'); (q.classList.contains('is-done')?$('.done',q):$('.now legend',q)).focus({preventScroll:true});
+  }); });
+
+  /* seven questions, then name and email */
+  (function(){
+    var box=$('#quiz'), form=$('form',box), steps=$$('fieldset',form), last=steps.length-1, at=0, busy=false;
+    var count=$('#qCount'), bar=$('.track i',box), back=$('[data-back]',box), next=$('[data-next]',box), send=$('[data-send]',box), skip=$('[data-skip]',box), err=$('#qErr');
+    var KEYS=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','fbclid','gclid','msclkid'];
+    function go(n,focus){
+      at=n; steps.forEach(function(s,i){ s.classList.toggle('now',i===n); });
+      count.textContent=n<last?'Question '+(n+1)+' of '+last:'Last step';
+      bar.style.transform='scaleX('+(n+1)/steps.length+')';
+      back.style.visibility=n?'visible':'hidden'; next.hidden=n===last; send.hidden=n!==last; skip.hidden=n===last;
+      next.style.display=next.hidden?'none':''; send.style.display=send.hidden?'none':''; skip.style.display=skip.hidden?'none':'';
+      err.textContent='';
+      if(focus){
+        $('legend',steps[n]).focus({preventScroll:true});
+        ask.scrollTop=0;
+      }
+    }
+    next.addEventListener('click',function(){ go(at+1,true); });
+    back.addEventListener('click',function(){ go(at-1,true); });
+    skip.addEventListener('click',function(){ go(last,true); });
+    form.addEventListener('keydown',function(e){ if(e.key==='Enter' && at<last && e.target.tagName==='INPUT'){ e.preventDefault(); go(at+1,true); } });
+    function check(el,ok,msg,id){ el.setAttribute('aria-invalid',ok?'false':'true'); $(id).textContent=ok?'':msg; return ok; }
+    ['first_name','email'].forEach(function(n){ form.elements[n].addEventListener('input',function(){ this.removeAttribute('aria-invalid'); $(n==='email'?'#e-mail':'#e-name').textContent=''; }); });
+    function done(name){
+      $('#doneName').textContent=name?', '+name:'';
+      box.classList.add('is-done'); $('.done',box).focus({preventScroll:true});
+      (window.dataLayer=window.dataLayer||[]).push({event:'arm_app_request'});
+    }
+    form.addEventListener('submit',function(e){
+      e.preventDefault(); if(busy) return;
+      if(at<last) return go(at+1,true);
+      var f=form.elements, name=f.first_name.value.trim(), mail=f.email.value.trim();
+      var a=check(f.first_name,!!name,'Please add your first name.','#e-name');
+      var b=check(f.email,/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail),'Please check your email address. It should look like name@example.com.','#e-mail');
+      if(!a) return f.first_name.focus(); if(!b) return f.email.focus();
+      if(f.hp.value) return done(name);
+      var data={first_name:name,email:mail,marketing_consent:f.marketing.checked?'yes':'no',source:'Website: '+box.dataset.source,page_url:location.origin+location.pathname,submitted_at:new Date().toISOString()};
+      for(var i=1;i<=7;i++){ data['q'+i]=new FormData(form).getAll('q'+i).join(', '); }
+      var qs=new URLSearchParams(location.search), saved={}; try{ saved=(JSON.parse(localStorage.getItem('aob_utm')||'null')||{}).p||{}; }catch(x){}
+      KEYS.forEach(function(k){ var v=qs.get(k)||saved[k]; if(v) data[k]=String(v).slice(0,250); });
+      if(!box.dataset.hook) return done(name);
+      busy=true; send.disabled=true; send.textContent='Sending'; err.textContent='';
+      fetch(box.dataset.hook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true})
+        .then(function(r){ if(!r.ok) throw 0; done(name); })
+        .catch(function(){ err.textContent='That did not go through. Please check your connection and try again.'; })
+        .then(function(){ busy=false; send.disabled=false; send.textContent='Send me the ARM app'; });
+    });
+    go(0); go7=go;
+  })();
+
+  /* enroll */
+  $$('[data-buy]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(/^https:\/\//.test(a.getAttribute('href'))) return;
+      e.preventDefault();
+      $('#buyMsg').textContent=review?'This is where checkout will open. The link is still to be added.':'Enrollment opens soon.';
+    });
+  });
+
+  /* phone bar: shown between the hero button and the places that have their own button */
+  var bar=$('#bar'), seen={};
+  var bo=new IntersectionObserver(function(es){
+    es.forEach(function(e){ seen[e.target.id||'hero']=e.isIntersecting; });
+    bar.classList.toggle('up',!seen.hero && !seen.enroll && !seen.foot);
+  });
+  var hc=$('[data-hero-cta]'); seen.hero=true; bo.observe(hc); bo.observe($('#enroll'));
+  bo.observe($('#foot'));
+
+  /* review notes */
+  var dlg=$('#rv');
+  if(dlg){ $('#rvOpen').addEventListener('click',function(){ dlg.showModal(); }); $('#rvClose').addEventListener('click',function(){ dlg.close(); }); $$('a',dlg).forEach(function(a){ a.addEventListener('click',function(){ dlg.close(); }); }); dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); }); }
+})();
+</script>
+<script>
+/* Four Sundays and the FAQ: one row open at a time. Rows slide open and shut, and the text fades in.
+   With a mouse, resting on a question for a moment opens it. Hovering only folds rows below the pointer, never above it,
+   so nothing moves under the mouse and the page never scrolls by itself. Phones and tablets open rows by tapping.
+   Without JavaScript the rows still open (one at a time, by their name), and with reduced motion they open without sliding. */
+(function(){
+  if(!Element.prototype.animate) return;
+  var calm=matchMedia('(prefers-reduced-motion:reduce)'), ease='cubic-bezier(.22,1,.36,1)';
+  function run(d,open){
+    var from=d.offsetHeight;
+    if(d._a){ d._a.cancel(); d._a=null; }
+    d.classList.toggle('shutting',!open);
+    if(calm.matches){ d.open=open; d.classList.remove('shutting'); return; }
+    d.open=true;
+    var sum=d.querySelector('summary'), to=open?d.offsetHeight:sum.offsetHeight+d.offsetHeight-d.clientHeight;
+    d.style.overflow='hidden';
+    var a=d._a=d.animate({height:[from+'px',to+'px']},{duration:open?480:360,easing:ease});
+    if(open&&sum.nextElementSibling) sum.nextElementSibling.animate({opacity:[0,1],transform:['translateY(-8px)','none']},{duration:520,easing:ease});
+    a.onfinish=function(){ d._a=null; d.style.overflow=''; if(!open) d.open=false; d.classList.remove('shutting'); };
+  }
+  var mouse=matchMedia('(hover:hover) and (pointer:fine)'), px=null, py=null;
+  /* where the mouse really was last. When the page scrolls or a row folds under a mouse that stands still,
+     the browser reports it as hovering at the same spot; that is not a choice, so it opens nothing. */
+  ['mousemove','mousedown','mouseup'].forEach(function(t){ document.addEventListener(t,function(e){ px=e.clientX; py=e.clientY; }); });
+  /* open one row and fold the others; if a row above folds away, keep this one where it was so it doesn't slide away */
+  /* scroll at once, also where the page asks for smooth scrolling and where a browser does not know behavior:'instant' */
+  function jump(dy){ var r=document.documentElement, b=r.style.scrollBehavior; r.style.scrollBehavior='auto'; window.scrollBy(0,dy); r.style.scrollBehavior=b; }
+  function show(d,items,hover){
+    var sum=d.querySelector('summary'), top0=sum.getBoundingClientRect().top, above=false;
+    items.forEach(function(o){ if(o!==d&&o.open&&!o.classList.contains('shutting')){ if(items.indexOf(o)<items.indexOf(d)){ if(hover) return; above=true; } run(o,false); } });
+    if(!d.open||d.classList.contains('shutting')) run(d,true);
+    if(above){ var t0=performance.now(); (function keep(){ var dy=sum.getBoundingClientRect().top-top0; if(Math.abs(dy)>.5) jump(dy); if(!calm.matches&&performance.now()-t0<600) requestAnimationFrame(keep); })(); }
+  }
+  ['#classList','#faq .rows'].forEach(function(sel){
+    var rows=document.querySelector(sel); if(!rows) return;
+    var items=[].slice.call(rows.querySelectorAll('details'));
+    items.forEach(function(d){
+      var sum=d.querySelector('summary'), wait=null, armed=true;
+      d.removeAttribute('name'); /* the browser would otherwise snap the other row shut */
+      sum.addEventListener('click',function(e){
+        e.preventDefault();
+        var shut=d.open&&!d.classList.contains('shutting');
+        /* a mouse click that lands just after hovering opened the row means "open", so it stays open */
+        if(shut&&e.detail&&d._hovered&&performance.now()-d._hovered<1200) return;
+        armed=false; clearTimeout(wait); wait=null; /* after a click, hover waits until the mouse leaves the row */
+        if(shut) run(d,false); else show(d,items);
+      });
+      /* hover opens after a short pause, so sweeping the mouse across the list opens nothing.
+         Only a mouse that really moves onto the question counts, once each time it comes onto it. */
+      sum.addEventListener('mousemove',function(e){
+        if(!mouse.matches||!armed||(e.clientX===px&&e.clientY===py)) return;
+        armed=false;
+        wait=setTimeout(function(){ wait=null; if(!d.open||d.classList.contains('shutting')) d._hovered=performance.now(); show(d,items,true); },160);
+      });
+      sum.addEventListener('mouseleave',function(){ clearTimeout(wait); wait=null; armed=true; });
+    });
+  });
+})();
+</script>
+</body>
+</html>
