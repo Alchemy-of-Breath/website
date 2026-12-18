@@ -207,6 +207,42 @@ button{font:inherit;color:inherit}
 .callout{margin-top:16px;font-size:1rem;font-weight:500;color:var(--ink)}
 .lede{margin-top:20px;font-size:1.12rem;color:var(--ink-soft);max-width:54ch}
 .meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.88rem;color:var(--slate)}
+
+/* call booking, step 2 inside the end screen */
+.picker{margin-top:30px;max-width:640px}
+.pick-label{margin:28px 0 10px;font-size:.74rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+.suggest .pick-label{margin-top:0}
+.sugs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-width:600px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.sug,.day,.time{border:1px solid var(--gold-soft);border-radius:10px;background:rgba(255,255,255,.78);cursor:pointer;
+  transition:background-color .15s,border-color .15s,box-shadow .15s}
+.sug:hover,.day:hover,.time:hover{background:var(--gold-wash);border-color:var(--gold)}
+.sug[aria-pressed="true"],.day[aria-pressed="true"],.time[aria-pressed="true"]{background:var(--gold-wash);border-color:var(--gold-deep);box-shadow:inset 0 0 0 1px var(--gold-deep)}
+.sug{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px 14px;text-align:left}
+.sug span{font-size:.8rem;color:var(--slate)}
+.sug b{font-weight:500;font-size:1.12rem;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.sugs{grid-template-columns:repeat(3,1fr)}.sug{padding:10px 11px}.sug-day .sep{display:none}.sug-day span{display:block}}
+.day{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:72px;padding:10px 12px;font-size:.8rem;line-height:1.2;color:var(--slate)}
+.day b{font:400 1.35rem/1.1 var(--serif);color:var(--ink)}
+.day span{display:inline-flex;align-items:center;gap:4px}
+.day.is-night{background:rgba(74,96,112,.06)}
+.tgroup{margin-top:18px}
+.tlabel{margin-bottom:8px;font-size:.86rem;color:var(--slate)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.time{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 6px;font-size:1rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.time.is-night{background:rgba(74,96,112,.06);color:var(--ink-soft)}
+.linkish{border:0;background:none;padding:0;font:inherit;color:var(--gold-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.night-toggle{display:inline-flex;align-items:center;gap:7px;margin-top:18px;font-size:.92rem}
+.day-note{margin-top:16px;font-size:.95rem;color:var(--slate);max-width:52ch}
+.tz{margin-top:20px;font-size:.86rem;color:var(--slate)}
+.tz-select{display:block;width:100%;max-width:420px;margin-top:8px;padding:10px 12px;border:1px solid var(--gold);border-radius:8px;
+  background:var(--paper);font:inherit;font-size:.95rem;color:var(--ink)}
+.night-check{margin-top:24px;max-width:580px;padding:18px 20px 16px;border:1px solid var(--gold);border-radius:12px;background:var(--gold-wash);outline:none}
+.nc-title{display:flex;align-items:center;gap:10px;font:400 1.3rem/1.3 var(--serif);color:var(--ink)}
+.nc-body{margin-top:8px;color:var(--ink-soft);max-width:56ch}
+.night-check .actions{margin-top:16px}
+.nc-zone{margin-top:14px;font-size:.88rem;color:var(--slate)}
+.alt-link{font-size:.92rem;color:var(--gold-text)}
 .meta span{display:inline-flex;align-items:center;gap:7px}
 .note{margin-top:14px;font-size:.95rem;color:var(--slate)}
 
@@ -292,8 +328,14 @@ button{font:inherit;color:inherit}
     // GHL: Automation → Workflows → new workflow → trigger "Inbound Webhook" → copy its URL here.
     // Leave empty for demo mode: nothing is sent and the last screen shows the payload instead.
     webhookUrl: 'https://services.leadconnectorhq.com/hooks/5lz2Wm44CNDwLSZWgAPf/webhook-trigger/9ee817cd-6f28-49af-8b32-57e6f4cfd150',
-    // Step 2, the speak-with-a-graduate booking page. Name, email and phone ride along as query
-    // params so the calendar form arrives prefilled and the booking lands on the same GHL contact.
+    // Step 2, the call, is booked on the end screen through /api/call/slots and /api/call/book
+    // (Cloudflare Pages functions → the GHL calendar API; see booking-lib/ghl-calls.js).
+    // Same-origin on the Pages deployment and locally; on alchemyofbreath.com (the WordPress proxy) call Pages directly.
+    // No trailing slash: the proxy rewrites "https://website-5h3.pages.dev/" in the HTML.
+    apiBase: (/(^|\.)website-5h3\.pages\.dev$/.test(location.hostname) || location.hostname === '127.0.0.1' || location.hostname === 'localhost') ? '' : 'https://website-5h3.pages.dev',
+    inlineBooking: true,
+    // Fallback when the API isn't set up or can't be reached: the speak-with-a-graduate booking page.
+    // Name, email and phone ride along as query params so its form arrives prefilled on the same GHL contact.
     calendarUrl: 'https://go.alchemyofbreath.com/speak-with-graduate',
     prefillCalendar: true,
     freeSessionsUrl: 'https://alchemyofbreath.com/free-breathwork-sessions/',
@@ -491,9 +533,9 @@ button{font:inherit;color:inherit}
     var el = h('section', { class: 'screen', id: 's-welcome' }, [
       h('div', { class: 'q' }, (COACHES ? [
         h('p', { class: 'eyebrow', text: 'For Health, Wellness & Life Coaches' }),
-        h('h1', { class: 'display is-long', tabindex: '-1', html: 'Add An Extra $2,000-$5,000 Per Week By Getting Certified In <em>Conscious Connected Breathwork</em>' }),
-        h('p', { class: 'lede', text: 'Join 1,500+ Practitioners Certified Through Alchemy of Breath' }),
-        h('p', { class: 'callout', text: 'Fill In The Short Form To Secure Your Call!' })
+        h('h1', { class: 'display is-long', tabindex: '-1', html: 'Coaches &amp; Practitioners: Attract Higher-Quality Clients and Charge More for Your Services With <em>Breathwork Certification.</em>' }),
+        h('p', { class: 'lede', text: 'Join 1,500+ practitioners certified through Alchemy of Breath.' }),
+        h('p', { class: 'callout', text: 'Discover how to get started' })
       ] : [
         h('p', { class: 'eyebrow', text: 'Certified Breathwork Facilitator Training' }),
         h('h1', { class: 'display', tabindex: '-1', html: 'Your application, and a call <em>shaped around it</em>' }),
@@ -502,8 +544,7 @@ button{font:inherit;color:inherit}
         hadDraft ? h('p', { class: 'note', text: 'Welcome back. Your earlier answers are still here.' }) : null,
         h('div', { class: 'actions' }, [start, coarse ? null : h('span', { class: 'hint', html: 'press <b>Enter ↵</b>' })]),
         h('p', { class: 'meta' }, [
-          h('span', { text: COACHES ? 'About 2 minutes' : 'About 5 minutes' }),
-          h('span', { text: 'The glow breathes at 5.5 breaths a minute. Breathe with it, if you like.' })
+          h('span', { text: COACHES ? 'About 2 minutes' : 'About 5 minutes' })
         ])
       ]))
     ]);
@@ -758,6 +799,8 @@ button{font:inherit;color:inherit}
     var s = screens[q.id];
     var o = outcome();
     var payload = buildPayload(o);
+    // Open times load while the answers are sent, so step 2 is ready when the end screen shows.
+    var slotsP = (o === 'booking' && !isDemo() && CONFIG.inlineBooking) ? loadSlots() : null;
     if (s.btn) { s.btn.disabled = true; s.btn.textContent = 'Sending…'; }
     s.status.textContent = 'Sending your answers…';
     s.status.hidden = false;
@@ -771,7 +814,7 @@ button{font:inherit;color:inherit}
         if (COACHES) { if (o === 'booking') fbq('track', 'Lead', { content_name: 'Coach Application', content_category: 'coach-ad' }); }
         else fbq('track', 'SubmitApplication', { content_name: 'Facilitator Application', outcome: o });
       }
-      renderEnd(o, payload);
+      renderEnd(o, payload, slotsP);
       show('end', 1);
     }, function () {
       busy = false;
@@ -798,7 +841,351 @@ button{font:inherit;color:inherit}
     catch (e) { window.location.href = url; }
   }
 
-  function renderEnd(o, p) {
+  /* ================= CALL BOOKING (step 2) ================= */
+  // Resolves the API's JSON with its HTTP status; network failures resolve { ok: false, code: 'network' }.
+  function api(path, opts) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    var o = { signal: ctrl ? ctrl.signal : undefined };
+    Object.keys(opts || {}).forEach(function (k) { o[k] = opts[k]; });
+    return fetch(CONFIG.apiBase + path, o).then(function (r) {
+      clearTimeout(timer);
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        d = d && typeof d === 'object' ? d : {};
+        d.status = r.status;
+        return d;
+      });
+    }, function () { clearTimeout(timer); return { ok: false, status: 0, code: 'network' }; });
+  }
+  function loadSlots() { return api('/api/call/slots'); }
+
+  /* Time zone: the visitor's own unless they change it. Every day and time on the picker is shown in it. */
+  var TZ = (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
+  var F = {};
+  function dtf(locale, opts) {
+    if (TZ) opts.timeZone = TZ;
+    try { return new Intl.DateTimeFormat(locale, opts); } catch (e) { delete opts.timeZone; return new Intl.DateTimeFormat('en-GB', opts); }
+  }
+  function setZone(z) {
+    if (z) TZ = z;
+    F.key = dtf('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit' });
+    F.wd = dtf('en-GB', { weekday: 'short' });
+    F.d = dtf('en-GB', { day: 'numeric' });
+    F.m = dtf('en-GB', { month: 'short' });
+    F.long = dtf('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    F.t = dtf(navigator.language || 'en-GB', { hour: 'numeric', minute: '2-digit' }); // 17:00 or 5:00 PM, as the visitor is used to
+    F.hm = dtf('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  }
+  setZone();
+  function zonePart(z, style) {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: z, timeZoneName: style }).formatToParts(Date.now());
+      for (var i = 0; i < parts.length; i++) if (parts[i].type === 'timeZoneName') return parts[i].value;
+    } catch (e) {}
+    return '';
+  }
+  function cityOf(z) { return z.split('/').pop().replace(/_/g, ' '); }
+  function zoneLabel() { // "Eastern Time (GMT-5)"
+    if (!TZ) return 'your local time';
+    var name = zonePart(TZ, 'longGeneric'), off = zonePart(TZ, 'shortOffset');
+    if (!name || /^(GMT|UTC)/.test(name)) name = cityOf(TZ) + ' time';
+    return name + (off && off !== name ? ' (' + off + ')' : '');
+  }
+  function localHour(t) { var m = /(\d{1,2})\D(\d{2})/.exec(F.hm.format(t)); return m ? (+m[1] % 24) + m[2] / 60 : 12; }
+  function dayWord(t) { // Today, Tomorrow or the weekday, in the visitor's time zone
+    var k = F.key.format(t), now = Date.now();
+    if (k === F.key.format(now)) return 'Today';
+    if (k === F.key.format(now + 864e5)) return 'Tomorrow';
+    return F.wd.format(t);
+  }
+  function shortWhen(t) { return F.wd.format(t) + ' ' + F.d.format(t) + ' ' + F.m.format(t) + ', ' + F.t.format(t); }
+
+  // The visitor's day. Night times can still be booked, but they sit behind a toggle and ask first.
+  var PERIODS = [
+    { id: 'morning', label: 'Morning', from: 7, to: 12 },
+    { id: 'afternoon', label: 'Afternoon', from: 12, to: 17 },
+    { id: 'evening', label: 'Evening', from: 17, to: 22 }
+  ];
+  var BEST_FROM = 9, BEST_TO = 20; // start times put forward first, in the visitor's time zone
+  var MOON = 'M13.2 9.9A5.6 5.6 0 1 1 6.1 2.8a4.4 4.4 0 0 0 7.1 7.1z';
+  var ZONES_FALLBACK = ['Pacific/Honolulu', 'America/Los_Angeles', 'America/Denver', 'America/Chicago', 'America/New_York',
+    'America/Sao_Paulo', 'Europe/London', 'Europe/Paris', 'Europe/Athens', 'Africa/Johannesburg', 'Asia/Dubai', 'Asia/Kolkata',
+    'Asia/Bangkok', 'Asia/Makassar', 'Asia/Singapore', 'Asia/Tokyo', 'Australia/Perth', 'Australia/Sydney', 'Pacific/Auckland', 'UTC'];
+  function periodOf(t) {
+    var hr = localHour(t);
+    for (var i = 0; i < PERIODS.length; i++) if (hr >= PERIODS[i].from && hr < PERIODS[i].to) return PERIODS[i].id;
+    return 'night';
+  }
+  function isNight(t) { return periodOf(t) === 'night'; }
+  function isBest(t) { var hr = localHour(t); return hr >= BEST_FROM && hr < BEST_TO; }
+
+  // Step 2: the best daytime times for the visitor first, then each day's times by morning, afternoon and
+  // evening, with night times behind a toggle and a check before booking one. If the API isn't set up or
+  // can't be reached it forwards to the booking page as before; if a time is taken meanwhile it reloads.
+  function renderPicker(box, p, slotsP, fallbackHref) {
+    var st = { list: [], byDay: {}, order: [], day: null, start: null, gone: {}, taken: 0, busy: false, showNight: false, nightOk: null };
+    var status = h('p', { class: 'status', role: 'status', text: 'Finding open times…' });
+    var sugs = h('div', { class: 'sugs', role: 'group', 'aria-labelledby': 'pickSugLabel' });
+    var sugBox = h('div', { class: 'suggest' }, [h('p', { class: 'pick-label', id: 'pickSugLabel', text: 'Best times for you' }), sugs]);
+    var dayLabel = h('p', { class: 'pick-label', id: 'pickDayLabel' });
+    var days = h('div', { class: 'days', role: 'group', 'aria-labelledby': 'pickDayLabel' });
+    var times = h('div', { class: 'slots' });
+    var tzText = h('span');
+    var tzBtn = h('button', { type: 'button', class: 'linkish', 'aria-expanded': 'false', 'aria-controls': 'pickZone', onclick: openZones }, ['Change time zone']);
+    var tzSel = h('select', { id: 'pickZone', class: 'tz-select', 'aria-label': 'Your time zone', hidden: '', onchange: function () { changeZone(tzSel.value); } });
+    var tzRow = h('div', {}, [h('p', { class: 'tz' }, [tzText, ' ', tzBtn]), tzSel]);
+    var check = h('div', { class: 'night-check', hidden: '', tabindex: '-1', role: 'group', 'aria-labelledby': 'pickNightTitle' });
+    var err = h('p', { class: 'err', role: 'alert', hidden: '' });
+    var bookBtn = h('button', { type: 'button', class: 'btn', disabled: '', onclick: book }, ['Choose a time']);
+    var alt = h('a', { class: 'alt-link', href: fallbackHref, target: '_top', text: 'None of these times work?' });
+    var actions = h('div', { class: 'actions' }, [bookBtn, alt]);
+    var browse = [sugBox, dayLabel, days, times, tzRow];
+    var main = h('div', { hidden: '' }, browse.concat([check, err, actions]));
+    box.appendChild(h('div', { class: 'picker' }, [status, main]));
+    var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+
+    function group() {
+      st.byDay = {}; st.order = [];
+      st.list.forEach(function (t) {
+        if (st.gone[t] || t < Date.now() + 5 * 60000) return;
+        var k = F.key.format(t);
+        if (!st.byDay[k]) { st.byDay[k] = []; st.order.push(k); }
+        st.byDay[k].push(t);
+      });
+      if (st.start && (st.byDay[F.key.format(st.start)] || []).indexOf(st.start) < 0) st.start = null;
+    }
+    function hasDaytime(k) { return (st.byDay[k] || []).some(function (t) { return !isNight(t); }); }
+    // The first good start on each coming day, then more spread-out ones: at most 3, never at night.
+    function suggestions() {
+      var picks = [], all = [];
+      st.order.forEach(function (k) { all = all.concat(st.byDay[k]); });
+      function fits(t, best) { return best ? isBest(t) : !isNight(t); }
+      [true, false].forEach(function (best) {
+        st.order.forEach(function (k) {
+          if (picks.length >= 3 || picks.some(function (q) { return F.key.format(q) === k; })) return;
+          for (var i = 0; i < st.byDay[k].length; i++) if (fits(st.byDay[k][i], best)) { picks.push(st.byDay[k][i]); return; }
+        });
+      });
+      [true, false].forEach(function (best) {
+        all.forEach(function (t) {
+          if (picks.length < 3 && fits(t, best) && picks.every(function (q) { return Math.abs(q - t) >= 3 * 36e5; })) picks.push(t);
+        });
+      });
+      return picks.sort(function (a, b) { return a - b; });
+    }
+    function firstGoodDay(sug) {
+      if (sug.length) return F.key.format(sug[0]);
+      for (var i = 0; i < st.order.length; i++) if (hasDaytime(st.order[i])) return st.order[i];
+      return st.order[0];
+    }
+
+    function drawAll() {
+      var sug = suggestions();
+      sugs.textContent = '';
+      sug.forEach(function (t) {
+        var b = h('button', { type: 'button', class: 'sug', 'aria-label': F.long.format(t) + ', ' + F.t.format(t), onclick: function () { pickTime(t); } },
+          [h('span', { class: 'sug-day' }, [h('span', { text: dayWord(t) }), h('span', { class: 'sep', text: ' · ' }), h('span', { text: F.d.format(t) + ' ' + F.m.format(t) })]), h('b', { text: F.t.format(t) })]);
+        b._t = t;
+        sugs.appendChild(b);
+      });
+      sugBox.hidden = !sug.length;
+      dayLabel.textContent = sug.length ? 'Or choose a day' : 'Choose a day';
+      tzText.textContent = 'Times are in ' + zoneLabel() + '.';
+      if (!st.day || !st.byDay[st.day]) st.day = st.start ? F.key.format(st.start) : firstGoodDay(sug);
+      drawDays(); drawTimes(); sync(); updateBtn();
+    }
+    function drawDays() {
+      days.textContent = '';
+      st.order.forEach(function (k) {
+        var t0 = st.byDay[k][0], nightOnly = !hasDaytime(k);
+        days.appendChild(h('button', { type: 'button', class: 'day' + (nightOnly ? ' is-night' : ''),
+          'aria-label': F.long.format(t0) + (nightOnly ? ', night-time hours only' : ''), onclick: function () { pickDay(k); } },
+          [h('span', {}, [dayWord(t0), nightOnly ? svg(MOON, 11) : null]), h('b', { text: F.d.format(t0) }), h('span', { text: F.m.format(t0) })]));
+      });
+    }
+    function timeBtn(t) {
+      var night = isNight(t);
+      var b = h('button', { type: 'button', class: 'time' + (night ? ' is-night' : ''),
+        'aria-label': F.t.format(t) + (night ? ', night-time for you' : ''), onclick: function () { pickTime(t); } },
+        [night ? svg(MOON, 12) : null, F.t.format(t)]);
+      b._t = t;
+      return b;
+    }
+    function drawTimes() {
+      times.textContent = '';
+      var list = st.byDay[st.day] || [], groups = {}, night = [];
+      list.forEach(function (t) { var pid = periodOf(t); if (pid === 'night') night.push(t); else (groups[pid] = groups[pid] || []).push(t); });
+      PERIODS.forEach(function (per) {
+        if (groups[per.id]) times.appendChild(h('div', { class: 'tgroup' }, [h('p', { class: 'tlabel', text: per.label }), h('div', { class: 'times' }, groups[per.id].map(timeBtn))]));
+      });
+      if (!night.length) return;
+      var dayless = night.length === list.length;
+      if (dayless) {
+        var other = st.order.some(hasDaytime);
+        times.appendChild(h('p', { class: 'day-note', text: 'Every open time on this day falls at night for you.' + (other ? ' Another day may suit you better.' : '') }));
+      }
+      var open = dayless || st.showNight || night.indexOf(st.start) > -1;
+      if (!dayless) {
+        times.appendChild(h('button', { type: 'button', class: 'linkish night-toggle', 'aria-expanded': String(open), onclick: function () {
+          st.showNight = !open; drawTimes(); sync();
+          var tg = times.querySelector('.night-toggle'); if (tg) tg.focus();
+        } }, [svg(MOON, 13), open ? 'Hide night-time hours' : 'Show night-time hours (' + night.length + ')']));
+      }
+      if (open) times.appendChild(h('div', { class: 'tgroup' }, [h('p', { class: 'tlabel', text: 'Night' }), h('div', { class: 'times' }, night.map(timeBtn))]));
+    }
+    function sync() {
+      each(sugs.children, function (b) { b.setAttribute('aria-pressed', String(b._t === st.start)); });
+      each(times.querySelectorAll('.time'), function (b) { b.setAttribute('aria-pressed', String(b._t === st.start)); });
+      each(days.children, function (b, i) { b.setAttribute('aria-pressed', String(st.order[i] === st.day)); });
+    }
+    function updateBtn() {
+      bookBtn.disabled = !st.start || st.busy;
+      bookBtn.textContent = '';
+      if (st.busy) { bookBtn.textContent = 'Booking…'; return; }
+      if (!st.start) { bookBtn.textContent = 'Choose a time'; return; }
+      bookBtn.appendChild(document.createTextNode('Book ' + shortWhen(st.start)));
+      bookBtn.appendChild(svg(ARROW));
+    }
+    function showActions() { check.hidden = true; actions.hidden = false; }
+    function reveal(node) { // keep the next step on screen on small phones
+      var r = node.getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 70 || r.top < 0) node.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    function pickDay(k) {
+      if (st.busy) return;
+      st.day = k;
+      drawTimes(); sync();
+    }
+    function pickTime(t) {
+      if (st.busy) return;
+      st.start = t; st.nightOk = null; err.hidden = true;
+      showActions();
+      var k = F.key.format(t);
+      if (k !== st.day) { st.day = k; drawTimes(); }
+      sync(); updateBtn();
+      reveal(actions);
+    }
+    function showErr(msg) { err.textContent = msg; err.hidden = false; }
+    function useBookingPage(label) { alt.className = 'btn btn-quiet'; alt.textContent = label; }
+
+    // Night times ask first: an easy way back to a daytime time, and a way to fix a wrong time zone.
+    function askNight(t) {
+      var anyDay = st.order.some(hasDaytime);
+      check.textContent = '';
+      check.appendChild(h('p', { class: 'nc-title', id: 'pickNightTitle' }, [svg(MOON, 18), h('span', { text: 'That’s ' + F.t.format(t) + ' where you are' })]));
+      check.appendChild(h('p', { class: 'nc-body', text: F.long.format(t) + ' at ' + F.t.format(t) + ' is during the night in your time zone, ' + zoneLabel() + '. Do you still want to book this time?' }));
+      var keep = h('button', { type: 'button', class: 'btn' + (anyDay ? ' btn-quiet' : ''), onclick: function () { st.nightOk = t; showActions(); book(); } }, ['Yes, book ' + F.t.format(t)]);
+      var instead = anyDay ? h('button', { type: 'button', class: 'btn', onclick: daytimeInstead }, ['Choose a daytime slot']) : null;
+      check.appendChild(h('div', { class: 'actions' }, [instead, keep]));
+      check.appendChild(h('p', { class: 'nc-zone' }, ['Not in ' + zoneLabel() + '? ', h('button', { type: 'button', class: 'linkish', onclick: function () { showActions(); openZones(); } }, ['Change your time zone'])]));
+      actions.hidden = true; check.hidden = false;
+      try { check.focus({ preventScroll: true }); } catch (e) { check.focus(); }
+      reveal(check);
+    }
+    function daytimeInstead() {
+      st.start = null; st.nightOk = null; st.showNight = false;
+      showActions();
+      if (!hasDaytime(st.day)) st.day = firstGoodDay(suggestions());
+      drawTimes(); sync(); updateBtn();
+      var target = sugBox.hidden ? times.querySelector('.time') : sugs.firstChild;
+      if (target) { target.focus({ preventScroll: true }); reveal(target); }
+    }
+
+    var zonesBuilt = false;
+    function openZones() {
+      if (!zonesBuilt) {
+        zonesBuilt = true;
+        var list = ZONES_FALLBACK;
+        try { if (Intl.supportedValuesOf) list = Intl.supportedValuesOf('timeZone'); } catch (e) {}
+        if (TZ && list.indexOf(TZ) < 0) list = list.concat([TZ]);
+        list.map(function (z) {
+          var r = z.split('/');
+          return { z: z, label: cityOf(z) + (r.length > 1 ? ', ' + r[0].replace(/_/g, ' ') : '') + ' (' + (zonePart(z, 'shortOffset') || z) + ')' };
+        }).sort(function (a, b) { return a.label < b.label ? -1 : 1; }).forEach(function (o) {
+          var op = h('option', { value: o.z, text: o.label });
+          if (o.z === TZ) op.selected = true;
+          tzSel.appendChild(op);
+        });
+      }
+      tzSel.hidden = false; tzBtn.setAttribute('aria-expanded', 'true');
+      tzSel.focus(); reveal(tzSel);
+    }
+    function changeZone(z) {
+      setZone(z);
+      st.day = null; st.nightOk = null;
+      showActions(); group(); drawAll();
+    }
+
+    function load(pr) {
+      status.textContent = 'Finding open times…'; status.hidden = false;
+      return pr.then(function (d) {
+        if (!d || !d.ok || !Array.isArray(d.slots)) { // not set up or unreachable: the booking page, as before
+          main.hidden = true;
+          status.textContent = 'Opening the calendar…';
+          setTimeout(function () { goTop(fallbackHref); }, 1600);
+          return;
+        }
+        st.list = d.slots.map(function (s) { return Date.parse(s); }).filter(function (t) { return isFinite(t); }).sort(function (a, b) { return a - b; });
+        group();
+        var none = !st.order.length;
+        browse.forEach(function (n) { n.hidden = none; });
+        main.hidden = false;
+        if (none) {
+          status.textContent = 'There are no open times in the next few days.';
+          useBookingPage('See the booking page');
+          bookBtn.hidden = true;
+          return;
+        }
+        status.hidden = true;
+        drawAll();
+      });
+    }
+
+    function book() {
+      if (!st.start || st.busy) return;
+      var t = st.start;
+      if (isNight(t) && st.nightOk !== t) { askNight(t); return; }
+      st.busy = true; err.hidden = true; updateBtn();
+      api('/api/call/book', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          first_name: p.first_name, last_name: p.last_name, email: p.email, phone: p.phone,
+          start: new Date(t).toISOString(), timezone: TZ, source: CONFIG.source, website: ''
+        })
+      }).then(function (d) {
+        st.busy = false;
+        if (d.ok) return booked(Date.parse(d.start) || t);
+        if (d.code === 'slot_taken') {
+          st.gone[t] = true; st.start = null; st.taken++;
+          if (st.taken >= 2) useBookingPage('Book on our booking page instead');
+          load(loadSlots()).then(function () { showErr(d.error || 'That time has just been taken. Please choose another.'); });
+          return;
+        }
+        updateBtn();
+        if (d.code === 'too_many' && d.error) { showErr(d.error); return; }
+        showErr('We couldn’t book that time just now. You can choose a time on our booking page instead.');
+        useBookingPage('Open the booking page');
+      });
+    }
+
+    function booked(t) {
+      if (window.fbq) fbq('track', 'Schedule', { content_name: COACHES ? 'Coach Application Call' : 'Facilitator Application Call' });
+      box.textContent = '';
+      box.appendChild(h('p', { class: 'eyebrow', text: 'Call booked' }));
+      box.appendChild(h('h1', { class: 'display', tabindex: '-1', text: 'You’re booked, ' + p.first_name + '.' }));
+      box.appendChild(h('p', { class: 'lede', text: F.long.format(t) + ' at ' + F.t.format(t) + ', ' + zoneLabel() + '. A confirmation with your Zoom link is on its way to ' + p.email + '.' }));
+      box.appendChild(h('p', { class: 'lede', text: 'Nothing to prepare. Find a quiet spot and bring your questions.' }));
+      var title = box.querySelector('h1');
+      screens.end.focus = title;
+      screens.end.el.scrollTop = 0;
+      try { title.focus({ preventScroll: true }); } catch (e) { title.focus(); }
+    }
+
+    load(slotsP);
+  }
+
+  function renderEnd(o, p, slotsP) {
     var name = p.first_name;
     var copy = {
       booking: {
@@ -822,12 +1209,19 @@ button{font:inherit;color:inherit}
         cta: 'See the free sessions', href: CONFIG.freeSessionsUrl
       }
     }[o];
+    var inline = o === 'booking' && !!slotsP;
+    if (inline) copy.body = 'Your answers are with our team. Now choose a time for your free call with an Alchemy of Breath graduate.';
 
     var box = document.getElementById('endInner');
     box.textContent = '';
     box.appendChild(h('p', { class: 'eyebrow', text: o === 'booking' ? 'Application received · Step 2 of 2' : 'Application received' }));
     box.appendChild(h('h1', { class: 'display', tabindex: '-1', text: copy.title }));
     box.appendChild(h('p', { class: 'lede', text: copy.body }));
+    if (inline) {
+      screens.end.focus = box.querySelector('h1');
+      renderPicker(box, p, slotsP, copy.href);
+      return;
+    }
     box.appendChild(h('div', { class: 'actions' }, [
       h('a', { class: 'btn' + (copy.quiet ? ' btn-quiet' : ''), href: copy.href, target: '_top' }, [copy.cta, svg(ARROW)])
     ]));
