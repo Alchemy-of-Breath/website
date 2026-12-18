@@ -1,9 +1,15 @@
 // GET /api/booking/health — which pieces are configured (never reveals the values).
-import { json, preflight, listPrograms, keyMode, publishableStatus, turnstileSiteKey, turnstileStatus, remindEnabled } from '../../../booking-lib/core.js';
+// GET /api/booking/health?check=calls — also asks GHL which scopes GHL_API_TOKEN has (creates nothing).
+import { json, preflight, listPrograms, keyMode, publishableStatus, turnstileSiteKey, turnstileStatus, remindEnabled, clientIp, ipHash, rateLimited } from '../../../booking-lib/core.js';
 import { uplistingStatus } from '../../../booking-lib/uplisting.js';
-import { callsEnabled } from '../../../booking-lib/ghl-calls.js';
+import { callsEnabled, callScopes } from '../../../booking-lib/ghl-calls.js';
 export const onRequestOptions = ({ request, env }) => preflight(request, env);
-export function onRequestGet({ request, env }) {
+export async function onRequestGet({ request, env }) {
+  if (new URL(request.url).searchParams.get('check') === 'calls') {
+    if (!callsEnabled(env)) return json(request, { ok: false, calls: false }, 503, env);
+    if (rateLimited('scopes:' + await ipHash(env, clientIp(request)), 5, 60 * 1000)) return json(request, { ok: false, code: 'too_many' }, 429, env);
+    return json(request, { ok: true, calls: true, scopes: await callScopes(env) }, 200, env);
+  }
   const mode = keyMode(env);
   return json(request, {
     ok: true,

@@ -56,7 +56,7 @@ export async function onRequestPost({ request, env }) {
   const timezone = validZone(str(body.timezone, 64)) ? str(body.timezone, 64) : '';
   const source = SOURCES.includes(body.source) ? body.source : SOURCES[0];
   const contactId = await upsertContact(env, { first, last, email, phone: phoneError(phone) ? '' : phone, timezone, source });
-  if (!contactId) return send({ ok: false, code: 'unavailable' }, 502);
+  if (!contactId) return send({ ok: false, code: 'unavailable', step: 'contact' }, 502);
 
   const res = await createAppointment(env, { contactId, start, name: `${first} ${last}`.trim() });
   if (res.ok && res.data && res.data.id) {
@@ -69,5 +69,5 @@ export async function onRequestPost({ request, env }) {
   }
   // GHL refuses a time it no longer has free with a 4xx; anything else is an outage or a setup problem.
   if ([400, 409, 422].includes(res.status)) return send({ ok: false, code: 'slot_taken', error: 'That time has just been taken. Please choose another.' }, 409);
-  return send({ ok: false, code: 'unavailable' }, 502);
+  return send({ ok: false, code: 'unavailable', step: 'appointment', status: res.status }, 502);
 }

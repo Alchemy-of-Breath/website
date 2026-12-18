@@ -109,6 +109,19 @@ export async function createAppointment(env, { contactId, start, name }) {
   return res;
 }
 
+/* Which of the token's scopes really work. Every request names a record that doesn't exist, so nothing can
+   be created or changed: GHL answers 401/403 when the scope is missing and another 4xx when it is there. */
+export async function callScopes(env) {
+  const none = 'scope-check-000000000';
+  const word = r => (r.status === 401 || r.status === 403 ? 'missing' : r.status >= 400 && r.status < 500 ? 'ok' : 'unknown') + ' (' + r.status + ')';
+  const [contacts, write, read] = await Promise.all([
+    ghl(env, 'PUT', '/contacts/' + none, { body: { source: 'scope-check' } }),
+    ghl(env, 'PUT', '/calendars/events/appointments/' + none, { body: { title: 'scope-check' } }),
+    ghl(env, 'GET', '/calendars/events/appointments/' + none),
+  ]);
+  return { 'contacts.write': word(contacts), 'calendars/events.write': word(write), 'calendars/events.readonly': word(read) };
+}
+
 /* Move a booked call. GHL keeps the host and the Zoom meeting, and sends its usual reschedule notice. */
 export async function moveAppointment(env, id, start) {
   const res = await ghl(env, 'PUT', `/calendars/events/appointments/${encodeURIComponent(id)}`, {
