@@ -102,7 +102,13 @@
   --sans:'Roboto', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
   --bar-h:64px;
+  --glass-shadow:inset 1px 1px 0 #fff,0 24px 70px -35px rgba(82,96,81,.27),0 2px 8px rgba(81,69,35,.02);
 }
+/* Glass cards: same gradient, edge and shadow as .glass on go.alchemyofbreath.com/speak-with-graduate.
+   The three stops are registered as colours so the card can fade between day and night. */
+@property --g1{syntax:'<color>';inherits:false;initial-value:rgba(255,255,255,.72)}
+@property --g2{syntax:'<color>';inherits:false;initial-value:rgba(255,253,246,.37)}
+@property --g3{syntax:'<color>';inherits:false;initial-value:rgba(233,240,229,.46)}
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -149,8 +155,9 @@ button{font:inherit;color:inherit}
 .screen.r-p1{--x:calc(var(--card-w) * -.7 - 56px);--r:-32deg;--s:.62}
 .screen.is-active{z-index:3;opacity:1;visibility:visible;--x:0px;--r:0deg;--s:1;transition:transform .8s var(--ring),opacity .6s var(--ring),visibility 0s}
 .no-anim .screen,.no-anim .q{transition:none!important}
-.q{margin:auto;width:100%;max-width:720px;position:relative;padding:48px;border:1px solid rgba(225,182,104,.4);border-radius:24px;
-  background:var(--paper);box-shadow:0 1px 2px rgba(34,31,32,.04),0 24px 64px rgba(74,69,70,.1);
+.q{margin:auto;width:100%;max-width:720px;position:relative;padding:48px;border:1px solid #fff;border-radius:24px;
+  --g1:rgba(255,255,255,.72);--g2:rgba(255,253,246,.37);--g3:rgba(233,240,229,.46);
+  background:linear-gradient(135deg,var(--g1),var(--g2) 52%,var(--g3)) var(--ground);box-shadow:var(--glass-shadow);
   transition:filter .8s var(--ring),opacity .8s var(--ring)}
 .screen:not(.is-active) .q{filter:blur(4px);opacity:.6}
 .screen.r-p1 .q{opacity:.4}
@@ -166,7 +173,7 @@ button{font:inherit;color:inherit}
   .screen.r-p1 .q{opacity:.25}
 }
 @media(max-width:560px){
-  .q{padding:24px 20px;border-radius:20px}
+  .q{padding:24px 20px;border-radius:18px}
   #s-end .q{padding:0;border:0;background:none;box-shadow:none}
 }
 
@@ -369,10 +376,11 @@ button{font:inherit;color:inherit}
 .sky-dark .mark img{filter:brightness(0) invert(1)}
 .sky-on .screen:not(.is-active){opacity:0;visibility:hidden}
 .sky-on #s-end{--fade:env(safe-area-inset-top,0px);-webkit-mask-image:linear-gradient(transparent calc(var(--fade) + 56px),#000 calc(var(--fade) + 84px));mask-image:linear-gradient(transparent calc(var(--fade) + 56px),#000 calc(var(--fade) + 84px))}
-.sky-on #s-end .q{--slate:#3C5060;--gold-text:#6F4A10;background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.85);box-shadow:0 20px 56px rgba(34,31,32,.09);color:var(--ink);
-  transition:background-color .6s var(--ease),border-color .6s var(--ease),color .6s var(--ease)}
+.sky-on #s-end .q{--slate:#3C5060;--gold-text:#6F4A10;background:linear-gradient(135deg,var(--g1),var(--g2) 52%,var(--g3));border:1px solid #fff;box-shadow:var(--glass-shadow);color:var(--ink);
+  transition:--g1 .6s var(--ease),--g2 .6s var(--ease),--g3 .6s var(--ease),box-shadow .6s var(--ease),border-color .6s var(--ease),color .6s var(--ease)}
 .sky-on #s-end .tz{background:rgba(255,255,255,.94)}
-.sky-dark #s-end .q{--ink:#F4EFE6;--ink-soft:#DEDDDF;--slate:#C9CED5;--gold-text:#E3D6B2;background:rgba(27,31,39,.9);border-color:rgba(244,239,230,.18)}
+.sky-dark #s-end .q{--ink:#F4EFE6;--ink-soft:#DEDDDF;--slate:#C9CED5;--gold-text:#E3D6B2;--g1:rgba(52,59,71,.9);--g2:rgba(27,31,39,.88);--g3:rgba(40,47,55,.9);border-color:rgba(244,239,230,.18);
+  box-shadow:inset 1px 1px 0 rgba(244,239,230,.1),0 24px 70px -35px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.06)}
 .sky-dark #s-end :is(.time,.day,.when,.tz,.tz-select,.conf,.host-video,.cal-btn,.err,.btn:not(.btn-quiet)){--ink:#221F20;--ink-soft:#4A4546;--slate:#4A6070;--gold-text:#8A5F1C}
 .sky-dark #s-end :is(.when,.night-check).p-night{--p-line:#566070}
 .sky-dark #s-end .tlabel>span{color:var(--gold-text)}
@@ -380,7 +388,7 @@ button{font:inherit;color:inherit}
 @media(max-width:560px){
   .sun{--d:76px}.moon{--d:60px}
   .sky-on #s-end{padding-inline:8px}
-  .sky-on #s-end .q{padding:20px 14px 24px;border-radius:20px}
+  .sky-on #s-end .q{padding:20px 14px 24px;border-radius:18px}
 }
 @media(prefers-reduced-motion:reduce){.sky,.sky i,.sky-on #s-end .q,.sky-on .mark img{transition-duration:.2s}}
 
@@ -396,7 +404,7 @@ button{font:inherit;color:inherit}
 .offer-title{margin:0 0 8px;font:400 1.5rem/2rem var(--serif);color:var(--ink);text-wrap:balance}
 .offer p{color:var(--ink-soft);text-wrap:pretty}
 .offer .actions{margin-top:24px}
-@media(max-width:560px){.offer{padding:20px 16px}.offer .btn{width:100%;justify-content:center}}
+@media(max-width:560px){.offer{padding:20px 16px;border-color:#fff;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,253,246,.37) 52%,rgba(233,240,229,.46));box-shadow:var(--glass-shadow)}.offer .btn{width:100%;justify-content:center}}
 
 /* a video from the advisor: beside the booking on wide screens, a small card under it on others */
 .host-video{display:flex;align-items:center;gap:16px;max-width:580px;margin:16px 0 0;padding:12px;border:1px solid var(--gold-soft);border-radius:16px;background:var(--paper)}
@@ -510,6 +518,7 @@ button{font:inherit;color:inherit}
     // Name, email and phone ride along as query params so its form arrives prefilled on the same GHL contact.
     calendarUrl: 'https://go.alchemyofbreath.com/speak-with-graduate',
     prefillCalendar: true,
+    whatsapp: '393534527348', // "None of these times work?" opens a chat with this number, the one on the booking pages
     freeSessionsUrl: 'https://alchemyofbreath.com/free-breathwork-sessions/',
     privacyUrl: 'https://alchemyofbreath.com/privacy-policy/',
     source: 'facilitator-application'
@@ -1254,6 +1263,14 @@ button{font:inherit;color:inherit}
     return u.toString();
   }
 
+  // A WhatsApp chat with the message already written. It names the visitor's time zone, so the team can suggest a time.
+  function whatsappLink() {
+    var city = TZ ? cityOf(TZ) : '', region = TZ ? zoneLabel() : '';
+    var zone = !city ? '' : ' My time zone is ' + (region.indexOf(city) < 0 ? region + ' (' + city + ')' : region) + '.';
+    return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(
+      'Hi, I’d like to book a call with Alchemy of Breath, but none of the open times work for me.' + zone + ' Could we find another time?');
+  }
+
   function goTop(url) {
     try { (window.top !== window.self ? window.top : window).location.href = url; }
     catch (e) { window.location.href = url; }
@@ -1577,7 +1594,8 @@ button{font:inherit;color:inherit}
     var check = h('div', { class: 'night-check p-night', hidden: '', tabindex: '-1', role: 'group', 'aria-labelledby': 'pickNightTitle' });
     var err = h('p', { class: 'err', role: 'alert', hidden: '' });
     var bookBtn = h('button', { type: 'button', class: 'btn', disabled: '', onclick: book }, ['Choose a time']);
-    var alt = h('a', { class: 'alt-link', href: fallbackHref, target: '_top', text: 'None of these times work?' });
+    var alt = h('a', { class: 'alt-link', href: whatsappLink(), target: '_blank', rel: 'noopener', text: 'None of these times work? Message us on WhatsApp' });
+    var altIsPage = false; // true once the link leads to the booking page instead of WhatsApp
     var actions = h('div', { class: 'actions' }, [bookBtn, alt]);
     var browse = [tzRow, dayLabel, days, times];
     var when = h('div', { class: 'when', hidden: '', 'aria-live': 'polite' });
@@ -1612,6 +1630,7 @@ button{font:inherit;color:inherit}
       var city = cityOf(TZ);
       tzText.textContent = region + (city && region.indexOf(city) < 0 ? ' · ' + city : '');
       refreshZoneClock();
+      if (!altIsPage) alt.href = whatsappLink();
       if (!st.day || !st.byDay[st.day]) st.day = st.start ? F.key.format(st.start) : firstGoodDay();
       drawDays(); drawTimes(); sync(); updateBtn();
     }
@@ -1705,7 +1724,7 @@ button{font:inherit;color:inherit}
       reveal(actions);
     }
     function showErr(msg) { err.textContent = msg; err.hidden = false; }
-    function useBookingPage(label) { alt.className = 'btn btn-quiet'; alt.textContent = label; }
+    function useBookingPage(label) { altIsPage = true; alt.className = 'btn btn-quiet'; alt.textContent = label; alt.href = fallbackHref; alt.target = '_top'; }
 
     // Night times ask first: an easy way back to a daytime time, and a way to fix a wrong time zone.
     function askNight(t) {
