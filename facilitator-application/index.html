@@ -191,6 +191,11 @@ button{font:inherit;color:inherit}
 @keyframes blink{50%{background:var(--paper)}}
 
 .field{margin-top:34px}
+.fields{display:grid;gap:28px;margin-top:34px}
+.fields .field{margin-top:0}
+.field-label{display:block;margin-bottom:2px;font-size:.85rem;font-weight:500;color:var(--slate)}
+.field input[aria-invalid=true]{border-bottom-color:#B4532A}
+@media(min-width:561px){.fields-row{grid-template-columns:1fr 1fr;gap:28px 32px}}
 .field input,.field textarea{display:block;width:100%;border:0;border-bottom:1px solid var(--gold);border-radius:0;background:transparent;outline:none;
   font-family:var(--sans);font-weight:300;font-size:clamp(1.2rem,1rem + .9vw,1.55rem);line-height:1.4;color:var(--ink);padding:6px 0 10px;
   transition:border-color .2s,box-shadow .2s}
@@ -218,7 +223,6 @@ button{font:inherit;color:inherit}
 
 /* welcome + end */
 .eyebrow{display:inline-flex;align-items:center;gap:14px;margin-bottom:22px;font-size:.74rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--slate)}
-.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
 .display{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,1.35rem + 2.8vw,3.3rem);line-height:1.1;letter-spacing:-.01em;text-wrap:balance;outline:none}
 .display em{font-style:normal;color:var(--gold-text)}
 .display.is-long{font-size:clamp(1.85rem,1.2rem + 2.2vw,2.75rem)}
@@ -306,6 +310,7 @@ button{font:inherit;color:inherit}
 .cal-btn:hover{background:var(--gold-wash);border-color:var(--gold-deep)}
 .cal-btn:active{transform:scale(.98)}
 .cal-btn>span:first-child{color:var(--gold-text)}
+.when-fix{margin:12px 0 0;font-size:.95rem;color:var(--ink-soft)}
 .conf-note{margin-top:24px;max-width:56ch;color:var(--ink-soft);text-wrap:pretty}
 .conf-note+.conf-note{margin-top:8px;font-size:.875rem;line-height:1.25rem;color:var(--slate)}
 @media(max-width:560px){.conf-row{padding:16px}}
@@ -490,15 +495,17 @@ button{font:inherit;color:inherit}
                 '$3,500 to $5,000',
                 'Under $3,500'],
       other: { label: 'Another amount', placeholder: 'Type the amount you have in mind' } },
-    { id: 'first_name', type: 'short', contact: true, autocomplete: 'given-name',
-      title: 'First name',
-      helpHtml: 'A few details so we can confirm your call. <a href="' + CONFIG.privacyUrl + '" target="_blank" rel="noopener">Privacy policy</a>' },
-    { id: 'last_name', type: 'short', contact: true, autocomplete: 'family-name',
-      title: 'Last name' },
-    { id: 'email', type: 'email', contact: true, autocomplete: 'email', placeholder: 'name@example.com',
-      title: 'Email' },
-    { id: 'phone', type: 'tel', contact: true, autocomplete: 'tel', placeholder: '+44 7700 900123',
-      title: 'Phone, with country code' },
+    { id: 'your_name', type: 'fields', contact: true,
+      title: 'What’s your name?',
+      helpHtml: 'A few details so we can confirm your call. <a href="' + CONFIG.privacyUrl + '" target="_blank" rel="noopener">Privacy policy</a>',
+      fields: [
+        { id: 'first_name', type: 'short', label: 'First name', autocomplete: 'given-name', missing: 'Please add your first name' },
+        { id: 'last_name', type: 'short', label: 'Last name', autocomplete: 'family-name', missing: 'Please add your last name' }] },
+    { id: 'your_contact', type: 'fields', contact: true,
+      title: 'How can we reach you?',
+      fields: [
+        { id: 'email', type: 'email', label: 'Email', autocomplete: 'email', placeholder: 'name@example.com', missing: 'Please add your email' },
+        { id: 'phone', type: 'tel', label: 'Phone, with country code', autocomplete: 'tel', placeholder: '+44 7700 900123', missing: 'Please add your phone number' }] },
     { id: 'call_commitment', type: 'choice',
       title: 'On the next page you will choose a time to speak with one of our team. Will you be able to make the time you choose?',
       help: 'We hold these slots for you and we do not reschedule no-shows.',
@@ -533,7 +540,7 @@ button{font:inherit;color:inherit}
   // Coach version: only Q1 branches; everyone else goes to the calendar.
   function isVisible(q) {
     if (answers.facilitator_intent === 'No')
-      return ['facilitator_intent', 'first_name', 'last_name', 'email', 'phone'].indexOf(q.id) > -1;
+      return q.id === 'facilitator_intent' || !!q.contact;
     if (answers.investment_readiness === NOT_READY &&
         ['investment_amount', 'call_commitment'].indexOf(q.id) > -1) return false;
     return true;
@@ -603,6 +610,7 @@ button{font:inherit;color:inherit}
   function isDemo() { return !CONFIG.webhookUrl; }
   function qById(id) { for (var i = 0; i < QUESTIONS.length; i++) if (QUESTIONS[i].id === id) return QUESTIONS[i]; return null; }
   function visibleList() { return QUESTIONS.filter(isVisible); }
+  function fieldsOf(q) { return q.fields || [q]; } // a 'fields' screen asks several answers at once
   function val(id) {
     if (answers[id] === OTHER) {
       var t = String(answers[id + '_other'] || '').trim();
@@ -694,6 +702,26 @@ button{font:inherit;color:inherit}
           h('div', { class: 'actions' }, [s.btn, coarse ? null : h('span', { class: 'hint', html: 'press <b>Enter ↵</b>' })])]);
         s.otherField.hidden = !isOther;
       }
+    } else if (q.type === 'fields') {
+      s.inputs = [];
+      body = h('div', { class: 'fields' + (q.fields.every(function (f) { return f.type === 'short'; }) ? ' fields-row' : '') });
+      q.fields.forEach(function (f) {
+        var inp = h('input', { id: 'f-' + f.id, type: f.type === 'short' ? 'text' : f.type, placeholder: f.placeholder || null,
+          autocomplete: f.autocomplete || 'off', inputmode: f.type === 'tel' ? 'tel' : null,
+          autocapitalize: f.type === 'email' ? 'off' : null, spellcheck: 'false' });
+        inp.value = answers[f.id] || '';
+        inp.addEventListener('input', function () {
+          answers[f.id] = inp.value;
+          inp.removeAttribute('aria-invalid');
+          if (!err.hidden) setError(q, '');
+          saveDraft();
+        });
+        s.inputs.push(inp);
+        body.appendChild(h('div', { class: 'field' }, [h('label', { class: 'field-label', for: 'f-' + f.id, text: f.label }), inp]));
+      });
+      s.input = s.inputs[0];
+      s.btn = h('button', { type: 'button', class: 'btn', onclick: next });
+      actions = h('div', { class: 'actions' }, [s.btn, coarse ? null : h('span', { class: 'hint', html: 'press <b>Enter ↵</b>' })]);
     } else {
       var input = q.type === 'long'
         ? h('textarea', { id: 'f-' + q.id, rows: '1', placeholder: 'Type your answer here…', 'aria-labelledby': 't-' + q.id })
@@ -802,8 +830,13 @@ button{font:inherit;color:inherit}
     if (!q) return;
     var msg = validate(q);
     setError(q, msg);
-    if (msg) { shake(screens[q.id].inner); return; }
-    if (q.type === 'tel') answers.phone = val('phone');
+    if (msg) {
+      shake(screens[q.id].inner);
+      var bad = screens[q.id].badInput;
+      if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus({ preventScroll: true }); }
+      return;
+    }
+    if (fieldsOf(q).some(function (f) { return f.type === 'tel'; })) answers.phone = val('phone');
     saveDraft();
     var list = visibleList();
     var i = list.indexOf(q);
@@ -848,9 +881,18 @@ button{font:inherit;color:inherit}
   }
 
   function validate(q) {
+    if (q.fields) { // the first field that needs fixing; next() moves the cursor there
+      var s = screens[q.id];
+      s.badInput = null;
+      for (var i = 0; i < q.fields.length; i++) {
+        var m = validate(q.fields[i]);
+        if (m) { s.badInput = s.inputs[i]; return m; }
+      }
+      return '';
+    }
     if (answers[q.id] === OTHER && !val(q.id)) return 'Type your answer, or pick one of the options';
     var v = val(q.id);
-    if (!v) return q.type === 'choice' ? 'Choose one of the options to continue' : 'Please fill this in to continue';
+    if (!v) return q.missing || (q.type === 'choice' ? 'Choose one of the options to continue' : 'Please fill this in to continue');
     if (q.type === 'email' && !EMAIL_RE.test(v)) return 'That email looks incomplete. Use the format name@example.com';
     if (q.type === 'tel') {
       if (v.charAt(0) !== '+') return 'Start with your country code, for example +44 or +1';
@@ -872,7 +914,9 @@ button{font:inherit;color:inherit}
   /* ================= SUBMIT ================= */
   function buildPayload(o) {
     var p = { source: CONFIG.source, variant: COACHES ? 'coaches' : 'default', outcome: o, outcome_tag: 'fa-' + o.replace(/_/g, '-'), submitted_at: new Date().toISOString() };
-    QUESTIONS.forEach(function (q) { p[q.id] = isVisible(q) ? val(q.id) : ''; });
+    QUESTIONS.forEach(function (q) {
+      fieldsOf(q).forEach(function (f) { p[f.id] = isVisible(q) ? val(f.id) : ''; });
+    });
     if (p.phone) p.phone = '+' + p.phone.replace(/\D/g, '');
     p.summary = QUESTIONS.filter(function (q) { return isVisible(q) && !q.contact; })
       .map(function (q) { return q.title + '\n→ ' + (val(q.id) || '—'); }).join('\n\n');
@@ -1186,7 +1230,13 @@ button{font:inherit;color:inherit}
     var browse = [tzRow, sugBox, dayLabel, days, times];
     var when = h('div', { class: 'when', hidden: '', 'aria-live': 'polite' });
     var main = h('div', { hidden: '' }, browse.concat([when, check, err, actions]));
-    box.appendChild(h('div', { class: 'picker' }, [status, main]));
+    var keepBtn = h('button', { type: 'button', class: 'linkish', hidden: '', onclick: function () { keepTime(); } }, ['Keep my current time']);
+    actions.appendChild(keepBtn);
+    var pickerEl = h('div', { class: 'picker' }, [status, main]);
+    box.appendChild(pickerEl);
+    var move = null;  // { key, from } while a booked call is being moved to a new time
+    var shown = null; // { t, d, how } the booked screen on show, to go back to it
+    var EMAIL_LINK = 'Use the reschedule link in your confirmation email.';
     var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
     function group() {
@@ -1298,9 +1348,9 @@ button{font:inherit;color:inherit}
       tzBtn.disabled = tzSel.disabled = st.busy;
       bookBtn.disabled = !st.start || st.busy;
       bookBtn.textContent = '';
-      if (st.busy) { bookBtn.textContent = 'Booking…'; return; }
+      if (st.busy) { bookBtn.textContent = move ? 'Moving your call…' : 'Booking…'; return; }
       if (!st.start) { bookBtn.textContent = 'Choose a time'; return; }
-      bookBtn.appendChild(document.createTextNode('Book ' + shortWhen(st.start)));
+      bookBtn.appendChild(document.createTextNode((move ? 'Move to ' : 'Book ') + shortWhen(st.start)));
       bookBtn.appendChild(svg(ARROW));
     }
     function showActions() { check.hidden = true; actions.hidden = false; drawWhen(); }
@@ -1393,18 +1443,21 @@ button{font:inherit;color:inherit}
       status.textContent = 'Finding open times…'; status.hidden = false;
       return pr.then(function (d) {
         if (!d || !d.ok || !Array.isArray(d.slots)) { // not set up or unreachable: the booking page, as before
+          if (move) { status.textContent = 'We couldn’t load the open times just now. ' + EMAIL_LINK; onlyKeep(); return; }
           main.hidden = true;
           status.textContent = 'Opening the calendar…';
           setTimeout(function () { goTop(fallbackHref); }, 1600);
           return;
         }
         duration = +d.minutes > 0 ? +d.minutes : CALL_MIN;
-        box.querySelector('.lede').textContent = 'Free ' + duration + '-minute Zoom call with an Alchemy of Breath graduate.';
-        st.list = d.slots.map(function (s) { return Date.parse(s); }).filter(function (t) { return isFinite(t); }).sort(function (a, b) { return a - b; });
+        if (!move) box.querySelector('.lede').textContent = 'Free ' + duration + '-minute Zoom call with an Alchemy of Breath graduate.';
+        st.list = d.slots.map(function (s) { return Date.parse(s); })
+          .filter(function (t) { return isFinite(t) && !(move && t === move.from); }).sort(function (a, b) { return a - b; });
         group();
         var none = !st.order.length;
         browse.forEach(function (n) { n.hidden = none; });
         main.hidden = false;
+        if (none && move) { status.textContent = 'There are no other open times in the next few days. ' + EMAIL_LINK; onlyKeep(); return; }
         if (none) {
           status.textContent = 'There are no open times in the next few days.';
           useBookingPage('See the booking page');
@@ -1426,39 +1479,44 @@ button{font:inherit;color:inherit}
       }
       if (isNight(t) && st.nightOk !== t) { askNight(t); return; }
       st.busy = true; err.hidden = true; updateBtn();
-      api('/api/call/book', {
+      api(move ? '/api/call/reschedule' : '/api/call/book', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        body: JSON.stringify(move ? { key: move.key, start: new Date(t).toISOString() } : {
           first_name: p.first_name, last_name: p.last_name, email: p.email, phone: p.phone,
           start: new Date(t).toISOString(), timezone: TZ, source: CONFIG.source, website: ''
         })
       }).then(function (d) {
         st.busy = false;
-        if (d.ok) return booked(Date.parse(d.start) || t, d);
+        if (d.ok) { var was = move; move = null; return booked(Date.parse(d.start) || t, d, was ? 'moved' : ''); }
         if (d.code === 'slot_taken') {
           st.gone[t] = true; st.start = null; st.taken++;
-          if (st.taken >= 2) useBookingPage('Book on our booking page instead');
+          if (st.taken >= 2 && !move) useBookingPage('Book on our booking page instead');
           load(loadSlots()).then(function () { showErr(d.error || 'That time has just been taken. Please choose another.'); });
           return;
         }
         updateBtn();
-        if (d.code === 'too_many' && d.error) { showErr(d.error); return; }
+        if ((d.code === 'too_many' || d.code === 'started') && d.error) { showErr(d.error); return; }
+        if (move) { showErr('We couldn’t move your call just now. Your current time is still booked. ' + EMAIL_LINK); return; }
         showErr('We couldn’t book that time just now. You can choose a time on our booking page instead.');
         useBookingPage('Open the booking page');
       });
     }
 
-    function booked(t, d) {
-      if (window.fbq) fbq('track', 'Schedule', { content_name: COACHES ? 'Coach Application Call' : 'Facilitator Application Call' });
+    // how: '' a new booking, 'moved' after a reschedule, 'kept' back from choosing a new time
+    function booked(t, d, how) {
+      shown = { t: t, d: d, how: how };
+      if (!how && window.fbq) fbq('track', 'Schedule', { content_name: COACHES ? 'Coach Application Call' : 'Facilitator Application Call' });
       var mins = (d && +d.minutes) || CALL_MIN, end = t + mins * 60000;
       var zoom = d && typeof d.meetingUrl === 'string' && /^https:\/\/([a-z0-9-]+\.)*zoom\.us\//i.test(d.meetingUrl) ? d.meetingUrl : '';
       var cal = calendarLinks(t, end, zoom);
       function row(icon, kids) { return h('div', { class: 'conf-row' }, [h('span', { class: 'conf-ico' }, [svg(icon, 18)]), h('div', { class: 'conf-body' }, kids)]); }
       box.textContent = '';
-      box.appendChild(h('p', { class: 'eyebrow', text: 'Call booked' }));
-      box.appendChild(h('h1', { class: 'display', tabindex: '-1', text: 'You’re booked, ' + p.first_name + '.' }));
+      box.appendChild(h('p', { class: 'eyebrow', text: how === 'moved' ? 'Call moved' : 'Call booked' }));
+      box.appendChild(h('h1', { class: 'display', tabindex: '-1', text: (how === 'moved' ? 'Your call is moved, ' : 'You’re booked, ') + p.first_name + '.' }));
       var card = h('div', { class: 'when' }); fillWhen(card, t, mins); box.appendChild(card);
+      var canMove = !!(d && d.key);
+      if (canMove) box.appendChild(h('p', { class: 'when-fix' }, ['Wrong time? ', h('button', { type: 'button', class: 'linkish', onclick: startMove }, ['Reschedule'])]));
       box.appendChild(h('div', { class: 'conf' }, [
         row(VIDEO, zoom ? [
           h('p', { class: 'conf-v', text: mins + ' minutes on Zoom' }),
@@ -1471,7 +1529,7 @@ button{font:inherit;color:inherit}
           h('p', { class: 'zoom-url', text: 'Your Zoom link is in your confirmation email.' })
         ]),
         row(USER, [h('p', { class: 'conf-v', text: 'With an Alchemy of Breath graduate' })]),
-        row(MAIL, [h('p', { class: 'conf-v', text: 'Confirmation sent to ' + p.email })])
+        row(MAIL, [h('p', { class: 'conf-v', text: (how === 'moved' ? 'Booking updated for ' : 'Confirmation sent to ') + p.email })])
       ]));
       box.appendChild(h('div', { class: 'addcal' }, [
         h('p', { class: 'pick-label', id: 'addCalLabel', text: 'Add it to your calendar' }),
@@ -1482,11 +1540,41 @@ button{font:inherit;color:inherit}
         ])
       ]));
       box.appendChild(h('p', { class: 'conf-note', text: 'Nothing to prepare. Find a quiet spot and bring your questions.' }));
-      box.appendChild(h('p', { class: 'conf-note', text: 'Need another time? Use the reschedule link in your confirmation email.' }));
+      if (!canMove) box.appendChild(h('p', { class: 'conf-note', text: 'Need another time? ' + EMAIL_LINK }));
       var title = box.querySelector('h1');
       screens.end.focus = title;
       screens.end.el.scrollTop = 0;
       try { title.focus({ preventScroll: true }); } catch (e) { title.focus(); }
+    }
+
+    // "Wrong time? Reschedule": the same picker, while the current time stays booked until a new one is confirmed.
+    function startMove() {
+      move = { key: shown.d.key, from: shown.t };
+      st.gone = {}; st.taken = 0; st.day = null; st.showNight = false;
+      clearTime();
+      alt.hidden = true; keepBtn.hidden = false;
+      browse.forEach(function (n) { n.hidden = false; });
+      bookBtn.hidden = false; main.hidden = true;
+      box.textContent = '';
+      box.appendChild(h('p', { class: 'eyebrow', text: 'Reschedule your call' }));
+      box.appendChild(h('h1', { class: 'display', tabindex: '-1', text: 'Choose a new time' }));
+      box.appendChild(h('p', { class: 'lede', text: 'Your call is booked for ' + F.long.format(shown.t) + ' at ' + F.t.format(shown.t) + '. It stays booked until you choose a new time.' }));
+      box.appendChild(pickerEl);
+      var title = box.querySelector('h1');
+      screens.end.focus = title;
+      screens.end.el.scrollTop = 0;
+      try { title.focus({ preventScroll: true }); } catch (e) { title.focus(); }
+      load(loadSlots());
+    }
+    function keepTime() {
+      if (st.busy || !shown) return;
+      move = null;
+      booked(shown.t, shown.d, shown.how === 'moved' ? 'moved' : 'kept');
+    }
+    function onlyKeep() { // nothing to pick from: just the way back
+      status.hidden = false; main.hidden = false;
+      browse.forEach(function (n) { n.hidden = true; });
+      bookBtn.hidden = true; when.hidden = true; check.hidden = true; actions.hidden = false;
     }
 
     load(slotsP);
@@ -1558,6 +1646,7 @@ button{font:inherit;color:inherit}
     QUESTIONS.forEach(function (q) {
       var s = screens[q.id];
       if (s.input) { s.input.value = ''; s.input.style.height = ''; }
+      if (s.inputs) s.inputs.forEach(function (n) { n.value = ''; n.removeAttribute('aria-invalid'); });
       if (s.choiceBtns) s.choiceBtns.forEach(function (b) { b.setAttribute('aria-checked', 'false'); });
       if (s.otherField) { s.otherField.hidden = true; s.otherInput.value = ''; }
       setError(q, '');
@@ -1577,6 +1666,8 @@ button{font:inherit;color:inherit}
       if (tag === 'TEXTAREA' && (e.shiftKey || coarse)) return;
       if (tag === 'BUTTON' || tag === 'A') return;
       e.preventDefault();
+      var pair = screens[currentId] && screens[currentId].inputs, at = pair ? pair.indexOf(t) : -1;
+      if (at > -1 && at < pair.length - 1 && !pair[at + 1].value.trim()) { pair[at + 1].focus(); return; }
       next();
       return;
     }

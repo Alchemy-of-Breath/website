@@ -2,7 +2,8 @@
 // Body: { first_name, last_name, email, phone, start (ISO), timezone, source, website (honeypot, empty) }
 // Creates/updates the GHL contact, then the appointment on the round-robin calendar (GHL assigns the
 // host, makes the Zoom link and sends its usual confirmation). Answers:
-//   200 { ok, start, end, minutes, meetingUrl }   booked (meetingUrl '' if GHL hasn't made it yet)
+//   200 { ok, start, end, minutes, meetingUrl, key }   booked (meetingUrl '' if GHL hasn't made it yet;
+//                                    key lets the page move the call: /api/call/reschedule)
 //   409 { code: 'slot_taken' }       the time is no longer free: the page reloads the times
 //   422 { fields }                   details to fix
 //   502/503 { code }                 GHL unreachable or not set up: the page falls back to the booking page
@@ -11,7 +12,7 @@ import {
   normalizePhone, phoneError,
 } from '../../../booking-lib/core.js';
 import {
-  callsEnabled, freeSlots, upsertContact, createAppointment, zoomUrl, meetingUrlOf, CALL_MINUTES,
+  callsEnabled, freeSlots, upsertContact, createAppointment, zoomUrl, meetingUrlOf, moveKey, CALL_MINUTES,
 } from '../../../booking-lib/ghl-calls.js';
 
 export const onRequestOptions = ({ request, env }) => preflight(request, env);
@@ -63,6 +64,7 @@ export async function onRequestPost({ request, env }) {
     return send({
       ok: true, start: new Date(start).toISOString(), end: new Date(start + CALL_MINUTES * 60000).toISOString(),
       minutes: CALL_MINUTES, meetingUrl,
+      key: await moveKey(env, { id: res.data.id, contactId, start, name: `${first} ${last}`.trim() }),
     });
   }
   // GHL refuses a time it no longer has free with a 4xx; anything else is an outage or a setup problem.

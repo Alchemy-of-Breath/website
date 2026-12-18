@@ -1,5 +1,5 @@
 // GoHighLevel calendar API for the call booked inside the facilitator application
-// (/facilitator-application/ → /api/call/slots and /api/call/book).
+// (/facilitator-application/ → /api/call/slots, /api/call/book and /api/call/reschedule).
 //
 // Needs one Cloudflare Pages secret: GHL_API_TOKEN, a Private Integration token of the Alchemy of
 // Breath sub-account (GHL: Settings → Private Integrations) with the scopes
@@ -11,7 +11,7 @@
 //
 // The calendar is "Your free Facilitator Training call (30 to 45 min)" (round robin, Zoom). GHL picks
 // the host and makes the Zoom link, exactly as for a booking made on its own widget.
-import { logError, timeoutSignal } from './core.js';
+import { logError, timeoutSignal, timingSafeEqual } from './core.js';
 
 export const GHL_API = 'https://services.leadconnectorhq.com';
 export const GHL_VERSION = 'v3';
@@ -107,4 +107,46 @@ export async function createAppointment(env, { contactId, start, name }) {
   });
   if (!res.ok || !res.data || !res.data.id) logError('call.book.ghl', { status: res.status, type: 'ghl_error' });
   return res;
+}
+
+/* Move a booked call. GHL keeps the host and the Zoom meeting, and sends its usual reschedule notice. */
+export async function moveAppointment(env, id, start) {
+  const res = await ghl(env, 'PUT', `/calendars/events/appointments/${encodeURIComponent(id)}`, {
+    body: { startTime: new Date(start).toISOString(), endTime: new Date(start + CALL_MINUTES * 60000).toISOString(), toNotify: true },
+  });
+  if (!res.ok) logError('call.move.ghl', { status: res.status, type: 'ghl_error' });
+  return res;
+}
+
+/* Cancel a call: the old one, once a moved call has been booked again with another host. */
+export async function cancelAppointment(env, id) {
+  const res = await ghl(env, 'PUT', `/calendars/events/appointments/${encodeURIComponent(id)}`, {
+    body: { appointmentStatus: 'cancelled', toNotify: false },
+  });
+  if (!res.ok) logError('call.cancel.ghl', { status: res.status, type: 'ghl_error' });
+  return res;
+}
+
+/* The key that lets the booking page move its own call: the appointment, contact, start and name,
+   signed with a key derived from GHL_API_TOKEN, so only calls booked through the page can be moved. */
+const utf8 = new TextEncoder();
+const b64u = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function signKey(env, body) {
+  const k = await crypto.subtle.importKey('raw', utf8.encode('aob-call-move|' + env.GHL_API_TOKEN), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return b64u(new Uint8Array(await crypto.subtle.sign('HMAC', k, utf8.encode(body))));
+}
+export async function moveKey(env, { id, contactId, start, name }) {
+  const body = b64u(utf8.encode(JSON.stringify({ i: id, c: contactId, s: start, n: name || '' })));
+  return body + '.' + await signKey(env, body);
+}
+export async function readMoveKey(env, key) {
+  if (typeof key !== 'string' || key.length > 1500 || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(key)) return null;
+  const [body, sig] = key.split('.');
+  if (!timingSafeEqual(sig, await signKey(env, body))) return null;
+  try {
+    const raw = atob(body.replace(/-/g, '+').replace(/_/g, '/'));
+    const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(raw, c => c.charCodeAt(0))));
+    if (o && typeof o.i === 'string' && typeof o.c === 'string' && Number.isFinite(o.s)) return { id: o.i, contactId: o.c, start: o.s, name: typeof o.n === 'string' ? o.n : '' };
+  } catch {}
+  return null;
 }
