@@ -487,12 +487,12 @@ button{font:inherit;color:inherit}
   var stage = document.getElementById('stage');
 
   function renderWelcome() {
-    var start = h('button', { type: 'button', class: 'btn', onclick: next }, ['Begin', svg(ARROW)]);
+    var start = h('button', { type: 'button', class: 'btn', onclick: next }, [COACHES ? 'Discover how to get started' : 'Begin', svg(ARROW)]);
     var el = h('section', { class: 'screen', id: 's-welcome' }, [
       h('div', { class: 'q' }, (COACHES ? [
         h('p', { class: 'eyebrow', text: 'For Health, Wellness & Life Coaches' }),
-        h('h1', { class: 'display is-long', tabindex: '-1', html: 'Add An Extra $2,000-$5,000 Per Week By Getting Certified In <em>Conscious Connected Breathwork</em>' }),
-        h('p', { class: 'lede', text: 'Join 1,500+ Practitioners Certified Through Alchemy of Breath' }),
+        h('h1', { class: 'display is-long', tabindex: '-1', html: 'Coaches &amp; Practitioners: Attract Higher-Quality Clients and Charge More for Your Services With <em>Breathwork Certification.</em>' }),
+        h('p', { class: 'lede', text: 'Join 1,500+ practitioners certified through Alchemy of Breath.' }),
         h('p', { class: 'callout', text: 'Fill In The Short Form To Secure Your Call!' })
       ] : [
         h('p', { class: 'eyebrow', text: 'Certified Breathwork Facilitator Training' }),
@@ -502,8 +502,7 @@ button{font:inherit;color:inherit}
         hadDraft ? h('p', { class: 'note', text: 'Welcome back. Your earlier answers are still here.' }) : null,
         h('div', { class: 'actions' }, [start, coarse ? null : h('span', { class: 'hint', html: 'press <b>Enter ↵</b>' })]),
         h('p', { class: 'meta' }, [
-          h('span', { text: COACHES ? 'About 2 minutes' : 'About 5 minutes' }),
-          h('span', { text: 'The glow breathes at 5.5 breaths a minute. Breathe with it, if you like.' })
+          h('span', { text: COACHES ? 'About 2 minutes' : 'About 5 minutes' })
         ])
       ]))
     ]);
