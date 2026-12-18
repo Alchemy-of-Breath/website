@@ -89,6 +89,9 @@ export async function freeSlots(env, { fresh = false } = {}) {
 /* GHL gave no usable answer, so whether it did the work is unknown. */
 export const noAnswer = res => res.status === 0 || res.status >= 500;
 
+/* GHL contact field "Facilitator application: phone as typed". */
+const PHONE_TYPED_FIELD = 'KggYOIVOX7aVrh817hIR';
+
 /* Create or update the contact by email/phone (follows the location's duplicate-contact setting). */
 export async function upsertContact(env, c) {
   const body = {
@@ -97,9 +100,16 @@ export async function upsertContact(env, c) {
   };
   if (c.phone) body.phone = c.phone;
   if (c.timezone) body.timezone = c.timezone;
+  if (c.phoneTyped) body.customFields = [{ id: PHONE_TYPED_FIELD, fieldValue: c.phoneTyped }];
   let res = await ghl(env, 'POST', '/contacts/upsert', { body, wait: 12000 });
   // Safe to send twice: the second one updates the same contact.
   if (noAnswer(res) || res.status === 429) res = await ghl(env, 'POST', '/contacts/upsert', { body, wait: 12000 });
+  // A phone GHL won't take mustn't cost them the call: the number stays in the "as typed" field.
+  if ([400, 422].includes(res.status) && body.phone) {
+    logError('call.contact.phone', { status: res.status, type: 'ghl_error' });
+    delete body.phone;
+    res = await ghl(env, 'POST', '/contacts/upsert', { body, wait: 12000 });
+  }
   const id = res.data && res.data.contact && res.data.contact.id;
   if (!res.ok || !id) { logError('call.contact.ghl', { status: res.status, type: 'ghl_error' }); return null; }
   return id;

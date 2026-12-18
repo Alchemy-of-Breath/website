@@ -202,6 +202,20 @@ button{font:inherit;color:inherit}
 .field textarea{resize:none;overflow:hidden;min-height:2.6em}
 .field input:focus,.field textarea:focus{border-bottom-color:var(--gold-deep);box-shadow:0 1px 0 var(--gold-deep)}
 .field ::placeholder{color:#A99D88;opacity:1}
+.phone-row{display:flex;align-items:stretch;gap:16px}
+.phone-row>input{flex:1;min-width:0}
+.cc{position:relative;flex:none;display:flex;align-items:center;gap:8px;padding:6px 0 10px;border-bottom:1px solid var(--gold);
+  font-weight:300;font-size:clamp(1.2rem,1rem + .9vw,1.55rem);line-height:1.4;color:var(--ink);white-space:nowrap;transition:border-color .2s,box-shadow .2s}
+.cc[hidden]{display:none}
+.cc:hover{border-bottom-color:var(--gold-deep)}
+.cc:focus-within{border-bottom-color:var(--gold-deep);box-shadow:0 1px 0 var(--gold-deep)}
+.cc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.phone-echo{margin-top:10px;min-height:1.5em;font-size:.95rem;line-height:1.5;color:var(--slate)}
+.phone-fix{display:block;margin-top:12px;padding:8px 16px;border:1px solid var(--gold);border-radius:999px;background:var(--paper);cursor:pointer;
+  font:500 .95rem/1.4 var(--sans);color:var(--gold-text)}
+.phone-fix:hover{background:var(--gold-wash)}
+.phone-fix:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+.phone-fix[hidden]{display:none}
 .other-field{margin-top:18px;max-width:580px}
 .other-field input{font-size:clamp(1.1rem,1rem + .5vw,1.3rem)}
 .choice .other-hint{color:var(--slate);font-size:.9rem}
@@ -511,6 +525,7 @@ button{font:inherit;color:inherit}
     // (Cloudflare Pages functions → the GHL calendar API; see booking-lib/ghl-calls.js).
     // Same-origin on the Pages deployment and locally; on alchemyofbreath.com (the WordPress proxy) call Pages directly.
     // No trailing slash: the proxy rewrites "https://website-5h3.pages.dev/" in the HTML.
+    phoneLib: '/assets/booking/phone/libphonenumber-1.13.19.min.js', // Google's number rules for every country
     apiBase: (/(^|\.)website-5h3\.pages\.dev$/.test(location.hostname) || location.hostname === '127.0.0.1' || location.hostname === 'localhost') ? '' : 'https://website-5h3.pages.dev',
     inlineBooking: true,
     // Fallback when the API isn't set up or can't be reached: the speak-with-a-graduate booking page.
@@ -709,6 +724,171 @@ button{font:inherit;color:inherit}
   function saveDraft() { try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ answers: answers, at: Date.now() })); } catch (e) {} }
   function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
 
+  /* ================= PHONE ================= */
+  // A country list and a number, checked against each country's real rules (libphonenumber). The rules load
+  // in the background; until then, or if they can't load, the field asks for a full number with "+".
+  var PHONE = null;        // the library, once loaded
+  var phoneUI = null;      // the field: { row, echo, country(), use(), ready() }
+  var phoneKept = '';      // an unusual number the person has been asked about once
+  var MAIN = { 1: 'US', 7: 'RU', 39: 'IT', 44: 'GB', 47: 'NO', 61: 'AU', 212: 'MA', 262: 'RE', 290: 'SH', 358: 'FI', 590: 'GP', 599: 'CW' };
+  var homeCountry = '';    // from the time zone, then the browser's language
+
+  function phoneKey() { return (answers.phone_country || '') + '|' + val('phone'); }
+  function countryName(c) {
+    try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(c) || c; } catch (e) { return c; }
+  }
+  function phoneTyped() {
+    var v = val('phone'), c = PHONE && answers.phone_country;
+    return v && c ? v + ' (' + countryName(c) + ' +' + PHONE.getCountryCallingCode(c) + ')' : v;
+  }
+  function parsePhone(v, c) { try { return PHONE.parsePhoneNumberFromString(v, c || undefined) || null; } catch (e) { return null; } }
+  function isIntl(v) { return /^\s*(\+|00)/.test(v); }
+  function asIntl(v) { return String(v).trim().replace(/^00/, '+'); }
+
+  function guessCountry() {
+    var lang = '', zone = '', hits = [];
+    try { lang = new Intl.Locale(navigator.language).maximize().region || ''; } catch (e) {}
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (zone) PHONE.getCountries().forEach(function (c) {
+      try {
+        var l = new Intl.Locale('und-' + c), z = l.getTimeZones ? l.getTimeZones() : l.timeZones;
+        if (z && z.indexOf(zone) > -1) hits.push(c);
+      } catch (e) {}
+    });
+    if (hits.length) return hits.indexOf(lang) > -1 ? lang : hits[0];
+    return lang && PHONE.isSupportedCountry(lang) ? lang : '';
+  }
+
+  // { e164, country, msg, soft, suggest }: msg '' when the number is fine; soft = may be kept all the same
+  function phoneCheck(v, c) {
+    var digits = String(v || '').replace(/\D/g, '');
+    if (!PHONE) return { lib: false, e164: digits ? '+' + digits : '', country: '',
+      msg: !isIntl(v || '') ? 'Start with your country code, for example +44 or +1'
+        : digits.length < 7 || digits.length > 15 ? 'That number looks too short or too long. Check it and try again' : '' };
+    v = asIntl(v || '');
+    var intl = isIntl(v), p = parsePhone(v, c);
+    var r = { lib: true, e164: p ? p.number : digits ? '+' + (!intl && c ? PHONE.getCountryCallingCode(c) : '') + digits : '', country: (p && p.country) || c || '', msg: '' };
+    if (p && p.isValid()) return r;
+    r.suggest = betterPhone(v, digits, intl);
+    if (!intl && !c) { r.msg = 'Choose your country first'; return r; }
+    var why = ''; try { why = PHONE.validatePhoneNumberLength(v, c || undefined); } catch (e) {}
+    var code = p ? p.countryCallingCode : c && !intl ? PHONE.getCountryCallingCode(c) : '';
+    var place = code ? (MAIN[code] && (!c || PHONE.getCountryCallingCode(c) !== code) ? countryName(MAIN[code]) : countryName(r.country)) + ' (+' + code + ')' : '';
+    if (why === 'INVALID_COUNTRY') r.msg = 'We don’t know that country code. Choose your country and type the number again';
+    else if (why === 'NOT_A_NUMBER' || !digits) r.msg = 'Please type your phone number in digits';
+    else if (why === 'TOO_SHORT') r.msg = 'That number is too short for ' + (place || 'a phone number') + '. Check the country and the number';
+    else if (why === 'TOO_LONG') r.msg = 'That number is too long for ' + (place || 'a phone number') + '. Check the country and the number';
+    else if (why || !p) r.msg = 'That isn’t a full number for ' + (place || 'this country') + '. Check the country and the number';
+    else { r.soft = true; r.msg = 'That doesn’t look like a number from ' + place + '. Check the country and the number, or press the button again if it’s right'; }
+    return r;
+  }
+
+  // The number they probably meant: a "+" put in front of a local number, or one left out.
+  function betterPhone(v, digits, intl) {
+    if (digits.length < 7) return null;
+    var tries = intl ? [[digits, homeCountry], [digits, 'US']] : [['+' + digits, '']];
+    if (!intl && answers.phone_country === homeCountry) tries.push([digits, 'US']); // the country is only our guess
+    for (var i = 0; i < tries.length; i++) {
+      var p = parsePhone(tries[i][0], tries[i][1]);
+      if (p && p.isValid() && p.country) return p;
+    }
+    return null;
+  }
+  function offerPhone(p) {
+    var b = screens.your_contact.fix;
+    b.hidden = !p;
+    if (!p) return;
+    b.textContent = 'Use ' + p.formatInternational();
+    b.onclick = function () { phoneUI.use(p); };
+  }
+
+  function phoneField(q, inp, label) {
+    var shown = h('span', { 'aria-hidden': 'true' });
+    var sel = h('select', { id: 'f-phone_country', 'aria-label': 'Country code', autocomplete: 'tel-country-code' });
+    var cc = h('div', { class: 'cc', hidden: '' }, [shown, svg('M4 6.5l4 4 4-4', 12), sel]);
+    var row = h('div', { class: 'phone-row' }, [cc, inp]);
+    var echo = h('p', { class: 'phone-echo', 'aria-live': 'polite', hidden: '' });
+
+    // The number as it will be saved, with its country: a wrong country shows before they send it.
+    function readBack() {
+      var p = parsePhone(asIntl(inp.value), sel.value);
+      echo.textContent = p && p.isValid() ? p.formatInternational() + ', ' + countryName(p.country || sel.value) : '';
+    }
+
+    function setCountry(c) {
+      sel.value = c;
+      answers.phone_country = sel.value;
+      shown.textContent = sel.value ? sel.value + ' +' + PHONE.getCountryCallingCode(sel.value) : 'Country';
+    }
+    // A number typed or filled in with its own country code moves the list to that country.
+    function follow() {
+      if (!PHONE || !isIntl(inp.value)) return;
+      var v = asIntl(inp.value), p = parsePhone(v), c = p && p.country, code = p && p.countryCallingCode;
+      if (!code) { try { var t = new PHONE.AsYouType(); t.input(v); code = t.getCallingCode(); c = t.getCountry(); } catch (e) {} }
+      if (!code) return;
+      if (sel.value && PHONE.getCountryCallingCode(sel.value) === code && !(c && p && p.isValid())) return;
+      c = c || MAIN[code] || PHONE.getCountries().filter(function (x) { return PHONE.getCountryCallingCode(x) === code; })[0];
+      if (c && c !== sel.value) setCountry(c);
+    }
+    function changed() {
+      inp.removeAttribute('aria-invalid');
+      setError(q, '');
+      saveDraft();
+      readBack();
+    }
+    inp.addEventListener('input', function () { if (!PHONE) return; follow(); readBack(); saveDraft(); });
+    sel.addEventListener('change', function () {
+      var v = asIntl(inp.value), c = sel.value;
+      if (isIntl(v)) { // the country they picked wins over the code they typed
+        var d = v.replace(/\D/g, ''), whole = parsePhone(d, c), p = parsePhone(v);
+        if (!(p && p.countryCallingCode === PHONE.getCountryCallingCode(c)))
+          inp.value = whole && whole.isValid() ? whole.formatNational() : p ? p.nationalNumber : d;
+        answers.phone = inp.value;
+      }
+      setCountry(c);
+      changed();
+      inp.focus({ preventScroll: true });
+    });
+
+    return {
+      row: row,
+      echo: echo,
+      country: function () { return sel.value; },
+      use: function (p) {
+        setCountry(p.country);
+        inp.value = p.formatNational();
+        answers.phone = inp.value;
+        changed();
+        inp.focus({ preventScroll: true });
+      },
+      ready: function () {
+        homeCountry = guessCountry();
+        var list = PHONE.getCountries().map(function (c) { return { c: c, n: countryName(c) }; })
+          .sort(function (a, b) { return a.n.localeCompare(b.n, 'en'); });
+        sel.appendChild(h('option', { value: '', disabled: '', text: 'Choose your country' }));
+        list.forEach(function (x) { sel.appendChild(h('option', { value: x.c, text: x.n + ' (+' + PHONE.getCountryCallingCode(x.c) + ')' })); });
+        setCountry(answers.phone_country && PHONE.isSupportedCountry(answers.phone_country) ? answers.phone_country : homeCountry);
+        follow();
+        readBack();
+        echo.hidden = false;
+        label.textContent = 'Phone';
+        inp.placeholder = 'Your number';
+        cc.hidden = false;
+      }
+    };
+  }
+
+  function loadPhoneRules() {
+    var s = h('script', { src: CONFIG.apiBase + CONFIG.phoneLib });
+    s.async = true;
+    s.onload = function () {
+      if (!window.libphonenumber) return;
+      PHONE = window.libphonenumber;
+      try { phoneUI.ready(); } catch (e) { PHONE = null; }
+    };
+    document.head.appendChild(s);
+  }
+
   /* ================= RENDER ================= */
   var stage = document.getElementById('stage');
 
@@ -743,7 +923,7 @@ button{font:inherit;color:inherit}
     var help = q.helpHtml ? h('p', { class: 'q-help', html: q.helpHtml }) : (q.help ? h('p', { class: 'q-help', text: q.help }) : null);
     var err = h('p', { class: 'err', role: 'alert', hidden: '' });
     var status = h('p', { class: 'status', role: 'status', hidden: '' });
-    var s = { q: q, num: num, err: err, status: status, help: help, helpYes: help && help.firstChild.nodeValue };
+    var s = { q: q, num: num, err: err, status: status, fix: null, help: help, helpYes: help && help.firstChild.nodeValue };
     var body, actions = null;
 
     if (q.type === 'choice') {
@@ -797,7 +977,12 @@ button{font:inherit;color:inherit}
           saveDraft();
         });
         s.inputs.push(inp);
-        body.appendChild(h('div', { class: 'field' }, [h('label', { class: 'field-label', for: 'f-' + f.id, text: f.label }), inp]));
+        var label = h('label', { class: 'field-label', for: 'f-' + f.id, text: f.label });
+        if (f.type === 'tel') {
+          s.fix = h('button', { type: 'button', class: 'phone-fix', hidden: '' });
+          phoneUI = phoneField(q, inp, label);
+        }
+        body.appendChild(h('div', { class: 'field' }, [label, f.type === 'tel' ? phoneUI.row : inp, f.type === 'tel' ? phoneUI.echo : null]));
       });
       s.input = s.inputs[0];
       s.btn = h('button', { type: 'button', class: 'btn', onclick: next });
@@ -823,7 +1008,7 @@ button{font:inherit;color:inherit}
       actions = h('div', { class: 'actions' }, [s.btn, hint]);
     }
 
-    var inner = h('div', { class: 'q' }, [head, help, body, s.otherField || null, err, status, actions]);
+    var inner = h('div', { class: 'q' }, [head, help, body, s.otherField || null, err, s.fix, status, actions]);
     s.el = h('section', { class: 'screen', id: 's-' + q.id, 'aria-labelledby': 't-' + q.id }, [inner]);
     s.inner = inner;
     s.focus = s.input || title;
@@ -970,6 +1155,7 @@ button{font:inherit;color:inherit}
     if (s.inputs) s.inputs.forEach(function (n, i) { answers[q.fields[i].id] = n.value; });
     else if (s.input) answers[q.id] = s.input.value;
     if (s.otherInput && answers[q.id] === OTHER) answers[q.id + '_other'] = s.otherInput.value;
+    if (s.fix && PHONE) answers.phone_country = phoneUI.country();
   }
 
   function validate(q) {
@@ -987,9 +1173,12 @@ button{font:inherit;color:inherit}
     if (!v) return q.missing || (q.type === 'choice' ? 'Choose one of the options to continue' : 'Please fill this in to continue');
     if (q.type === 'email' && !EMAIL_RE.test(v)) return 'That email looks incomplete. Use the format name@example.com';
     if (q.type === 'tel') {
-      if (v.charAt(0) !== '+') return 'Start with your country code, for example +44 or +1';
-      var d = v.replace(/\D/g, '');
-      if (d.length < 7 || d.length > 15) return 'That number looks too short or too long. Check it and try again';
+      var ph = phoneCheck(v, answers.phone_country);
+      if (ph.msg && !(ph.soft && phoneKept === phoneKey())) {
+        offerPhone(ph.suggest);
+        if (ph.soft) phoneKept = phoneKey(); // the same number sent a second time is taken as it is
+        return ph.msg;
+      }
     }
     return '';
   }
@@ -998,6 +1187,7 @@ button{font:inherit;color:inherit}
     var e = screens[q.id].err;
     e.textContent = msg;
     e.hidden = !msg;
+    if (!msg && screens[q.id].fix) screens[q.id].fix.hidden = true;
   }
   function shake(node) {
     node.classList.remove('shake'); void node.offsetWidth; node.classList.add('shake');
@@ -1009,9 +1199,15 @@ button{font:inherit;color:inherit}
     QUESTIONS.forEach(function (q) {
       fieldsOf(q).forEach(function (f) { p[f.id] = isVisible(q) ? val(f.id) : ''; });
     });
-    if (p.phone) p.phone = '+' + p.phone.replace(/\D/g, '');
+    var ph = phoneCheck(p.phone, answers.phone_country);
+    p.phone = ph.e164;
+    p.phone_typed = phoneTyped();  // exactly as typed, then the country picked: GHL drops a phone it can't read
+    p.phone_country = ph.country;
+    p.phone_check = !ph.lib ? 'basic' : ph.msg ? 'unconfirmed' : 'ok';
     p.summary = QUESTIONS.filter(function (q) { return isVisible(q) && !q.contact; })
-      .map(function (q) { return q.title + '\n→ ' + (val(q.id) || '—'); }).join('\n\n');
+      .map(function (q) { return q.title + '\n→ ' + (val(q.id) || '—'); })
+      .concat('Phone, as typed\n→ ' + p.phone_typed + (p.phone_check === 'unconfirmed' ? '\n→ Check this number: it doesn’t fit the country’s rules' : ''))
+      .join('\n\n');
     Object.keys(tracking).forEach(function (k) { p[k] = tracking[k]; });
     return p;
   }
@@ -1670,7 +1866,7 @@ button{font:inherit;color:inherit}
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(move ? { key: move.key, start: new Date(t).toISOString() } : {
-          first_name: p.first_name, last_name: p.last_name, email: p.email, phone: p.phone,
+          first_name: p.first_name, last_name: p.last_name, email: p.email, phone: p.phone, phone_typed: p.phone_typed,
           start: new Date(t).toISOString(), timezone: TZ, source: CONFIG.source, website: ''
         })
       }, 60000).then(function (d) { // the calendar makes the Zoom meeting first, which can take a while
@@ -1885,7 +2081,7 @@ button{font:inherit;color:inherit}
     if (currentId === 'end') return;
     if (e.key === 'Enter') {
       if (tag === 'TEXTAREA' && (e.shiftKey || coarse)) return;
-      if (tag === 'BUTTON' || tag === 'A') return;
+      if (tag === 'BUTTON' || tag === 'A' || tag === 'SELECT') return;
       e.preventDefault();
       var pair = screens[currentId] && screens[currentId].inputs, at = pair ? pair.indexOf(t) : -1;
       if (at > -1 && at < pair.length - 1 && !pair[at + 1].value.trim()) { pair[at + 1].focus(); return; }
@@ -1951,6 +2147,7 @@ button{font:inherit;color:inherit}
   renderWelcome();
   QUESTIONS.forEach(renderQuestion);
   renderEndShell();
+  loadPhoneRules();
   Object.keys(screens).forEach(function (id) { screens[id].el.setAttribute('aria-hidden', 'true'); screens[id].el.inert = true; });
   show('welcome', 1);
   setTimeout(function () { document.body.classList.remove('no-anim'); }, 60);

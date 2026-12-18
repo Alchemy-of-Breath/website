@@ -1,5 +1,5 @@
 // POST /api/call/book — books the facilitator call chosen inside /facilitator-application/.
-// Body: { first_name, last_name, email, phone, start (ISO), timezone, source, website (honeypot, empty) }
+// Body: { first_name, last_name, email, phone, phone_typed, start (ISO), timezone, source, website (honeypot, empty) }
 // Creates/updates the GHL contact, then the appointment on the round-robin calendar (GHL assigns the
 // host, makes the Zoom link and sends its usual confirmation). Answers:
 //   200 { ok, start, end, minutes, meetingUrl, host, key }   booked (meetingUrl '' if GHL hasn't made it
@@ -58,7 +58,7 @@ export async function onRequestPost({ request, env }) {
   const phone = normalizePhone(body.phone);
   const timezone = validZone(str(body.timezone, 64)) ? str(body.timezone, 64) : '';
   const source = SOURCES.includes(body.source) ? body.source : SOURCES[0];
-  const contactId = await upsertContact(env, { first, last, email, phone: phoneError(phone) ? '' : phone, timezone, source });
+  const contactId = await upsertContact(env, { first, last, email, phone: phoneError(phone) ? '' : phone, phoneTyped: str(body.phone_typed, 120), timezone, source });
   if (!contactId) return send({ ok: false, code: 'unavailable', step: 'contact' }, 502);
 
   const res = await createAppointment(env, { contactId, start, name: `${first} ${last}`.trim() });
