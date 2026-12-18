@@ -229,7 +229,21 @@ button{font:inherit;color:inherit}
 /* call booking, step 2 inside the end screen */
 .picker{margin-top:30px;max-width:640px}
 .pick-label{margin:28px 0 10px;font-size:.74rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
-.suggest .pick-label{margin-top:0}
+.suggest .pick-label{margin-top:18px}
+.picker .tz{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 10px;padding:8px 14px 12px;background:rgba(255,255,255,.8);border:1px solid var(--gold-soft);border-radius:12px;font-size:1rem;font-weight:500;color:var(--ink)}
+.picker .tz .zone-now{flex-basis:100%;color:var(--slate);font-size:.9rem;font-weight:400}
+.picker .sug:not([aria-pressed=true]) .sug-period{color:var(--p-text);font-weight:500}
+.picker .actions .btn:disabled{cursor:default;box-shadow:none;opacity:.66}
+.picker .tz .linkish{display:inline-block;min-height:38px;font-size:.89rem;font-weight:400}
+.picker .sugs{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.picker .time{min-height:46px;font-weight:400}
+@media(max-width:560px){
+  .picker .sugs{grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr))}
+  .picker .sug:last-child:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;padding-right:32px}
+  .picker .sug:last-child:nth-child(3) .sug-day{grid-row:span 2}
+  .picker .sug b{white-space:nowrap}
+  .picker .actions .btn{justify-content:center;width:100%;min-height:48px}
+}
 .sugs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-width:600px}
 .days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
 /* Times of day: every start time wears the colour of the visitor's morning, afternoon, evening or night */
@@ -617,7 +631,7 @@ button{font:inherit;color:inherit}
         h('p', { class: 'eyebrow', text: 'For Health, Wellness & Life Coaches' }),
         h('h1', { class: 'display is-long', tabindex: '-1', html: 'Coaches &amp; Practitioners: Attract Higher-Quality Clients and Charge More for Your Services With <em>Breathwork Certification.</em>' }),
         h('p', { class: 'lede', text: 'Join 1,500+ practitioners certified through Alchemy of Breath.' }),
-        h('p', { class: 'callout', text: 'Discover how to get started' })
+        h('p', { class: 'callout', text: 'Answer a few questions to see if a free Zoom call with a graduate is your next step.' })
       ] : [
         h('p', { class: 'eyebrow', text: 'Certified Breathwork Facilitator Training' }),
         h('h1', { class: 'display', tabindex: '-1', html: 'Your application, and a call <em>shaped around it</em>' }),
@@ -742,11 +756,14 @@ button{font:inherit;color:inherit}
       if (s.btn) {
         var last = idx === list.length - 1;
         s.btn.textContent = '';
-        s.btn.appendChild(document.createTextNode(last ? 'Submit' : 'OK'));
+        s.btn.appendChild(document.createTextNode(last ? submitLabel() : 'OK'));
         s.btn.appendChild(svg(last ? ARROW : CHECK, 14));
       }
     });
   }
+
+  // Qualified coaches go straight on to pick a call time, so the button says so.
+  function submitLabel() { return COACHES && outcome() === 'booking' ? 'Submit & choose a time' : 'Submit'; }
 
   function show(id, dir) {
     var nxt = screens[id];
@@ -761,6 +778,7 @@ button{font:inherit;color:inherit}
       setProgress(list.indexOf(q) / list.length * 100);
     } else setProgress(id === 'end' ? 100 : 0);
 
+    document.querySelector('.nav').hidden = id === 'end';
     document.getElementById('navUp').disabled = (id === 'welcome' || id === 'end');
     document.getElementById('navDown').disabled = (id === 'end');
 
@@ -909,7 +927,7 @@ button{font:inherit;color:inherit}
     }, function () {
       busy = false;
       s.status.hidden = true;
-      if (s.btn) { s.btn.disabled = false; s.btn.textContent = 'Submit'; }
+      if (s.btn) { s.btn.disabled = false; layout(); }
       setError(q, 'We couldn’t send your answers. Check your connection and ' + (q.type === 'choice' ? 'choose again.' : 'press Submit again.'));
     });
   }
@@ -974,17 +992,19 @@ button{font:inherit;color:inherit}
     F.hm = dtf('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   }
   setZone();
-  function zonePart(z, style) {
+  function zonePart(z, style, at) {
     try {
-      var parts = new Intl.DateTimeFormat('en-US', { timeZone: z, timeZoneName: style }).formatToParts(Date.now());
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: z, timeZoneName: style }).formatToParts(at == null ? Date.now() : at);
       for (var i = 0; i < parts.length; i++) if (parts[i].type === 'timeZoneName') return parts[i].value;
     } catch (e) {}
     return '';
   }
   function cityOf(z) { return z.split('/').pop().replace(/_/g, ' '); }
-  function zoneLabel() { // "Eastern Time (GMT-5)"
+  function zoneLabel(at) { // "Eastern Time (GMT-5)"
     if (!TZ) return 'your local time';
-    var name = zonePart(TZ, 'longGeneric'), off = zonePart(TZ, 'shortOffset');
+    // Use the offset at the appointment. A date list may span a clock change.
+    var name = zonePart(TZ, 'longGeneric', at);
+    var off = at == null ? '' : zonePart(TZ, 'shortOffset', at);
     if (!name || /^(GMT|UTC)/.test(name)) name = cityOf(TZ) + ' time';
     return name + (off && off !== name ? ' (' + off + ')' : '');
   }
@@ -992,7 +1012,12 @@ button{font:inherit;color:inherit}
   function dayWord(t) { // Today, Tomorrow or the weekday, in the visitor's time zone
     var k = F.key.format(t), now = Date.now();
     if (k === F.key.format(now)) return 'Today';
-    if (k === F.key.format(now + 864e5)) return 'Tomorrow';
+    // Advance the local calendar date even on 23- or 25-hour days.
+    function dayNumber(ms) {
+      var date = F.key.format(ms).split('/');
+      return Date.UTC(+date[2], +date[1] - 1, +date[0]);
+    }
+    if (dayNumber(t) === dayNumber(now) + 86400000) return 'Tomorrow';
     return F.wd.format(t);
   }
   function shortWhen(t) { return F.wd.format(t) + ' ' + F.d.format(t) + ' ' + F.m.format(t) + ', ' + F.t.format(t); }
@@ -1049,7 +1074,7 @@ button{font:inherit;color:inherit}
     el.querySelector('.c-m').style.transform = 'rotate(' + el._m * 6 + 'deg)';
   }
   // The chosen time as a card: clock, date, time, and which part of the visitor's day it falls in.
-  function fillWhen(el, t) {
+  function fillWhen(el, t, minutes) {
     var per = periodOf(t);
     el.className = 'when p-' + per;
     if (!el._clock) {
@@ -1058,8 +1083,12 @@ button{font:inherit;color:inherit}
     } else setClock(el._clock, t);
     el._text.textContent = '';
     el._text.appendChild(h('p', { class: 'when-day', text: F.long.format(t) }));
-    el._text.appendChild(h('p', { class: 'when-time', text: F.t.format(t) }));
-    el._text.appendChild(h('p', { class: 'when-part' }, [svg(PERIOD_ICON[per], 15), PERIOD_NAME[per] + ' · ' + zoneLabel()]));
+    var end = t + (minutes || CALL_MIN) * 60000;
+    var nextDate = F.key.format(t) !== F.key.format(end);
+    var startNote = localHour(t) === 12 ? ' (noon)' : localHour(t) === 0 ? ' (midnight)' : '';
+    el._text.appendChild(h('p', { class: 'when-time', text: F.t.format(t) + startNote }));
+    el._text.appendChild(h('p', { class: 'when-day', text: 'Ends ' + (nextDate ? F.long.format(end) + ' ' : '') + 'at ' + F.t.format(end) }));
+    el._text.appendChild(h('p', { class: 'when-part' }, [svg(PERIOD_ICON[per], 15), PERIOD_NAME[per] + ' · ' + zoneLabel(t)]));
     el._text.appendChild(h('p', { class: 'when-left', 'data-t': String(+t), 'aria-live': 'off' }, [svg(TIMER, 14), h('span', { text: untilText(t) })]));
     if (!ticking) ticking = setInterval(tickLeft, 15000);
   }
@@ -1130,22 +1159,31 @@ button{font:inherit;color:inherit}
   // can't be reached it forwards to the booking page as before; if a time is taken meanwhile it reloads.
   function renderPicker(box, p, slotsP, fallbackHref) {
     var st = { list: [], byDay: {}, order: [], day: null, start: null, gone: {}, taken: 0, busy: false, showNight: false, nightOk: null };
+    var duration = CALL_MIN;
     var status = h('p', { class: 'status', role: 'status', text: 'Finding open times…' });
     var sugs = h('div', { class: 'sugs', role: 'group', 'aria-labelledby': 'pickSugLabel' });
-    var sugBox = h('div', { class: 'suggest' }, [h('p', { class: 'pick-label', id: 'pickSugLabel', text: 'Best times for you' }), sugs]);
+    var sugBox = h('div', { class: 'suggest' }, [h('p', { class: 'pick-label', id: 'pickSugLabel', text: 'Suggested times' }), sugs]);
     var dayLabel = h('p', { class: 'pick-label', id: 'pickDayLabel' });
     var days = h('div', { class: 'days', role: 'group', 'aria-labelledby': 'pickDayLabel' });
     var times = h('div', { class: 'slots' });
     var tzText = h('span');
+    var localClock = h('span', { class: 'zone-now', 'aria-live': 'off' });
+    function refreshZoneClock() {
+      localClock.textContent = 'Current time in this zone · ' + F.t.format(Date.now());
+    }
+    var zoneTimer = setInterval(function () {
+      if (localClock.isConnected) refreshZoneClock();
+      else clearInterval(zoneTimer);
+    }, 15000);
     var tzBtn = h('button', { type: 'button', class: 'linkish', 'aria-expanded': 'false', 'aria-controls': 'pickZone', onclick: openZones }, ['Change time zone']);
     var tzSel = h('select', { id: 'pickZone', class: 'tz-select', 'aria-label': 'Your time zone', hidden: '', onchange: function () { changeZone(tzSel.value); } });
-    var tzRow = h('div', {}, [h('p', { class: 'tz' }, [tzText, ' ', tzBtn]), tzSel]);
+    var tzRow = h('div', {}, [h('p', { class: 'tz' }, [tzText, ' ', tzBtn, localClock]), tzSel]);
     var check = h('div', { class: 'night-check p-night', hidden: '', tabindex: '-1', role: 'group', 'aria-labelledby': 'pickNightTitle' });
     var err = h('p', { class: 'err', role: 'alert', hidden: '' });
     var bookBtn = h('button', { type: 'button', class: 'btn', disabled: '', onclick: book }, ['Choose a time']);
     var alt = h('a', { class: 'alt-link', href: fallbackHref, target: '_top', text: 'None of these times work?' });
     var actions = h('div', { class: 'actions' }, [bookBtn, alt]);
-    var browse = [sugBox, dayLabel, days, times, tzRow];
+    var browse = [tzRow, sugBox, dayLabel, days, times];
     var when = h('div', { class: 'when', hidden: '', 'aria-live': 'polite' });
     var main = h('div', { hidden: '' }, browse.concat([when, check, err, actions]));
     box.appendChild(h('div', { class: 'picker' }, [status, main]));
@@ -1193,13 +1231,18 @@ button{font:inherit;color:inherit}
         var per = periodOf(t);
         var b = h('button', { type: 'button', class: 'sug p-' + per, 'aria-label': F.long.format(t) + ', ' + F.t.format(t) + ', ' + PERIOD_NAME[per].toLowerCase(), onclick: function () { pickTime(t); } },
           [h('span', { class: 'sug-day' }, [h('span', { text: dayWord(t) }), h('span', { class: 'sep', text: ' · ' }), h('span', { text: F.d.format(t) + ' ' + F.m.format(t) })]),
-           h('b', { text: F.t.format(t) }), h('span', { class: 'sug-ico' }, [svg(PERIOD_ICON[per], 16)])]);
+           h('b', { text: F.t.format(t) }),
+           h('span', { class: 'sug-period', text: localHour(t) === 12 ? 'Noon' : PERIOD_NAME[per] }),
+           h('span', { class: 'sug-ico' }, [svg(PERIOD_ICON[per], 16)])]);
         b._t = t;
         sugs.appendChild(b);
       });
       sugBox.hidden = !sug.length;
       dayLabel.textContent = sug.length ? 'Or choose a day' : 'Choose a day';
-      tzText.textContent = 'Times are in ' + zoneLabel() + '.';
+      var region = zoneLabel();
+      var city = cityOf(TZ);
+      tzText.textContent = region + (city && region.indexOf(city) < 0 ? ' · ' + city : '');
+      refreshZoneClock();
       if (!st.day || !st.byDay[st.day]) st.day = st.start ? F.key.format(st.start) : firstGoodDay(sug);
       drawDays(); drawTimes(); sync(); updateBtn();
     }
@@ -1235,6 +1278,7 @@ button{font:inherit;color:inherit}
       }
       var open = st.showNight || night.indexOf(st.start) > -1;
       times.appendChild(h('button', { type: 'button', class: 'linkish night-toggle', 'aria-expanded': String(open), onclick: function () {
+        if (open && st.start && isNight(st.start)) clearTime();
         st.showNight = !open; drawTimes(); sync();
         var tg = times.querySelector('.night-toggle'); if (tg) tg.focus();
       } }, [svg(MOON, 13), open ? 'Hide night-time hours' : 'Show night-time hours (' + night.length + ')']));
@@ -1247,10 +1291,11 @@ button{font:inherit;color:inherit}
     }
     function drawWhen() {
       when.hidden = !st.start || !check.hidden;
-      if (st.start) fillWhen(when, st.start);
+      if (st.start) fillWhen(when, st.start, duration);
     }
     function updateBtn() {
       drawWhen();
+      tzBtn.disabled = tzSel.disabled = st.busy;
       bookBtn.disabled = !st.start || st.busy;
       bookBtn.textContent = '';
       if (st.busy) { bookBtn.textContent = 'Booking…'; return; }
@@ -1263,14 +1308,22 @@ button{font:inherit;color:inherit}
       var r = node.getBoundingClientRect();
       if (r.bottom > window.innerHeight - 70 || r.top < 0) node.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
     }
+    function clearTime() {
+      st.start = null; st.nightOk = null;
+      err.hidden = true;
+      showActions();
+      updateBtn();
+    }
     function pickDay(k) {
-      if (st.busy) return;
+      if (st.busy || k === st.day) return;
+      clearTime();
       st.day = k;
       drawTimes(); sync();
     }
     function pickTime(t) {
       if (st.busy) return;
       st.start = t; st.nightOk = null; err.hidden = true;
+      status.hidden = true;
       showActions();
       var k = F.key.format(t);
       if (k !== st.day) { st.day = k; drawTimes(); }
@@ -1286,11 +1339,11 @@ button{font:inherit;color:inherit}
       check.textContent = '';
       check.appendChild(h('div', { class: 'nc-row' }, [clockEl(t, 56), h('div', {}, [
         h('p', { class: 'nc-title', id: 'pickNightTitle' }, [svg(MOON, 18), h('span', { text: 'That’s ' + F.t.format(t) + ' where you are' })]),
-        h('p', { class: 'nc-body', text: F.long.format(t) + ' at ' + F.t.format(t) + ' is during the night in your time zone, ' + zoneLabel() + '. Do you still want to book this time?' })])]));
+        h('p', { class: 'nc-body', text: F.long.format(t) + ' at ' + F.t.format(t) + ' is during the night in your time zone, ' + zoneLabel(t) + '. Do you still want to book this time?' })])]));
       var keep = h('button', { type: 'button', class: 'btn' + (anyDay ? ' btn-quiet' : ''), onclick: function () { st.nightOk = t; showActions(); book(); } }, ['Yes, book ' + F.t.format(t)]);
       var instead = anyDay ? h('button', { type: 'button', class: 'btn', onclick: daytimeInstead }, ['Choose a daytime slot']) : null;
       check.appendChild(h('div', { class: 'actions' }, [instead, keep]));
-      check.appendChild(h('p', { class: 'nc-zone' }, ['Not in ' + zoneLabel() + '? ', h('button', { type: 'button', class: 'linkish', onclick: function () { showActions(); openZones(); } }, ['Change your time zone'])]));
+      check.appendChild(h('p', { class: 'nc-zone' }, ['Not in ' + zoneLabel(t) + '? ', h('button', { type: 'button', class: 'linkish', onclick: function () { showActions(); openZones(); } }, ['Change your time zone'])]));
       actions.hidden = true; check.hidden = false; when.hidden = true;
       try { check.focus({ preventScroll: true }); } catch (e) { check.focus(); }
       reveal(check);
@@ -1313,7 +1366,7 @@ button{font:inherit;color:inherit}
         if (TZ && list.indexOf(TZ) < 0) list = list.concat([TZ]);
         list.map(function (z) {
           var r = z.split('/');
-          return { z: z, label: cityOf(z) + (r.length > 1 ? ', ' + r[0].replace(/_/g, ' ') : '') + ' (' + (zonePart(z, 'shortOffset') || z) + ')' };
+          return { z: z, label: cityOf(z) + (r.length > 1 ? ', ' + r[0].replace(/_/g, ' ') : '') + ' (' + (zonePart(z, 'shortOffset') || z) + ' now)' };
         }).sort(function (a, b) { return a.label < b.label ? -1 : 1; }).forEach(function (o) {
           var op = h('option', { value: o.z, text: o.label });
           if (o.z === TZ) op.selected = true;
@@ -1324,9 +1377,16 @@ button{font:inherit;color:inherit}
       tzSel.focus(); reveal(tzSel);
     }
     function changeZone(z) {
+      if (st.busy || z === TZ) return;
+      var hadSelection = !!st.start;
+      clearTime();
       setZone(z);
-      st.day = null; st.nightOk = null; st.showNight = false;
-      showActions(); group(); drawAll();
+      st.day = null; st.showNight = false;
+      group(); drawAll();
+      if (hadSelection) {
+        status.textContent = 'Time zone changed. Please choose a time again.';
+        status.hidden = false;
+      }
     }
 
     function load(pr) {
@@ -1338,6 +1398,8 @@ button{font:inherit;color:inherit}
           setTimeout(function () { goTop(fallbackHref); }, 1600);
           return;
         }
+        duration = +d.minutes > 0 ? +d.minutes : CALL_MIN;
+        box.querySelector('.lede').textContent = 'Free ' + duration + '-minute Zoom call with an Alchemy of Breath graduate.';
         st.list = d.slots.map(function (s) { return Date.parse(s); }).filter(function (t) { return isFinite(t); }).sort(function (a, b) { return a - b; });
         group();
         var none = !st.order.length;
@@ -1357,6 +1419,11 @@ button{font:inherit;color:inherit}
     function book() {
       if (!st.start || st.busy) return;
       var t = st.start;
+      if (F.key.format(t) !== st.day || (st.byDay[st.day] || []).indexOf(t) < 0) {
+        clearTime(); drawTimes(); sync();
+        showErr('Please choose a time on the selected day.');
+        return;
+      }
       if (isNight(t) && st.nightOk !== t) { askNight(t); return; }
       st.busy = true; err.hidden = true; updateBtn();
       api('/api/call/book', {
@@ -1391,7 +1458,7 @@ button{font:inherit;color:inherit}
       box.textContent = '';
       box.appendChild(h('p', { class: 'eyebrow', text: 'Call booked' }));
       box.appendChild(h('h1', { class: 'display', tabindex: '-1', text: 'You’re booked, ' + p.first_name + '.' }));
-      var card = h('div', { class: 'when' }); fillWhen(card, t); box.appendChild(card);
+      var card = h('div', { class: 'when' }); fillWhen(card, t, mins); box.appendChild(card);
       box.appendChild(h('div', { class: 'conf' }, [
         row(VIDEO, zoom ? [
           h('p', { class: 'conf-v', text: mins + ' minutes on Zoom' }),
@@ -1450,7 +1517,10 @@ button{font:inherit;color:inherit}
       }
     }[o];
     var inline = o === 'booking' && !!slotsP;
-    if (inline) copy.body = 'Your answers are with our team. Now choose a time for your free call with an Alchemy of Breath graduate.';
+    if (inline) {
+      copy.title = 'Choose your call time';
+      copy.body = 'Free Zoom call with an Alchemy of Breath graduate.';
+    }
 
     var box = document.getElementById('endInner');
     box.textContent = '';
