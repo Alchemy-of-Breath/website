@@ -24,9 +24,16 @@ const LOOKAHEAD_DAYS = 7; // the calendar itself only opens 4 days ahead; GHL le
 
 export const callsEnabled = env => !!(env && typeof env.GHL_API_TOKEN === 'string' && env.GHL_API_TOKEN.length >= 20);
 /* The calendar's hosts, by GHL user id, for the booked screen. Add a line when someone joins the round
-   robin; a host who isn't here is shown as "an Alchemy of Breath graduate". No photo: their initials. */
+   robin; a host who isn't here is shown as "an Alchemy of Breath graduate". No photo: their initials.
+   video (optional): an upright clip shown beside the booking; src on files.leadconnectorhq.com or /assets/. */
 const HOSTS = {
-  C4vaxui3ROulRGr6G0mz: { name: 'Kate Stephens', photo: '/assets/booking/advisors/kate-stephens.jpg' },
+  C4vaxui3ROulRGr6G0mz: {
+    name: 'Kate Stephens', photo: '/assets/booking/advisors/kate-stephens.jpg',
+    video: {
+      src: 'https://files.leadconnectorhq.com/file/6b250aa74654d87179ae9374/video-2026-06-08-17-30-29-2.mp4',
+      poster: '/assets/booking/advisors/kate-stephens-video.jpg', seconds: 50,
+    },
+  },
   uo2znkh4hAV7mWMLiGOI: { name: 'Rhiannon Silver-Gilmore', photo: '/assets/booking/advisors/rhiannon-silver-gilmore.jpg' },
   SdiAHkFlQDuOL9Se1RO9: { name: 'Daphne Cohn', photo: '' },
 };

@@ -381,7 +381,7 @@ button{font:inherit;color:inherit}
   transition:background-color .6s var(--ease),border-color .6s var(--ease),color .6s var(--ease)}
 .sky-on #s-end .tz{background:rgba(255,255,255,.94)}
 .sky-dark #s-end .q{--ink:#F4EFE6;--ink-soft:#DEDDDF;--slate:#C3CDDC;--gold-text:#EBDAA6;background:rgba(15,23,45,.66);border-color:rgba(244,239,230,.18)}
-.sky-dark #s-end :is(.sug,.time,.day,.when,.tz,.tz-select,.conf,.cal-btn,.err,.btn:not(.btn-quiet)){--ink:#221F20;--ink-soft:#4A4546;--slate:#4A6070;--gold-text:#8A5F1C}
+.sky-dark #s-end :is(.sug,.time,.day,.when,.tz,.tz-select,.conf,.host-video,.cal-btn,.err,.btn:not(.btn-quiet)){--ink:#221F20;--ink-soft:#4A4546;--slate:#4A6070;--gold-text:#8A5F1C}
 .sky-dark #s-end .p-night{--p-line:#5A6C94}
 .sky-dark #s-end .tlabel>span{color:var(--gold-text)}
 .sky-dark #s-end .btn-quiet:hover{background:rgba(244,239,230,.1)}
@@ -398,6 +398,30 @@ button{font:inherit;color:inherit}
 .avatar img{display:block;width:100%;height:100%;object-fit:cover}
 .host-name{font:400 1.25rem/1.75rem var(--serif);color:var(--ink)}
 .host-role{font-size:.875rem;line-height:1.25rem;color:var(--slate)}
+
+/* a video from the advisor: beside the booking on wide screens, a small card under it on others */
+.host-video{display:flex;align-items:center;gap:16px;max-width:580px;margin:16px 0 0;padding:12px;border:1px solid var(--gold-soft);border-radius:16px;background:var(--paper)}
+.hv-frame{position:relative;flex:none;width:112px;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#E4D6C1}
+.hv-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.hv-play{position:absolute;inset:0;display:grid;place-items:end center;width:100%;padding:0 0 12%;border:0;border-radius:8px;background:linear-gradient(transparent 55%,rgba(34,31,32,.34));cursor:pointer}
+.hv-play span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--gold);color:#221F20;box-shadow:0 6px 20px rgba(34,31,32,.35);transition:transform .3s var(--ease)}
+.hv-play:hover span{transform:scale(1.07)}
+.hv-play:active span{transform:scale(.97)}
+.hv-play:focus-visible{outline:3px solid var(--gold);outline-offset:-5px}
+.hv-play svg{display:block;margin-left:3px}
+.hv-text{min-width:0}
+.host-video.is-playing{flex-direction:column;align-items:center}
+.is-playing .hv-frame{width:min(100%,300px)}
+.hv-fail{padding:16px;color:var(--ink);font-size:.875rem;line-height:1.25rem}
+.hv-fail a{color:inherit}
+@media(min-width:1080px){
+  #s-end .q.has-video{max-width:1020px;padding-right:348px}
+  .has-video .host-video,.has-video .host-video.is-playing{position:absolute;top:48px;right:48px;width:260px;margin:0;flex-direction:column;align-items:stretch;gap:12px}
+  .has-video .hv-frame,.has-video .is-playing .hv-frame{width:100%}
+  .has-video .hv-text{padding:0 4px 4px}
+  .has-video .hv-play span{width:64px;height:64px}
+}
+@media(prefers-reduced-motion:reduce){.hv-play span{transition:none}}
 
 /* up / down */
 .nav{position:fixed;z-index:4;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(34,31,32,.12)}
@@ -1301,6 +1325,35 @@ button{font:inherit;color:inherit}
     } else el.textContent = initials;
     return el;
   }
+  // The advisor's video message, if they have one. Nothing but the cover loads until it is played.
+  function videoCard(host) {
+    var v = host && host.video;
+    if (!v || !/^(https:\/\/files\.leadconnectorhq\.com\/file\/|\/assets\/)[\w\/.-]+\.mp4$/.test(v.src)) return null;
+    function full(u) { return u.charAt(0) === '/' ? CONFIG.apiBase + u : u; }
+    var first = host.name.split(/\s+/)[0], secs = +v.seconds > 0 ? +v.seconds + ' seconds' : '';
+    var vid = h('video', { src: full(v.src), playsinline: '', preload: 'none', 'aria-label': 'Video message from ' + first });
+    if (/^\/assets\/[\w\/.-]+$/.test(v.poster)) vid.setAttribute('poster', full(v.poster));
+    var play = h('button', { type: 'button', class: 'hv-play', 'aria-label': 'Play the video message from ' + first + (secs ? ', ' + secs : '') }, [
+      h('span', { 'aria-hidden': 'true', html: '<svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><path d="M3.5 1.8v12.4L13.6 8z"/></svg>' })]);
+    var frame = h('div', { class: 'hv-frame' }, [vid, play]);
+    var fig = h('figure', { class: 'host-video' }, [frame, h('figcaption', { class: 'hv-text' }, [
+      h('p', { class: 'host-name', text: 'A message from ' + first }),
+      secs ? h('p', { class: 'host-role', text: 'Video, ' + secs }) : null])]);
+    play.addEventListener('click', function () {
+      fig.classList.add('is-playing');
+      vid.controls = true;
+      play.remove();
+      var started = vid.play();
+      if (started && started.catch) started.catch(function () {}); // a file that won't load is handled below
+      vid.focus({ preventScroll: true });
+      fig.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    vid.addEventListener('error', function () {
+      frame.textContent = '';
+      frame.appendChild(h('p', { class: 'hv-fail' }, ['The video didn’t load. ', h('a', { href: full(v.src), target: '_blank', rel: 'noopener', text: 'Open it in a new tab' })]));
+    });
+    return fig;
+  }
   function copyBtn(text) {
     var label = h('span', { 'aria-live': 'polite', text: 'Copy link' });
     function done() { label.textContent = 'Copied'; setTimeout(function () { label.textContent = 'Copy link'; }, 2000); }
@@ -1666,6 +1719,9 @@ button{font:inherit;color:inherit}
         host ? null : row(USER, [h('p', { class: 'conf-v', text: 'With an Alchemy of Breath graduate' })]),
         row(MAIL, [h('p', { class: 'conf-v', text: (how === 'moved' ? 'Booking updated for ' : 'Confirmation sent to ') + p.email })])
       ]));
+      var video = videoCard(host);
+      box.classList.toggle('has-video', !!video);
+      if (video) box.appendChild(video);
       box.appendChild(h('div', { class: 'addcal' }, [
         h('p', { class: 'pick-label', id: 'addCalLabel', text: 'Add it to your calendar' }),
         h('div', { class: 'cal-btns', role: 'group', 'aria-labelledby': 'addCalLabel' }, [
@@ -1691,6 +1747,7 @@ button{font:inherit;color:inherit}
       browse.forEach(function (n) { n.hidden = false; });
       bookBtn.hidden = false; main.hidden = true;
       box.textContent = '';
+      box.classList.remove('has-video');
       box.appendChild(h('p', { class: 'eyebrow', text: 'Reschedule your call' }));
       box.appendChild(h('h1', { class: 'display', tabindex: '-1', text: 'Choose a new time' }));
       box.appendChild(h('p', { class: 'lede', text: 'Your call is booked for ' + F.long.format(shown.t) + ' at ' + F.t.format(shown.t) + '. It stays booked until you choose a new time.' }));
@@ -1747,6 +1804,7 @@ button{font:inherit;color:inherit}
 
     var box = document.getElementById('endInner');
     box.textContent = '';
+    box.classList.remove('has-video');
     box.appendChild(h('p', { class: 'eyebrow', text: o === 'booking' ? 'Application received · Step 2 of 2' : 'Application received' }));
     box.appendChild(h('h1', { class: 'display', tabindex: '-1', text: copy.title }));
     box.appendChild(h('p', { class: 'lede', text: copy.body }));
