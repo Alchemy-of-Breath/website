@@ -214,34 +214,76 @@ button{font:inherit;color:inherit}
 .suggest .pick-label{margin-top:0}
 .sugs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-width:600px}
 .days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
-.sug,.day,.time{border:1px solid var(--gold-soft);border-radius:10px;background:rgba(255,255,255,.78);cursor:pointer;
-  transition:background-color .15s,border-color .15s,box-shadow .15s}
-.sug:hover,.day:hover,.time:hover{background:var(--gold-wash);border-color:var(--gold)}
-.sug[aria-pressed="true"],.day[aria-pressed="true"],.time[aria-pressed="true"]{background:var(--gold-wash);border-color:var(--gold-deep);box-shadow:inset 0 0 0 1px var(--gold-deep)}
-.sug{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px 14px;text-align:left}
+/* Times of day: every start time wears the colour of the visitor's morning, afternoon, evening or night */
+.p-morning{--p-bg:#EBF3F7;--p-bg-on:#D8E8F1;--p-line:#C3DAE7;--p-icon:#3F7397;--p-text:#2E5873;--p-on:#2E5873;--p-on-ink:#FFFFFF}
+.p-afternoon{--p-bg:#FCEFD3;--p-bg-on:#F8E0AE;--p-line:#EDCB88;--p-icon:#AE7D0C;--p-text:#755408;--p-on:#755408;--p-on-ink:#FFFFFF}
+.p-evening{--p-bg:#F9E4DA;--p-bg-on:#F2CDBB;--p-line:#E5B49C;--p-icon:#B4532F;--p-text:#8A3A1E;--p-on:#8A3A1E;--p-on-ink:#FFFFFF}
+.p-night{--p-bg:#22304A;--p-bg-on:#30405F;--p-line:#22304A;--p-icon:#E9D7A0;--p-text:#E9D7A0;--p-ink:#F4EFE6;--p-on:#E9D7A0;--p-on-ink:#22304A;
+  --stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cg fill='%23F4EFE6'%3E%3Ccircle cx='8' cy='10' r='1.1' opacity='.75'/%3E%3Ccircle cx='34' cy='4' r='.8' opacity='.5'/%3E%3Ccircle cx='52' cy='20' r='1.3' opacity='.85'/%3E%3Ccircle cx='76' cy='8' r='.9' opacity='.6'/%3E%3Ccircle cx='90' cy='30' r='1' opacity='.7'/%3E%3Ccircle cx='66' cy='40' r='.7' opacity='.45'/%3E%3Ccircle cx='22' cy='34' r='.8' opacity='.5'/%3E%3C/g%3E%3C/svg%3E")}
+.sug,.day,.time{border:1px solid var(--p-line,var(--gold-soft));border-radius:10px;background:var(--p-bg,rgba(255,255,255,.78));color:var(--p-ink,var(--ink));cursor:pointer;
+  transition:background-color .25s,border-color .25s,box-shadow .25s,transform .25s cubic-bezier(.22,1,.36,1)}
+.sug:hover,.day:hover,.time:hover{background:var(--p-bg-on,var(--gold-wash));border-color:var(--p-icon,var(--gold))}
+.sug:active,.day:active,.time:active{transform:scale(.98)}
+.sug[aria-pressed="true"],.time[aria-pressed="true"],.day.p-night[aria-pressed="true"]{background:var(--p-on);border-color:var(--p-on);color:var(--p-on-ink);box-shadow:0 6px 16px rgba(34,31,32,.16)}
+.sug[aria-pressed="true"] span,.sug[aria-pressed="true"] b,.sug[aria-pressed="true"] .sug-ico,.day.p-night[aria-pressed="true"] b{color:var(--p-on-ink)}
+.day[aria-pressed="true"]:not(.p-night){background:var(--gold-wash);border-color:var(--gold-deep);box-shadow:inset 0 0 0 1px var(--gold-deep)}
+.sug{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px 14px;text-align:left}
 .sug span{font-size:.8rem;color:var(--slate)}
+.sug .sug-ico{position:absolute;top:12px;right:12px;color:var(--p-icon)}
 .sug b{font-weight:500;font-size:1.12rem;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
-@media(max-width:560px){.sugs{grid-template-columns:repeat(3,1fr)}.sug{padding:10px 11px}.sug-day .sep{display:none}.sug-day span{display:block}}
+.sug.p-night span{color:rgba(244,239,230,.75)}
+.sug.p-night b{color:var(--p-ink)}
+@media(max-width:560px){.sugs{grid-template-columns:repeat(3,1fr)}.sug{padding:10px 11px}.sug .sug-ico{top:10px;right:8px}.sug-day .sep{display:none}.sug-day span{display:block}}
 .day{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:72px;padding:10px 12px;font-size:.8rem;line-height:1.2;color:var(--slate)}
 .day b{font:400 1.35rem/1.1 var(--serif);color:var(--ink)}
 .day span{display:inline-flex;align-items:center;gap:4px}
-.day.is-night{background:rgba(74,96,112,.06)}
+.day.p-night{color:rgba(244,239,230,.78)}
+.day.p-night b{color:var(--p-ink)}
 .tgroup{margin-top:18px}
-.tlabel{margin-bottom:8px;font-size:.86rem;color:var(--slate)}
+.tlabel{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:.86rem;color:var(--slate)}
+.tlabel>span{color:var(--p-icon)}
+.tgroup.p-night .tlabel>span{color:var(--p-bg)}
 .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
-.time{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 6px;font-size:1rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
-.time.is-night{background:rgba(74,96,112,.06);color:var(--ink-soft)}
+.time{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 6px;font-size:1rem;line-height:1;font-variant-numeric:tabular-nums}
+/* The chosen time: a clock face in the colours of that part of the visitor's day */
+.when{display:flex;align-items:center;gap:16px;max-width:580px;margin-top:24px;padding:16px 24px 16px 16px;border:1px solid var(--p-line);border-radius:16px;
+  background:var(--p-bg);color:var(--ink);transition:background-color .3s,border-color .3s,color .3s;animation:whenIn .5s cubic-bezier(.22,1,.36,1)}
+.when-day{font-size:.875rem;line-height:1.25rem;color:var(--slate)}
+.when-time{margin-top:2px;font:400 1.875rem/2.25rem var(--serif);font-variant-numeric:tabular-nums}
+.when-part{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:.875rem;line-height:1.25rem;font-weight:500;color:var(--p-text);text-wrap:pretty}
+.when-part>span{flex:none;color:var(--p-icon)}
+.when.p-night,.night-check{background:var(--p-bg) var(--stars) right 16px top 12px no-repeat;border-color:var(--p-line);color:var(--p-ink)}
+.when.p-night .when-day{color:rgba(244,239,230,.72)}
+@keyframes whenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.clock{flex:none;display:inline-flex}
+.c-face{fill:var(--paper);stroke:var(--p-line);stroke-width:1.5}
+.c-tick{stroke:var(--p-icon);stroke-width:1.6;stroke-linecap:round;opacity:.8}
+.c-hand{stroke:var(--ink);stroke-linecap:round;transform-box:view-box;transform-origin:32px 32px;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.c-h{stroke-width:3.2}
+.c-m{stroke-width:2.2}
+.c-pin{fill:var(--p-icon)}
+.p-night .c-face{fill:#30405F;stroke:#44567C}
+.p-night .c-hand{stroke:var(--p-ink)}
+@media(max-width:560px){.when{gap:12px;padding:12px 16px 12px 12px}.when .clock svg{width:56px;height:56px}.when-time{font-size:1.5rem;line-height:2rem}}
+@media(prefers-reduced-motion:reduce){.when,.c-hand{animation:none;transition:none}}
 .linkish{border:0;background:none;padding:0;font:inherit;color:var(--gold-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .night-toggle{display:inline-flex;align-items:center;gap:7px;margin-top:18px;font-size:.92rem}
 .day-note{margin-top:16px;font-size:.95rem;color:var(--slate);max-width:52ch}
 .tz{margin-top:20px;font-size:.86rem;color:var(--slate)}
 .tz-select{display:block;width:100%;max-width:420px;margin-top:8px;padding:10px 12px;border:1px solid var(--gold);border-radius:8px;
   background:var(--paper);font:inherit;font-size:.95rem;color:var(--ink)}
-.night-check{margin-top:24px;max-width:580px;padding:18px 20px 16px;border:1px solid var(--gold);border-radius:12px;background:var(--gold-wash);outline:none}
-.nc-title{display:flex;align-items:center;gap:10px;font:400 1.3rem/1.3 var(--serif);color:var(--ink)}
-.nc-body{margin-top:8px;color:var(--ink-soft);max-width:56ch}
+.night-check{margin-top:24px;max-width:580px;padding:20px 24px;border:1px solid;border-radius:16px;outline:none;animation:whenIn .5s cubic-bezier(.22,1,.36,1)}
+.nc-row{display:flex;align-items:flex-start;gap:16px}
+.nc-title{display:flex;align-items:center;gap:10px;font:400 1.3rem/1.3 var(--serif);color:var(--p-ink)}
+.nc-title>span:first-child{color:var(--p-icon)}
+.nc-body{margin-top:8px;color:rgba(244,239,230,.82);max-width:56ch}
 .night-check .actions{margin-top:16px}
-.nc-zone{margin-top:14px;font-size:.88rem;color:var(--slate)}
+.nc-zone{margin-top:16px;font-size:.88rem;color:rgba(244,239,230,.72)}
+.night-check .linkish{color:var(--p-icon)}
+.night-check .btn-quiet{border-color:var(--p-icon);color:var(--p-ink)}
+.night-check .btn-quiet:hover{background:rgba(244,239,230,.08)}
+@media(max-width:560px){.night-check{padding:16px}.nc-row{gap:12px}.nc-row .clock svg{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.night-check{animation:none}}
 .alt-link{font-size:.92rem;color:var(--gold-text)}
 .meta span{display:inline-flex;align-items:center;gap:7px}
 .note{margin-top:14px;font-size:.95rem;color:var(--slate)}
@@ -915,6 +957,10 @@ button{font:inherit;color:inherit}
   ];
   var BEST_FROM = 9, BEST_TO = 20; // start times put forward first, in the visitor's time zone
   var MOON = 'M13.2 9.9A5.6 5.6 0 1 1 6.1 2.8a4.4 4.4 0 0 0 7.1 7.1z';
+  var SUN = 'M8 5.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zM8 1.2v1.4M8 13.4v1.4M1.2 8h1.4M13.4 8h1.4M3.2 3.2l1 1M11.8 11.8l1 1M3.2 12.8l1-1M11.8 4.2l1-1';
+  var HORIZON = 'M1.5 12h13M4 14.6h8M4.6 12a3.4 3.4 0 0 1 6.8 0M8 7.4V5.6M11.3 8.7l1.2-1.2M4.7 8.7 3.5 7.5'; // sun on the horizon
+  var PERIOD_ICON = { morning: HORIZON, afternoon: SUN, evening: HORIZON, night: MOON };
+  var PERIOD_NAME = { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', night: 'Night' };
   var ZONES_FALLBACK = ['Pacific/Honolulu', 'America/Los_Angeles', 'America/Denver', 'America/Chicago', 'America/New_York',
     'America/Sao_Paulo', 'Europe/London', 'Europe/Paris', 'Europe/Athens', 'Africa/Johannesburg', 'Asia/Dubai', 'Asia/Kolkata',
     'Asia/Bangkok', 'Asia/Makassar', 'Asia/Singapore', 'Asia/Tokyo', 'Australia/Perth', 'Australia/Sydney', 'Pacific/Auckland', 'UTC'];
@@ -925,6 +971,41 @@ button{font:inherit;color:inherit}
   }
   function isNight(t) { return periodOf(t) === 'night'; }
   function isBest(t) { var hr = localHour(t); return hr >= BEST_FROM && hr < BEST_TO; }
+
+  // A clock face showing t in the visitor's time zone. When t changes the hands turn the short way round.
+  function clockEl(t, size) {
+    var ticks = '';
+    for (var i = 0; i < 12; i++) {
+      var a = i * Math.PI / 6, r1 = i % 3 ? 25.5 : 22.5, r2 = 28;
+      ticks += '<line class="c-tick" x1="' + (32 + r1 * Math.sin(a)).toFixed(2) + '" y1="' + (32 - r1 * Math.cos(a)).toFixed(2) +
+        '" x2="' + (32 + r2 * Math.sin(a)).toFixed(2) + '" y2="' + (32 - r2 * Math.cos(a)).toFixed(2) + '"/>';
+    }
+    var el = h('span', { class: 'clock', 'aria-hidden': 'true', html: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 64 64">' +
+      '<circle class="c-face" cx="32" cy="32" r="30"/>' + ticks +
+      '<line class="c-hand c-h" x1="32" y1="34" x2="32" y2="18"/><line class="c-hand c-m" x1="32" y1="34.5" x2="32" y2="10.5"/>' +
+      '<circle class="c-pin" cx="32" cy="32" r="2.6"/></svg>' });
+    setClock(el, t);
+    return el;
+  }
+  function setClock(el, t) {
+    var m = (localHour(t) % 12) * 60; // minutes round a 12-hour dial
+    el._m = el._m == null ? m : el._m + ((m - el._m % 720) % 720 + 1080) % 720 - 360;
+    el.querySelector('.c-h').style.transform = 'rotate(' + el._m * 0.5 + 'deg)';
+    el.querySelector('.c-m').style.transform = 'rotate(' + el._m * 6 + 'deg)';
+  }
+  // The chosen time as a card: clock, date, time, and which part of the visitor's day it falls in.
+  function fillWhen(el, t) {
+    var per = periodOf(t);
+    el.className = 'when p-' + per;
+    if (!el._clock) {
+      el._clock = clockEl(t, 64); el._text = h('div', { class: 'when-text' });
+      el.appendChild(el._clock); el.appendChild(el._text);
+    } else setClock(el._clock, t);
+    el._text.textContent = '';
+    el._text.appendChild(h('p', { class: 'when-day', text: F.long.format(t) }));
+    el._text.appendChild(h('p', { class: 'when-time', text: F.t.format(t) }));
+    el._text.appendChild(h('p', { class: 'when-part' }, [svg(PERIOD_ICON[per], 15), PERIOD_NAME[per] + ' · ' + zoneLabel()]));
+  }
 
   // Step 2: the best daytime times for the visitor first, then each day's times by morning, afternoon and
   // evening, with night times behind a toggle and a check before booking one. If the API isn't set up or
@@ -941,13 +1022,14 @@ button{font:inherit;color:inherit}
     var tzBtn = h('button', { type: 'button', class: 'linkish', 'aria-expanded': 'false', 'aria-controls': 'pickZone', onclick: openZones }, ['Change time zone']);
     var tzSel = h('select', { id: 'pickZone', class: 'tz-select', 'aria-label': 'Your time zone', hidden: '', onchange: function () { changeZone(tzSel.value); } });
     var tzRow = h('div', {}, [h('p', { class: 'tz' }, [tzText, ' ', tzBtn]), tzSel]);
-    var check = h('div', { class: 'night-check', hidden: '', tabindex: '-1', role: 'group', 'aria-labelledby': 'pickNightTitle' });
+    var check = h('div', { class: 'night-check p-night', hidden: '', tabindex: '-1', role: 'group', 'aria-labelledby': 'pickNightTitle' });
     var err = h('p', { class: 'err', role: 'alert', hidden: '' });
     var bookBtn = h('button', { type: 'button', class: 'btn', disabled: '', onclick: book }, ['Choose a time']);
     var alt = h('a', { class: 'alt-link', href: fallbackHref, target: '_top', text: 'None of these times work?' });
     var actions = h('div', { class: 'actions' }, [bookBtn, alt]);
     var browse = [sugBox, dayLabel, days, times, tzRow];
-    var main = h('div', { hidden: '' }, browse.concat([check, err, actions]));
+    var when = h('div', { class: 'when', hidden: '', 'aria-live': 'polite' });
+    var main = h('div', { hidden: '' }, browse.concat([when, check, err, actions]));
     box.appendChild(h('div', { class: 'picker' }, [status, main]));
     var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
@@ -990,8 +1072,10 @@ button{font:inherit;color:inherit}
       var sug = suggestions();
       sugs.textContent = '';
       sug.forEach(function (t) {
-        var b = h('button', { type: 'button', class: 'sug', 'aria-label': F.long.format(t) + ', ' + F.t.format(t), onclick: function () { pickTime(t); } },
-          [h('span', { class: 'sug-day' }, [h('span', { text: dayWord(t) }), h('span', { class: 'sep', text: ' · ' }), h('span', { text: F.d.format(t) + ' ' + F.m.format(t) })]), h('b', { text: F.t.format(t) })]);
+        var per = periodOf(t);
+        var b = h('button', { type: 'button', class: 'sug p-' + per, 'aria-label': F.long.format(t) + ', ' + F.t.format(t) + ', ' + PERIOD_NAME[per].toLowerCase(), onclick: function () { pickTime(t); } },
+          [h('span', { class: 'sug-day' }, [h('span', { text: dayWord(t) }), h('span', { class: 'sep', text: ' · ' }), h('span', { text: F.d.format(t) + ' ' + F.m.format(t) })]),
+           h('b', { text: F.t.format(t) }), h('span', { class: 'sug-ico' }, [svg(PERIOD_ICON[per], 16)])]);
         b._t = t;
         sugs.appendChild(b);
       });
@@ -1005,16 +1089,16 @@ button{font:inherit;color:inherit}
       days.textContent = '';
       st.order.forEach(function (k) {
         var t0 = st.byDay[k][0], nightOnly = !hasDaytime(k);
-        days.appendChild(h('button', { type: 'button', class: 'day' + (nightOnly ? ' is-night' : ''),
+        days.appendChild(h('button', { type: 'button', class: 'day' + (nightOnly ? ' p-night' : ''),
           'aria-label': F.long.format(t0) + (nightOnly ? ', night-time hours only' : ''), onclick: function () { pickDay(k); } },
           [h('span', {}, [dayWord(t0), nightOnly ? svg(MOON, 11) : null]), h('b', { text: F.d.format(t0) }), h('span', { text: F.m.format(t0) })]));
       });
     }
     function timeBtn(t) {
-      var night = isNight(t);
-      var b = h('button', { type: 'button', class: 'time' + (night ? ' is-night' : ''),
+      var per = periodOf(t), night = per === 'night';
+      var b = h('button', { type: 'button', class: 'time p-' + per,
         'aria-label': F.t.format(t) + (night ? ', night-time for you' : ''), onclick: function () { pickTime(t); } },
-        [night ? svg(MOON, 12) : null, F.t.format(t)]);
+        [F.t.format(t)]);
       b._t = t;
       return b;
     }
@@ -1023,7 +1107,7 @@ button{font:inherit;color:inherit}
       var list = st.byDay[st.day] || [], groups = {}, night = [];
       list.forEach(function (t) { var pid = periodOf(t); if (pid === 'night') night.push(t); else (groups[pid] = groups[pid] || []).push(t); });
       PERIODS.forEach(function (per) {
-        if (groups[per.id]) times.appendChild(h('div', { class: 'tgroup' }, [h('p', { class: 'tlabel', text: per.label }), h('div', { class: 'times' }, groups[per.id].map(timeBtn))]));
+        if (groups[per.id]) times.appendChild(h('div', { class: 'tgroup p-' + per.id }, [h('p', { class: 'tlabel' }, [svg(PERIOD_ICON[per.id], 15), per.label]), h('div', { class: 'times' }, groups[per.id].map(timeBtn))]));
       });
       if (!night.length) return;
       var dayless = night.length === list.length;
@@ -1038,14 +1122,19 @@ button{font:inherit;color:inherit}
           var tg = times.querySelector('.night-toggle'); if (tg) tg.focus();
         } }, [svg(MOON, 13), open ? 'Hide night-time hours' : 'Show night-time hours (' + night.length + ')']));
       }
-      if (open) times.appendChild(h('div', { class: 'tgroup' }, [h('p', { class: 'tlabel', text: 'Night' }), h('div', { class: 'times' }, night.map(timeBtn))]));
+      if (open) times.appendChild(h('div', { class: 'tgroup p-night' }, [h('p', { class: 'tlabel' }, [svg(MOON, 15), 'Night']), h('div', { class: 'times' }, night.map(timeBtn))]));
     }
     function sync() {
       each(sugs.children, function (b) { b.setAttribute('aria-pressed', String(b._t === st.start)); });
       each(times.querySelectorAll('.time'), function (b) { b.setAttribute('aria-pressed', String(b._t === st.start)); });
       each(days.children, function (b, i) { b.setAttribute('aria-pressed', String(st.order[i] === st.day)); });
     }
+    function drawWhen() {
+      when.hidden = !st.start || !check.hidden;
+      if (st.start) fillWhen(when, st.start);
+    }
     function updateBtn() {
+      drawWhen();
       bookBtn.disabled = !st.start || st.busy;
       bookBtn.textContent = '';
       if (st.busy) { bookBtn.textContent = 'Booking…'; return; }
@@ -1053,7 +1142,7 @@ button{font:inherit;color:inherit}
       bookBtn.appendChild(document.createTextNode('Book ' + shortWhen(st.start)));
       bookBtn.appendChild(svg(ARROW));
     }
-    function showActions() { check.hidden = true; actions.hidden = false; }
+    function showActions() { check.hidden = true; actions.hidden = false; drawWhen(); }
     function reveal(node) { // keep the next step on screen on small phones
       var r = node.getBoundingClientRect();
       if (r.bottom > window.innerHeight - 70 || r.top < 0) node.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -1079,13 +1168,14 @@ button{font:inherit;color:inherit}
     function askNight(t) {
       var anyDay = st.order.some(hasDaytime);
       check.textContent = '';
-      check.appendChild(h('p', { class: 'nc-title', id: 'pickNightTitle' }, [svg(MOON, 18), h('span', { text: 'That’s ' + F.t.format(t) + ' where you are' })]));
-      check.appendChild(h('p', { class: 'nc-body', text: F.long.format(t) + ' at ' + F.t.format(t) + ' is during the night in your time zone, ' + zoneLabel() + '. Do you still want to book this time?' }));
+      check.appendChild(h('div', { class: 'nc-row' }, [clockEl(t, 56), h('div', {}, [
+        h('p', { class: 'nc-title', id: 'pickNightTitle' }, [svg(MOON, 18), h('span', { text: 'That’s ' + F.t.format(t) + ' where you are' })]),
+        h('p', { class: 'nc-body', text: F.long.format(t) + ' at ' + F.t.format(t) + ' is during the night in your time zone, ' + zoneLabel() + '. Do you still want to book this time?' })])]));
       var keep = h('button', { type: 'button', class: 'btn' + (anyDay ? ' btn-quiet' : ''), onclick: function () { st.nightOk = t; showActions(); book(); } }, ['Yes, book ' + F.t.format(t)]);
       var instead = anyDay ? h('button', { type: 'button', class: 'btn', onclick: daytimeInstead }, ['Choose a daytime slot']) : null;
       check.appendChild(h('div', { class: 'actions' }, [instead, keep]));
       check.appendChild(h('p', { class: 'nc-zone' }, ['Not in ' + zoneLabel() + '? ', h('button', { type: 'button', class: 'linkish', onclick: function () { showActions(); openZones(); } }, ['Change your time zone'])]));
-      actions.hidden = true; check.hidden = false;
+      actions.hidden = true; check.hidden = false; when.hidden = true;
       try { check.focus({ preventScroll: true }); } catch (e) { check.focus(); }
       reveal(check);
     }
@@ -1181,7 +1271,8 @@ button{font:inherit;color:inherit}
       box.textContent = '';
       box.appendChild(h('p', { class: 'eyebrow', text: 'Call booked' }));
       box.appendChild(h('h1', { class: 'display', tabindex: '-1', text: 'You’re booked, ' + p.first_name + '.' }));
-      box.appendChild(h('p', { class: 'lede', text: F.long.format(t) + ' at ' + F.t.format(t) + ', ' + zoneLabel() + '. A confirmation with your Zoom link is on its way to ' + p.email + '.' }));
+      var card = h('div', { class: 'when' }); fillWhen(card, t); box.appendChild(card);
+      box.appendChild(h('p', { class: 'lede', text: 'A confirmation with your Zoom link is on its way to ' + p.email + '.' }));
       box.appendChild(h('p', { class: 'lede', text: 'Nothing to prepare. Find a quiet spot and bring your questions.' }));
       var title = box.querySelector('h1');
       screens.end.focus = title;
