@@ -866,6 +866,11 @@ button{font:inherit;color:inherit}
     if (TZ) opts.timeZone = TZ;
     try { return new Intl.DateTimeFormat(locale, opts); } catch (e) { delete opts.timeZone; return new Intl.DateTimeFormat('en-GB', opts); }
   }
+  /* Clock: AM/PM in US time zones; elsewhere the 12- or 24-hour clock the visitor's browser uses. Always written in English. */
+  var US_ZONE = /^(America\/(New_York|Detroit|Chicago|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Menominee|Indiana\/\w+|Kentucky\/\w+|North_Dakota\/\w+|Indianapolis|Louisville|Fort_Wayne|Knox_IN|Shiprock|Puerto_Rico|St_Thomas)|US\/[\w-]+|Navajo|Pacific\/(Honolulu|Johnston|Guam|Saipan|Pago_Pago)|[ECMP]ST\d[ECMP]DT)$/;
+  var BROWSER_12H = (function () {
+    try { var o = new Intl.DateTimeFormat(navigator.language || 'en-GB', { hour: 'numeric' }).resolvedOptions(); return o.hourCycle ? /^h1[12]$/.test(o.hourCycle) : !!o.hour12; } catch (e) { return false; }
+  })();
   function setZone(z) {
     if (z) TZ = z;
     F.key = dtf('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit' });
@@ -873,7 +878,9 @@ button{font:inherit;color:inherit}
     F.d = dtf('en-GB', { day: 'numeric' });
     F.m = dtf('en-GB', { month: 'short' });
     F.long = dtf('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-    F.t = dtf(navigator.language || 'en-GB', { hour: 'numeric', minute: '2-digit' }); // 17:00 or 5:00 PM, as the visitor is used to
+    F.t = (US_ZONE.test(TZ) || BROWSER_12H)
+      ? dtf('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })   // 5:00 PM
+      : dtf('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); // 17:00
     F.hm = dtf('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   }
   setZone();
