@@ -399,6 +399,13 @@ button{font:inherit;color:inherit}
 .host-name{font:400 1.25rem/1.75rem var(--serif);color:var(--ink)}
 .host-role{font-size:.875rem;line-height:1.25rem;color:var(--slate)}
 
+/* after Q1 "No": a second chance to talk */
+.offer{max-width:580px;margin-top:32px;padding:24px;border:1px solid var(--gold-soft);border-radius:16px;background:var(--paper)}
+.offer-title{margin:0 0 8px;font:400 1.5rem/2rem var(--serif);color:var(--ink);text-wrap:balance}
+.offer p{color:var(--ink-soft);text-wrap:pretty}
+.offer .actions{margin-top:24px}
+@media(max-width:560px){.offer{padding:20px 16px}.offer .btn{width:100%;justify-content:center}}
+
 /* a video from the advisor: beside the booking on wide screens, a small card under it on others */
 .host-video{display:flex;align-items:center;gap:16px;max-width:580px;margin:16px 0 0;padding:12px;border:1px solid var(--gold-soft);border-radius:16px;background:var(--paper)}
 .hv-frame{position:relative;flex:none;width:112px;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#E4D6C1}
@@ -568,6 +575,7 @@ button{font:inherit;color:inherit}
       other: { label: 'Another amount', placeholder: 'Type the amount you have in mind' } },
     { id: 'your_name', type: 'fields', contact: true,
       title: 'What’s your name?',
+      helpNo: 'A few details so we can stay in touch. ', // after Q1 "No" there is no call to confirm
       helpHtml: 'A few details so we can confirm your call. <a href="' + CONFIG.privacyUrl + '" target="_blank" rel="noopener">Privacy policy</a>',
       fields: [
         { id: 'first_name', type: 'short', label: 'First name', autocomplete: 'given-name', missing: 'Please add your first name' },
@@ -605,7 +613,8 @@ button{font:inherit;color:inherit}
   ].concat(QUESTIONS.filter(function (q) { return q.contact; }));
 
   /* ================= BRANCHING ================= */
-  // Q1 "No"  → skip to name, email + phone, then a free-sessions ending (no calendar).
+  // Q1 "No"  → skip to name, email + phone (all required) and send. The ending then asks if they'd still
+  //            like a free discovery call: "Yes" → calendar, "No" → free sessions. GHL keeps "not_facilitator".
   // Q8 "not in a position to invest" → skip the amount question, collect contact details, skip the calendar.
   // Final "No" → saved in GHL, no calendar.  Final "Yes" → calendar.
   // Coach version: only Q1 branches; everyone else goes to the calendar.
@@ -734,7 +743,7 @@ button{font:inherit;color:inherit}
     var help = q.helpHtml ? h('p', { class: 'q-help', html: q.helpHtml }) : (q.help ? h('p', { class: 'q-help', text: q.help }) : null);
     var err = h('p', { class: 'err', role: 'alert', hidden: '' });
     var status = h('p', { class: 'status', role: 'status', hidden: '' });
-    var s = { q: q, num: num, err: err, status: status };
+    var s = { q: q, num: num, err: err, status: status, help: help, helpYes: help && help.firstChild.nodeValue };
     var body, actions = null;
 
     if (q.type === 'choice') {
@@ -852,6 +861,7 @@ button{font:inherit;color:inherit}
       var q = s.q, idx = q ? list.indexOf(q) : -1;
       if (idx < 0) return;
       s.num.textContent = String(idx + 1);
+      if (q.helpNo) s.help.firstChild.nodeValue = answers.facilitator_intent === 'No' ? q.helpNo : s.helpYes;
       if (s.btn) {
         var last = idx === list.length - 1;
         s.btn.textContent = '';
@@ -1689,7 +1699,7 @@ button{font:inherit;color:inherit}
     function booked(t, d, how) {
       shown = { t: t, d: d, how: how };
       sky.to(t);
-      if (!how && window.fbq) fbq('track', 'Schedule', { content_name: COACHES ? 'Coach Application Call' : 'Facilitator Application Call' });
+      if (!how && window.fbq) fbq('track', 'Schedule', { content_name: p.facilitator_intent === 'No' ? 'Discovery Call' : COACHES ? 'Coach Application Call' : 'Facilitator Application Call' });
       var mins = (d && +d.minutes) || CALL_MIN, end = t + mins * 60000;
       var zoom = d && typeof d.meetingUrl === 'string' && /^https:\/\/([a-z0-9-]+\.)*zoom\.us\//i.test(d.meetingUrl) ? d.meetingUrl : '';
       var host = d && d.host && typeof d.host.name === 'string' && d.host.name ? d.host : null;
@@ -1787,8 +1797,13 @@ button{font:inherit;color:inherit}
       },
       not_facilitator: {
         title: 'Thank you, ' + name + '.',
-        body: 'This application is for people training to hold sessions for others. For your own practice, the best place to begin is Breathe The World, our free live session every Sunday.',
-        cta: 'See the free sessions', href: CONFIG.freeSessionsUrl
+        body: 'Our training is for people who want to hold sessions for others. If breathwork draws you for another reason, we’d still love to talk.',
+        cta: 'No, see the free sessions', href: CONFIG.freeSessionsUrl, offerCall: true
+      },
+      discovery: { // "Yes" to the offer above; the answers are sent already
+        title: 'Choose your call time',
+        body: 'Free Zoom call with an Alchemy of Breath graduate.',
+        href: calendarLink(p)
       },
       not_ready_to_invest: {
         title: 'Thank you for your honesty, ' + name + '.',
@@ -1796,7 +1811,7 @@ button{font:inherit;color:inherit}
         cta: 'See the free sessions', href: CONFIG.freeSessionsUrl
       }
     }[o];
-    var inline = o === 'booking' && !!slotsP;
+    var inline = (o === 'booking' || o === 'discovery') && !!slotsP;
     if (inline) {
       copy.title = 'Choose your call time';
       copy.body = 'Free Zoom call with an Alchemy of Breath graduate.';
@@ -1805,7 +1820,7 @@ button{font:inherit;color:inherit}
     var box = document.getElementById('endInner');
     box.textContent = '';
     box.classList.remove('has-video');
-    box.appendChild(h('p', { class: 'eyebrow', text: o === 'booking' ? 'Application received · Step 2 of 2' : 'Application received' }));
+    box.appendChild(h('p', { class: 'eyebrow', text: o === 'booking' ? 'Application received · Step 2 of 2' : o === 'discovery' ? 'Your free discovery call' : 'Application received' }));
     box.appendChild(h('h1', { class: 'display', tabindex: '-1', text: copy.title }));
     box.appendChild(h('p', { class: 'lede', text: copy.body }));
     if (inline) {
@@ -1813,7 +1828,20 @@ button{font:inherit;color:inherit}
       renderPicker(box, p, slotsP, copy.href);
       return;
     }
-    box.appendChild(h('div', { class: 'actions' }, [
+    if (copy.offerCall) box.appendChild(h('div', { class: 'offer', role: 'group', 'aria-labelledby': 'offerTitle' }, [
+      h('h2', { class: 'offer-title', id: 'offerTitle', text: 'Would you like a free discovery call?' }),
+      h('p', { text: CALL_MIN + ' minutes on Zoom with an Alchemy of Breath graduate. Ask anything about breathwork and where to begin.' }),
+      h('div', { class: 'actions' }, [
+        h('button', { type: 'button', class: 'btn', onclick: function () {
+          if (isDemo() || !CONFIG.inlineBooking) { goTop(calendarLink(p)); return; }
+          renderEnd('discovery', p, loadSlots());
+          screens.end.el.scrollTop = 0;
+          screens.end.focus.focus({ preventScroll: true });
+        } }, ['Yes, choose a time', svg(ARROW)]),
+        h('a', { class: 'btn btn-quiet', href: copy.href, target: '_top' }, [copy.cta])
+      ])
+    ]));
+    else box.appendChild(h('div', { class: 'actions' }, [
       h('a', { class: 'btn' + (copy.quiet ? ' btn-quiet' : ''), href: copy.href, target: '_top' }, [copy.cta, svg(ARROW)])
     ]));
     screens.end.focus = box.querySelector('h1');
