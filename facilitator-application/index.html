@@ -389,13 +389,13 @@ button{font:inherit;color:inherit}
   ].concat(QUESTIONS.filter(function (q) { return q.contact; }));
 
   /* ================= BRANCHING ================= */
-  // Q1 "No"  → skip to name + email, then a free-sessions ending (no phone, no calendar).
+  // Q1 "No"  → skip to name, email + phone, then a free-sessions ending (no calendar).
   // Q8 "not in a position to invest" → skip the amount question, collect contact details, skip the calendar.
   // Final "No" → saved in GHL, no calendar.  Final "Yes" → calendar.
   // Coach version: only Q1 branches; everyone else goes to the calendar.
   function isVisible(q) {
     if (answers.facilitator_intent === 'No')
-      return ['facilitator_intent', 'first_name', 'last_name', 'email'].indexOf(q.id) > -1;
+      return ['facilitator_intent', 'first_name', 'last_name', 'email', 'phone'].indexOf(q.id) > -1;
     if (answers.investment_readiness === NOT_READY &&
         ['investment_amount', 'call_commitment'].indexOf(q.id) > -1) return false;
     return true;
