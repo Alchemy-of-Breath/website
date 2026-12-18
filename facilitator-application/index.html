@@ -254,6 +254,29 @@ button{font:inherit;color:inherit}
 .when-part>span{flex:none;color:var(--p-icon)}
 .when.p-night,.night-check{background:var(--p-bg) var(--stars) right 16px top 12px no-repeat;border-color:var(--p-line);color:var(--p-ink)}
 .when.p-night .when-day{color:rgba(244,239,230,.72)}
+.when-left{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:.875rem;line-height:1.25rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.when-left>span:first-child{color:var(--p-icon)}
+.when.p-night .when-left{color:rgba(244,239,230,.82)}
+/* The confirmation after booking: where, who, the email, and calendar buttons */
+.conf{max-width:580px;margin-top:16px;border:1px solid var(--gold-soft);border-radius:16px;background:var(--paper)}
+.conf-row{display:flex;align-items:flex-start;gap:12px;padding:16px 24px}
+.conf-row+.conf-row{border-top:1px solid var(--gold-soft)}
+.conf-ico{flex:none;display:inline-flex;margin-top:3px;color:var(--gold-text)}
+.conf-body{min-width:0;flex:1}
+.conf-v{color:var(--ink);line-height:1.5rem;overflow-wrap:anywhere}
+.conf-join{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}
+.zoom-url{margin-top:8px;font-size:.875rem;line-height:1.25rem;color:var(--slate);overflow-wrap:anywhere}
+.copy-btn{display:inline-flex;align-items:center;gap:6px;font-size:.875rem}
+.addcal{max-width:580px;margin-top:24px}
+.cal-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.cal-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--gold);border-radius:999px;background:var(--paper);
+  color:var(--ink);font-size:.875rem;font-weight:500;text-decoration:none;transition:background-color .25s,border-color .25s,transform .25s cubic-bezier(.22,1,.36,1)}
+.cal-btn:hover{background:var(--gold-wash);border-color:var(--gold-deep)}
+.cal-btn:active{transform:scale(.98)}
+.cal-btn>span:first-child{color:var(--gold-text)}
+.conf-note{margin-top:24px;max-width:56ch;color:var(--ink-soft);text-wrap:pretty}
+.conf-note+.conf-note{margin-top:8px;font-size:.875rem;line-height:1.25rem;color:var(--slate)}
+@media(max-width:560px){.conf-row{padding:16px}}
 @keyframes whenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .clock{flex:none;display:inline-flex}
 .c-face{fill:var(--paper);stroke:var(--p-line);stroke-width:1.5}
@@ -959,6 +982,13 @@ button{font:inherit;color:inherit}
   var MOON = 'M13.2 9.9A5.6 5.6 0 1 1 6.1 2.8a4.4 4.4 0 0 0 7.1 7.1z';
   var SUN = 'M8 5.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zM8 1.2v1.4M8 13.4v1.4M1.2 8h1.4M13.4 8h1.4M3.2 3.2l1 1M11.8 11.8l1 1M3.2 12.8l1-1M11.8 4.2l1-1';
   var HORIZON = 'M1.5 12h13M4 14.6h8M4.6 12a3.4 3.4 0 0 1 6.8 0M8 7.4V5.6M11.3 8.7l1.2-1.2M4.7 8.7 3.5 7.5'; // sun on the horizon
+  var TIMER = 'M8 14.4a5.4 5.4 0 1 0 0-10.8 5.4 5.4 0 0 0 0 10.8zM8 6.4V9l1.6 1.2M6.4 1.6h3.2';
+  var VIDEO = 'M1.8 4.4h8.6v7.2H1.8zM10.4 7l3.8-2.2v6.4L10.4 9';
+  var USER = 'M8 8.2a2.9 2.9 0 1 0 0-5.8 2.9 2.9 0 0 0 0 5.8zM2.6 14a5.4 5.4 0 0 1 10.8 0';
+  var MAIL = 'M1.8 3.6h12.4v8.8H1.8zM2 4l6 4.6L14 4';
+  var CAL = 'M2.2 3.4h11.6v10.4H2.2zM2.2 6.6h11.6M5.2 1.8v3M10.8 1.8v3';
+  var COPY = 'M5.4 5.4h8v8h-8zM10.6 5.4V2.6h-8v8h2.8';
+  var CALL_MIN = 45;
   var PERIOD_ICON = { morning: HORIZON, afternoon: SUN, evening: HORIZON, night: MOON };
   var PERIOD_NAME = { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', night: 'Night' };
   var ZONES_FALLBACK = ['Pacific/Honolulu', 'America/Los_Angeles', 'America/Denver', 'America/Chicago', 'America/New_York',
@@ -1005,6 +1035,69 @@ button{font:inherit;color:inherit}
     el._text.appendChild(h('p', { class: 'when-day', text: F.long.format(t) }));
     el._text.appendChild(h('p', { class: 'when-time', text: F.t.format(t) }));
     el._text.appendChild(h('p', { class: 'when-part' }, [svg(PERIOD_ICON[per], 15), PERIOD_NAME[per] + ' · ' + zoneLabel()]));
+    el._text.appendChild(h('p', { class: 'when-left', 'data-t': String(+t), 'aria-live': 'off' }, [svg(TIMER, 14), h('span', { text: untilText(t) })]));
+    if (!ticking) ticking = setInterval(tickLeft, 15000);
+  }
+
+  // "Starts in 2 days, 5 hours and 30 minutes", kept up to date wherever it shows.
+  function untilText(t) {
+    var ms = t - Date.now();
+    if (ms <= 0) return ms > -CALL_MIN * 60000 ? 'Happening now' : 'This call has ended';
+    var m = Math.ceil(ms / 60000), d = Math.floor(m / 1440), hr = Math.floor(m % 1440 / 60), mi = m % 60, parts = [];
+    if (d) parts.push(d + (d === 1 ? ' day' : ' days'));
+    if (hr) parts.push(hr + (hr === 1 ? ' hour' : ' hours'));
+    if (mi) parts.push(mi + (mi === 1 ? ' minute' : ' minutes'));
+    return 'Starts in ' + (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0]);
+  }
+  var ticking = null;
+  function tickLeft() {
+    var els = document.querySelectorAll('.when-left[data-t]');
+    Array.prototype.forEach.call(els, function (el) {
+      var txt = untilText(+el.getAttribute('data-t')), span = el.lastChild;
+      if (span.textContent !== txt) span.textContent = txt;
+    });
+    if (!els.length) { clearInterval(ticking); ticking = null; }
+  }
+
+  // Add-to-calendar links for the booked call: Google, Outlook.com and an .ics file for everything else.
+  function calendarLinks(t, end, zoom) {
+    var title = 'Free Facilitator Training call · Alchemy of Breath';
+    var place = zoom || 'Zoom (link in your confirmation email)';
+    var body = 'Your free call with an Alchemy of Breath graduate.\n\n' +
+      (zoom ? 'Join on Zoom: ' + zoom : 'Your Zoom link is in your confirmation email.') +
+      '\n\nNothing to prepare. Find a quiet spot and bring your questions.';
+    var stamp = function (x) { return new Date(x).toISOString().replace(/[-:]|\.\d{3}/g, ''); };
+    var qs = function (o) { return Object.keys(o).map(function (k) { return k + '=' + encodeURIComponent(o[k]); }).join('&'); };
+    var esc = function (x) { return String(x).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); };
+    var fold = function (line) { var out = []; while (line.length > 60) { out.push(line.slice(0, 60)); line = ' ' + line.slice(60); } out.push(line); return out.join('\r\n'); };
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Alchemy of Breath//Facilitator call//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VEVENT', 'UID:call-' + t + '-' + Math.random().toString(36).slice(2, 10) + '@alchemyofbreath.com', 'DTSTAMP:' + stamp(Date.now()),
+      'DTSTART:' + stamp(t), 'DTEND:' + stamp(end), 'SUMMARY:' + esc(title), 'DESCRIPTION:' + esc(body), 'LOCATION:' + esc(place)]
+      .concat(zoom ? ['URL:' + zoom] : [])
+      .concat(['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(title), 'TRIGGER:-PT15M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'])
+      .map(fold).join('\r\n') + '\r\n';
+    var icsHref = '';
+    try { icsHref = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })); }
+    catch (e) { icsHref = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); }
+    return {
+      google: 'https://calendar.google.com/calendar/render?' + qs({ action: 'TEMPLATE', text: title, dates: stamp(t) + '/' + stamp(end), details: body, location: place }),
+      outlook: 'https://outlook.live.com/calendar/0/deeplink/compose?' + qs({ path: '/calendar/action/compose', rru: 'addevent', subject: title,
+        startdt: new Date(t).toISOString(), enddt: new Date(end).toISOString(), body: body, location: place }),
+      ics: icsHref, icsText: ics
+    };
+  }
+  function copyBtn(text) {
+    var label = h('span', { 'aria-live': 'polite', text: 'Copy link' });
+    function done() { label.textContent = 'Copied'; setTimeout(function () { label.textContent = 'Copy link'; }, 2000); }
+    function fallback() {
+      var ta = h('textarea', { 'aria-hidden': 'true', style: 'position:fixed;opacity:0;top:0;left:0' });
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+      ta.remove();
+    }
+    return h('button', { type: 'button', class: 'linkish copy-btn', onclick: function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    } }, [svg(COPY, 14), label]);
   }
 
   // Step 2: the best daytime times for the visitor first, then each day's times by morning, afternoon and
@@ -1110,18 +1203,16 @@ button{font:inherit;color:inherit}
         if (groups[per.id]) times.appendChild(h('div', { class: 'tgroup p-' + per.id }, [h('p', { class: 'tlabel' }, [svg(PERIOD_ICON[per.id], 15), per.label]), h('div', { class: 'times' }, groups[per.id].map(timeBtn))]));
       });
       if (!night.length) return;
-      var dayless = night.length === list.length;
-      if (dayless) {
+      // Night times stay hidden until asked for, even on a day that has nothing else.
+      if (night.length === list.length) {
         var other = st.order.some(hasDaytime);
         times.appendChild(h('p', { class: 'day-note', text: 'Every open time on this day falls at night for you.' + (other ? ' Another day may suit you better.' : '') }));
       }
-      var open = dayless || st.showNight || night.indexOf(st.start) > -1;
-      if (!dayless) {
-        times.appendChild(h('button', { type: 'button', class: 'linkish night-toggle', 'aria-expanded': String(open), onclick: function () {
-          st.showNight = !open; drawTimes(); sync();
-          var tg = times.querySelector('.night-toggle'); if (tg) tg.focus();
-        } }, [svg(MOON, 13), open ? 'Hide night-time hours' : 'Show night-time hours (' + night.length + ')']));
-      }
+      var open = st.showNight || night.indexOf(st.start) > -1;
+      times.appendChild(h('button', { type: 'button', class: 'linkish night-toggle', 'aria-expanded': String(open), onclick: function () {
+        st.showNight = !open; drawTimes(); sync();
+        var tg = times.querySelector('.night-toggle'); if (tg) tg.focus();
+      } }, [svg(MOON, 13), open ? 'Hide night-time hours' : 'Show night-time hours (' + night.length + ')']));
       if (open) times.appendChild(h('div', { class: 'tgroup p-night' }, [h('p', { class: 'tlabel' }, [svg(MOON, 15), 'Night']), h('div', { class: 'times' }, night.map(timeBtn))]));
     }
     function sync() {
@@ -1209,7 +1300,7 @@ button{font:inherit;color:inherit}
     }
     function changeZone(z) {
       setZone(z);
-      st.day = null; st.nightOk = null;
+      st.day = null; st.nightOk = null; st.showNight = false;
       showActions(); group(); drawAll();
     }
 
@@ -1252,7 +1343,7 @@ button{font:inherit;color:inherit}
         })
       }).then(function (d) {
         st.busy = false;
-        if (d.ok) return booked(Date.parse(d.start) || t);
+        if (d.ok) return booked(Date.parse(d.start) || t, d);
         if (d.code === 'slot_taken') {
           st.gone[t] = true; st.start = null; st.taken++;
           if (st.taken >= 2) useBookingPage('Book on our booking page instead');
@@ -1266,14 +1357,40 @@ button{font:inherit;color:inherit}
       });
     }
 
-    function booked(t) {
+    function booked(t, d) {
       if (window.fbq) fbq('track', 'Schedule', { content_name: COACHES ? 'Coach Application Call' : 'Facilitator Application Call' });
+      var mins = (d && +d.minutes) || CALL_MIN, end = t + mins * 60000;
+      var zoom = d && typeof d.meetingUrl === 'string' && /^https:\/\/([a-z0-9-]+\.)*zoom\.us\//i.test(d.meetingUrl) ? d.meetingUrl : '';
+      var cal = calendarLinks(t, end, zoom);
+      function row(icon, kids) { return h('div', { class: 'conf-row' }, [h('span', { class: 'conf-ico' }, [svg(icon, 18)]), h('div', { class: 'conf-body' }, kids)]); }
       box.textContent = '';
       box.appendChild(h('p', { class: 'eyebrow', text: 'Call booked' }));
       box.appendChild(h('h1', { class: 'display', tabindex: '-1', text: 'You’re booked, ' + p.first_name + '.' }));
       var card = h('div', { class: 'when' }); fillWhen(card, t); box.appendChild(card);
-      box.appendChild(h('p', { class: 'lede', text: 'A confirmation with your Zoom link is on its way to ' + p.email + '.' }));
-      box.appendChild(h('p', { class: 'lede', text: 'Nothing to prepare. Find a quiet spot and bring your questions.' }));
+      box.appendChild(h('div', { class: 'conf' }, [
+        row(VIDEO, zoom ? [
+          h('p', { class: 'conf-v', text: mins + ' minutes on Zoom' }),
+          h('div', { class: 'conf-join' }, [
+            h('a', { class: 'btn', href: zoom, target: '_blank', rel: 'noopener' }, ['Join the Zoom call', svg(ARROW, 14)]),
+            copyBtn(zoom)]),
+          h('p', { class: 'zoom-url', text: zoom.replace(/^https:\/\//, '') })
+        ] : [
+          h('p', { class: 'conf-v', text: mins + ' minutes on Zoom' }),
+          h('p', { class: 'zoom-url', text: 'Your Zoom link is in your confirmation email.' })
+        ]),
+        row(USER, [h('p', { class: 'conf-v', text: 'With an Alchemy of Breath graduate' })]),
+        row(MAIL, [h('p', { class: 'conf-v', text: 'Confirmation sent to ' + p.email })])
+      ]));
+      box.appendChild(h('div', { class: 'addcal' }, [
+        h('p', { class: 'pick-label', id: 'addCalLabel', text: 'Add it to your calendar' }),
+        h('div', { class: 'cal-btns', role: 'group', 'aria-labelledby': 'addCalLabel' }, [
+          h('a', { class: 'cal-btn', href: cal.google, target: '_blank', rel: 'noopener' }, [svg(CAL, 15), 'Google Calendar']),
+          h('a', { class: 'cal-btn', href: cal.outlook, target: '_blank', rel: 'noopener' }, [svg(CAL, 15), 'Outlook']),
+          h('a', { class: 'cal-btn', href: cal.ics, download: 'alchemy-of-breath-call.ics' }, [svg(CAL, 15), 'Apple / other (.ics)'])
+        ])
+      ]));
+      box.appendChild(h('p', { class: 'conf-note', text: 'Nothing to prepare. Find a quiet spot and bring your questions.' }));
+      box.appendChild(h('p', { class: 'conf-note', text: 'Need another time? Use the reschedule link in your confirmation email.' }));
       var title = box.querySelector('h1');
       screens.end.focus = title;
       screens.end.el.scrollTop = 0;

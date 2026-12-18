@@ -4,6 +4,8 @@
 // Needs one Cloudflare Pages secret: GHL_API_TOKEN, a Private Integration token of the Alchemy of
 // Breath sub-account (GHL: Settings → Private Integrations) with the scopes
 //   calendars.readonly · calendars/events.write · contacts.write
+// and, optionally, calendars/events.readonly: if GHL adds the Zoom link a moment after the booking
+// rather than in its reply, that scope lets /api/call/book read it back so the page can show it.
 // Without it both endpoints answer 503 not_configured and the page sends people to the
 // speak-with-a-graduate booking page instead, as before.
 //
@@ -78,6 +80,20 @@ export async function upsertContact(env, c) {
   const id = res.data && res.data.contact && res.data.contact.id;
   if (!res.ok || !id) { logError('call.contact.ghl', { status: res.status, type: 'ghl_error' }); return null; }
   return id;
+}
+
+/* The appointment's Zoom join link: GHL keeps it in `address`. Anything else is ignored. */
+export const zoomUrl = a => (typeof a === 'string' && /^https:\/\/([a-z0-9-]+\.)*zoom\.us\/[^\s"'<>]+$/i.test(a) ? a : '');
+
+/* Read the Zoom link of a just-booked appointment, for when GHL's booking reply didn't carry it yet. */
+export async function meetingUrlOf(env, appointmentId) {
+  if (!appointmentId) return '';
+  await new Promise(r => setTimeout(r, 1500));
+  const res = await ghl(env, 'GET', `/calendars/events/appointments/${encodeURIComponent(appointmentId)}`);
+  const appt = res.data && (res.data.appointment || res.data.event || res.data);
+  const url = res.ok && appt ? zoomUrl(appt.address) : '';
+  if (!url) logError('call.zoom.ghl', { status: res.status, type: res.ok ? 'no_link' : 'ghl_error' });
+  return url;
 }
 
 /* Book the call. No host is named, so the round robin assigns one and its Zoom link is used. */

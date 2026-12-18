@@ -2,7 +2,7 @@
 // Body: { first_name, last_name, email, phone, start (ISO), timezone, source, website (honeypot, empty) }
 // Creates/updates the GHL contact, then the appointment on the round-robin calendar (GHL assigns the
 // host, makes the Zoom link and sends its usual confirmation). Answers:
-//   200 { ok, start, end }           booked
+//   200 { ok, start, end, minutes, meetingUrl }   booked (meetingUrl '' if GHL hasn't made it yet)
 //   409 { code: 'slot_taken' }       the time is no longer free: the page reloads the times
 //   422 { fields }                   details to fix
 //   502/503 { code }                 GHL unreachable or not set up: the page falls back to the booking page
@@ -10,7 +10,9 @@ import {
   json, preflight, guardPost, readBody, clientIp, ipHash, rateLimited, str, validEmail, nameError,
   normalizePhone, phoneError,
 } from '../../../booking-lib/core.js';
-import { callsEnabled, freeSlots, upsertContact, createAppointment, CALL_MINUTES } from '../../../booking-lib/ghl-calls.js';
+import {
+  callsEnabled, freeSlots, upsertContact, createAppointment, zoomUrl, meetingUrlOf, CALL_MINUTES,
+} from '../../../booking-lib/ghl-calls.js';
 
 export const onRequestOptions = ({ request, env }) => preflight(request, env);
 
@@ -57,7 +59,11 @@ export async function onRequestPost({ request, env }) {
 
   const res = await createAppointment(env, { contactId, start, name: `${first} ${last}`.trim() });
   if (res.ok && res.data && res.data.id) {
-    return send({ ok: true, start: new Date(start).toISOString(), end: new Date(start + CALL_MINUTES * 60000).toISOString() });
+    const meetingUrl = zoomUrl(res.data.address) || await meetingUrlOf(env, res.data.id);
+    return send({
+      ok: true, start: new Date(start).toISOString(), end: new Date(start + CALL_MINUTES * 60000).toISOString(),
+      minutes: CALL_MINUTES, meetingUrl,
+    });
   }
   // GHL refuses a time it no longer has free with a 4xx; anything else is an outage or a setup problem.
   if ([400, 409, 422].includes(res.status)) return send({ ok: false, code: 'slot_taken', error: 'That time has just been taken. Please choose another.' }, 409);
