@@ -856,10 +856,10 @@ main p em,main li em{color:var(--gold-text)}
     </div>
   </div>
 
-  <!-- COMING UP: dates from /calendar-2026/, /breathcamps/ and /breathwork-training/
-       on main, 27 Sep 2026. Add a card with data-start/data-end and it appears;
-       it removes itself the day after its end date. A card without dates (the
-       BreathCamp 2027 waitlist) is left alone and stays first in the row. -->
+  <!-- COMING UP: dates from /calendar-2027/ and /facilitator-training/ on main,
+       19 Dec 2026. Add a card with data-start/data-end and it appears; it removes
+       itself the day after its end date. data-event marks in-person dates for the
+       Event structured data. -->
   <div class="up" id="dates">
     <div class="up-head reveal">
       <div>
@@ -877,42 +877,73 @@ main p em,main li em{color:var(--gold-text)}
     </div>
     <div class="up-rail reveal d1" id="upRail" tabindex="0" role="region" aria-labelledby="upTitle">
       <ul class="up-list">
-      <li class="up-card bc">
-        <img class="up-img" src="https://alchemyofbreath.com/wp-content/uploads/DSCF5832-300x200.jpg" srcset="https://alchemyofbreath.com/wp-content/uploads/DSCF5832-300x200.jpg 300w, https://alchemyofbreath.com/wp-content/uploads/DSCF5832-768x512.jpg 768w" sizes="(max-width:560px) 80vw, 304px" alt="BreathCamp graduates at ASHA holding their certificates" width="300" height="200" loading="lazy" decoding="async">
-        <span class="up-status soon">Waitlist open</span>
-        <div class="up-body">
-          <span class="up-tag">BreathCamp &middot; all welcome</span>
-          <h4>BreathCamp 2027</h4>
-          <p class="up-when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="11.5" rx="2"/><path d="M1.75 6.5h12.5M5 1.25v3M11 1.25v3"/></svg>Dates coming soon</p>
-          <p class="up-desc">Seven days of breathwork, healing, and community at ASHA in Tuscany. Join the waitlist to hear first when the 2027 dates open, with waitlist discounts.</p>
-          <a class="up-go pri" href="/breathcamps/#waitlist">Join the 2027 waitlist <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </li>
-      <li class="up-card" data-start="2026-11-19" data-end="2026-11-19">
+      <li class="up-card" data-start="2027-02-16" data-end="2027-02-16">
         <img class="up-img" src="https://alchemyofbreath.com/wp-content/uploads/discover-1.jpg" style="object-position:50% 8%" alt="A student breathing with eyes closed" width="468" height="468" loading="lazy" decoding="async">
         <span class="up-status" hidden></span>
         <div class="up-body">
           <span class="up-tag">Training &middot; online</span>
           <h4>Online Facilitator Training</h4>
-          <p class="up-when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="11.5" rx="2"/><path d="M1.75 6.5h12.5M5 1.25v3M11 1.25v3"/></svg>Next cohort Nov 19, 2026</p>
-          <p class="up-desc">The triple accredited 8-month certification, with weekly live calls. Walk it from home, at your own pace.</p>
-          <p class="up-price"><b>$7,200</b>Payment plans available</p>
-          <a class="up-go pri" href="/breathwork-training/">See the training <span aria-hidden="true">&rarr;</span></a>
+          <p class="up-when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="11.5" rx="2"/><path d="M1.75 6.5h12.5M5 1.25v3M11 1.25v3"/></svg>Next cohort Feb 16, 2027</p>
+          <p class="up-desc">The triple accredited 8-month certification, with weekly live calls. It works on you first, long before you hold space for anyone else.</p>
+          <p class="up-price" id="upFtPrice"><b>$7,200</b>Payment plans available</p>
+          <a class="up-go pri" href="/facilitator-training/">See the training <span aria-hidden="true">&rarr;</span></a>
         </div>
       </li>
-      <li class="up-card" data-start="2026-05-01" data-end="2026-11-01" data-now="Open now">
-        <img class="up-img" src="https://alchemyofbreath.com/wp-content/uploads/5F8A1159-1-300x230.jpg" alt="Community gathered around the table at ASHA" width="300" height="230" loading="lazy" decoding="async">
+      <li class="up-card" data-start="2027-06-06" data-end="2027-06-12" data-event="1">
+        <img class="up-img" src="https://alchemyofbreath.com/wp-content/uploads/Rectangle-54-2-768x512.jpg" alt="Breathwork circle at BreathCamp" width="768" height="512" loading="lazy" decoding="async">
         <span class="up-status" hidden></span>
         <div class="up-body">
-          <span class="up-tag">Community &middot; at ASHA</span>
-          <h4>ARC &middot; Alchemy Residential Club</h4>
-          <p class="up-when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="11.5" rx="2"/><path d="M1.75 6.5h12.5M5 1.25v3M11 1.25v3"/></svg>Until Nov 1, 2026</p>
-          <p class="up-desc">Co-live, work, and play with kindred visionaries on ancient Tuscan land.</p>
-          <a class="up-go" href="https://www.asha.global/arc">Explore ARC <span aria-hidden="true">&nearr;</span></a>
+          <span class="up-tag">BreathCamp &middot; all welcome</span>
+          <h4>BreathCamp 1</h4>
+          <p class="up-when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="11.5" rx="2"/><path d="M1.75 6.5h12.5M5 1.25v3M11 1.25v3"/></svg>Jun 6 &ndash; 12, 2027</p>
+          <p class="up-desc">Seven days of breathwork, healing, and community on ancient Etruscan land. No experience needed.</p>
+          <a class="up-go pri" href="https://asha.secure.retreat.guru/program/breathcamp-6-oct-3-oct-9-2027-new-members/?form=1&amp;lang=en">Book your place <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </li>
+      <li class="up-card" data-start="2027-06-20" data-end="2027-07-10" data-event="1">
+        <img class="up-img" src="https://alchemyofbreath.com/wp-content/uploads/people-image.png" alt="Facilitator training circle at ASHA" width="768" height="512" loading="lazy" decoding="async">
+        <span class="up-status" hidden></span>
+        <div class="up-body">
+          <span class="up-tag">Training &middot; at ASHA</span>
+          <h4>Residential Facilitator Training</h4>
+          <p class="up-when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="11.5" rx="2"/><path d="M1.75 6.5h12.5M5 1.25v3M11 1.25v3"/></svg>Begins Jun 20, 2027</p>
+          <p class="up-desc">The four-month land and online residential: train in person at ASHA, then complete your certification online.</p>
+          <a class="up-go" href="/live-residential-breathwork-facilitator-training/">Booking opens soon <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </li>
+      <li class="up-card" data-start="2027-07-11" data-end="2027-07-17" data-event="1">
+        <img class="up-img" src="https://alchemyofbreath.com/wp-content/uploads/asha-breathcamp-gallery-17.jpg" alt="BreathCamp gathering at ASHA" width="768" height="512" loading="lazy" decoding="async">
+        <span class="up-status" hidden></span>
+        <div class="up-body">
+          <span class="up-tag">BreathCamp &middot; all welcome</span>
+          <h4>BreathCamp 2</h4>
+          <p class="up-when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="11.5" rx="2"/><path d="M1.75 6.5h12.5M5 1.25v3M11 1.25v3"/></svg>Jul 11 &ndash; 17, 2027</p>
+          <p class="up-desc">Daily breathwork, plant-based meals, rites of passage, and the people you didn&rsquo;t know you were looking for.</p>
+          <a class="up-go pri" href="https://asha.secure.retreat.guru/program/breathcamp-1-jul-11-jul-17-2027-new-members/?form=1&amp;lang=en">Book your place <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </li>
+      <li class="up-card" data-start="2027-09-12" data-end="2027-10-02" data-event="1">
+        <img class="up-img" src="https://alchemyofbreath.com/wp-content/uploads/Rectangle-58-1-768x512.jpg" alt="A facilitator guiding a breathwork session at ASHA" width="768" height="512" loading="lazy" decoding="async">
+        <span class="up-status" hidden></span>
+        <div class="up-body">
+          <span class="up-tag">Training &middot; at ASHA</span>
+          <h4>Residential Facilitator Training</h4>
+          <p class="up-when"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="11.5" rx="2"/><path d="M1.75 6.5h12.5M5 1.25v3M11 1.25v3"/></svg>Begins Sep 12, 2027</p>
+          <p class="up-desc">The second residential of the year, as summer turns to fall. Train in person at ASHA, then complete your certification online.</p>
+          <a class="up-go" href="/live-residential-breathwork-facilitator-training/">Booking opens soon <span aria-hidden="true">&rarr;</span></a>
         </div>
       </li>
       </ul>
     </div>
+    <script>
+    /* Online Facilitator Training card: the same tuition tiers as /facilitator-training/
+       (each ends 11:59 PM UK time, midnight UTC in winter). After Feb 2 it shows $7,200. */
+    (function(){
+      var el=document.getElementById('upFtPrice'); if(!el) return;
+      var T=[['5,900','Super Early Bird until Dec 29','2026-12-30T00:00:00Z'],['6,400','Early Bird until Jan 10','2027-01-11T00:00:00Z'],['6,800','Last Minute until Feb 2','2027-02-03T00:00:00Z']];
+      for(var i=0,n=Date.now();i<T.length;i++){ if(n<Date.parse(T[i][2])){ el.innerHTML='<b>$'+T[i][0]+'</b>'+T[i][1]; return; } }
+    })();
+    </script>
     <div class="up-progress" aria-hidden="true"><span id="upBar"></span></div>
     <p class="up-empty" hidden>New dates are on their way. Until then, the door is open every Sunday: <a href="/free-breathwork-sessions/">breathe with us for free</a>.</p>
   </div>
