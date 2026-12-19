@@ -192,6 +192,8 @@ html:not(.js) .js-only{display:none}
 .hero .tag{display:flex;align-items:center;gap:14px;color:var(--sun);font-weight:500;font-size:15px;letter-spacing:.14em;margin-bottom:22px}
 .hero .tag .ic{width:40px;height:40px;margin:-8px 0}
 .hero .tag span{margin:0 -4px}
+.hero .tag b{font-weight:600}
+.hero .tag i{font-style:normal;font-weight:400}
 .hero h1,.gift h2,.enroll h2,.say{color:#FFFEF9}
 .hero .sub{font:italic 500 clamp(27px,2.2vw,34px)/1.2 var(--serif);letter-spacing:-.01em;color:var(--sun);margin-top:22px}
 .hero .lead{max-width:25em;margin-top:12px;text-wrap:balance}
@@ -752,6 +754,45 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   .signs li{padding:0 0 0 1.2em}
   .same{font-size:15px}
 }
+
+/* ===== the complimentary ARM app (lead strategy PDF, December 19) ===== */
+.appgift{background:var(--tint);padding:104px 0}
+.appgift .two{align-items:center}
+.appgift h2 + p{margin-top:24px}
+.appgift .strong{margin-top:14px;font:500 clamp(22px,1.9vw,26px)/1.3 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.appgift .card{background:var(--paper);border-radius:12px;padding:40px 44px 36px}
+.appgift .how{font-weight:600;color:var(--ink)}
+.appgift .dots{list-style:none;display:grid;gap:10px;margin:16px 0 22px}
+.appgift .dots li{position:relative;padding-left:20px;line-height:1.5}
+.appgift .dots li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--moss)}
+.appgift .whole{font:italic 500 clamp(22px,1.9vw,26px)/1.3 var(--serif);color:var(--moss)}
+.appgift .act{margin-top:26px}
+.appgift .btn{cursor:pointer}
+.appgift .note{margin-top:14px;font-size:15.5px;line-height:1.5}
+.appgift.again{padding:92px 0;text-align:center}
+.appgift.again h2{max-width:16em;margin:0 auto}
+.appgift.again h2 + p{max-width:33em;margin:22px auto 0}
+.appgift.again .act{display:flex;justify-content:center}
+/* the sign-up window: name and email, then the seven optional questions */
+.quiz[data-state] > form,.quiz[data-state] > .done{display:none}
+.quiz[data-state=join] > #appJoin,.quiz[data-state=sent] > #appDone,.quiz[data-state=seven] > #appSeven,.quiz[data-state=end] > #sevenDone{display:block}
+.quiz h2 em{color:var(--sun)}
+.quiz .q-nav.one{justify-content:flex-start}
+.quiz .open{margin-top:24px}
+.quiz .open .btn{text-decoration:none}
+.quiz .then{margin-top:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,.35)}
+.quiz .then b{display:block;font:500 clamp(26px,2.4vw,32px)/1.15 var(--serif);letter-spacing:-.015em;color:#fff;margin-bottom:8px}
+@media(max-width:1020px){
+  .appgift{padding:80px 0}
+  .appgift .two{row-gap:36px}
+}
+@media(max-width:700px){
+  .appgift,.appgift.again{padding:64px 0}
+  .appgift .card{padding:28px 24px 26px}
+  .appgift .btn{width:100%}
+  .quiz h2{font-size:36px}
+  .quiz .q-nav.one .btn,.quiz .open .btn{width:100%}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ARM?", "acceptedAnswer": {"@type": "Answer", "text": "An experiential method that combines nervous system science, breathing practices, somatic awareness and emotional release."}}, {"@type": "Question", "name": "Do I need to understand science or have experience?", "acceptedAnswer": {"@type": "Answer", "text": "No. Amy makes the science accessible and engaging for beginners and experienced practitioners alike."}}, {"@type": "Question", "name": "How is the program delivered?", "acceptedAnswer": {"@type": "Answer", "text": "In four live, interactive online Sunday classes of 1.5 hours each. They combine education, guided practices and reflection."}}, {"@type": "Question", "name": "When are the classes, and how much time do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Sundays January 31, February 7, 14 and 21, 2027. Join the group at 10:45 am UK (5:45 am New York), or the group at 1:15 pm New York (6:15 pm UK). Each class is 90 minutes, and you take home a short breath practice for the days between."}}, {"@type": "Question", "name": "What if I can’t attend a class?", "acceptedAnswer": {"@type": "Answer", "text": "No worries. The recording is posted within 24 hours of each class."}}, {"@type": "Question", "name": "What type of people take this course?", "acceptedAnswer": {"@type": "Answer", "text": "People from all walks of life, including those navigating transitions, parents, professionals, coaches, therapists and anyone curious about change."}}, {"@type": "Question", "name": "Can ARM help with stress or emotional overwhelm?", "acceptedAnswer": {"@type": "Answer", "text": "ARM teaches skills that may support awareness, regulation and resilience. Experiences vary."}}, {"@type": "Question", "name": "Will I learn about emotional release?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in every class. Each one gives you a daily breath practice that supports emotional release."}}, {"@type": "Question", "name": "What if a practice feels like too much?", "acceptedAnswer": {"@type": "Answer", "text": "You go at your own pace. The choice is always yours, and nothing is forced. If you have a health condition, please read our medical disclaimer and contraindications before you join."}}, {"@type": "Question", "name": "What if I already practice breathwork or meditation?", "acceptedAnswer": {"@type": "Answer", "text": "ARM deepens your understanding of when, why and how to apply different tools."}}, {"@type": "Question", "name": "What is the ARM app?", "acceptedAnswer": {"@type": "Answer", "text": "A companion to track your practices, observe your patterns and become aware of your progress."}}, {"@type": "Question", "name": "What happens after I complete Part 1, The Foundation?", "acceptedAnswer": {"@type": "Answer", "text": "Your journey doesn’t have to end here. Depending on your personal and professional aspirations, you have two pathways to continue: The Inner Journey: deepen your personal transformation. Explore yourself more deeply, work with emotional patterns, expand your self-awareness and integrate the Alchemy Regulation Method into your everyday life. See The Inner Journey Breathwork Facilitator Training: turn your passion into purpose. Train to become a certified Alchemy of Breath Facilitator, develop the skills to safely and confidently guide others, and create meaningful work through breathwork. See the Facilitator Training Whether you want to transform your own life or support transformation in others, we’ll help you discover the next step that’s right for you. There is no obligation to continue. Part 1 is a standalone experience, providing practical tools you can continue to use throughout your life."}}, {"@type": "Question", "name": "Can I become a Certified Breath Coach?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with further training and certification requirements."}}, {"@type": "Question", "name": "Does ARM replace therapy or medical care?", "acceptedAnswer": {"@type": "Answer", "text": "No. ARM is educational. It can complement medical or mental health care, but it does not replace it."}}, {"@type": "Question", "name": "What are the refund terms?", "acceptedAnswer": {"@type": "Answer", "text": "Our refund policy for online courses applies. Please read the refund policy before you join."}}]}</script>
 </head>
@@ -776,7 +817,7 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
         data-tall="https://files.leadconnectorhq.com/file/6b24aa2696391cdf1969c9f5/hero-portrait.mp4" data-moving="https://files.leadconnectorhq.com/file/6b24aa066d7ec56cae62beb4/hero-moving.webp" data-mid="https://files.leadconnectorhq.com/file/6b24aa26fd32cd4cdb39ca64/hero-right-720.mp4" data-wide="https://files.leadconnectorhq.com/file/6b24aa1c08b5b4cd19126c4b/hero-right-1080.mp4"></video>
     </div>
     <div class="hero-t">
-      <p class="tag"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 35h38M11 40h26"/><path d="M14 35a10 10 0 0 1 20 0"/><path d="M24 9v9M10.6 14.8l5 6.6M37.4 14.8l-5 6.6M4.6 26.4l7.2 3M43.4 26.4l-7.2 3"/></svg> Alchemy Regulation Method <span aria-hidden="true">&middot;</span> Part 1</p>
+      <p class="tag"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 35h38M11 40h26"/><path d="M14 35a10 10 0 0 1 20 0"/><path d="M24 9v9M10.6 14.8l5 6.6M37.4 14.8l-5 6.6M4.6 26.4l7.2 3M43.4 26.4l-7.2 3"/></svg> <b>Alchemy Regulation Method</b> <span aria-hidden="true">&middot;</span> <i>Part 1</i></p>
       <h1>Change your wiring. <br>Change your <em>life.</em></h1>
       <p class="sub">A science&#8209;backed inner journey</p>
       <p class="lead">What if the way you&rsquo;ve learned to feel isn&rsquo;t the way you have to live?</p>
@@ -790,6 +831,15 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
         <p>Erin Jensen, on a session led by Anthony Abbagnano. <a href="https://www.usatoday.com/story/life/health-wellness/2024/11/01/hoda-kotb-today-show-wellness-weekend-miraval-austin/75892549007/" target="_blank" rel="noopener">Read the article</a></p>
       </figure>
     </div>
+  </section>
+
+  <section class="facts" aria-label="The course in short">
+    <ul>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M15.5 26h.01M24 26h.01M32.5 26h.01M15.5 33.5h.01M24 33.5h.01" stroke-width="3"/><circle cx="32.5" cy="33.5" r="3.4"/></svg><p><b>4 live classes</b>Online, from January 31</p></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17.5"/><path d="M24 13v11l7.4 5"/><path d="M24 6.5v2.6M24 38.9v2.6M6.5 24h2.6M38.9 24h2.6"/></svg><p><b>90 minutes each</b>6 hours in total</p></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4.5"/><path d="M20.5 18.6v10.8l9-5.4z"/></svg><p><b>Class recordings</b>Posted within 24 hours</p></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V23"/><path d="M24 28C24 19 18 13.500 7.500 13.500 7.500 23 13.500 28 24 28z"/><path d="M24 22.500C24 13 30 7 40.500 7 40.500 17 34.500 22.500 24 22.500z"/><path d="M14 42h20"/></svg><p><b>Beginner friendly</b>No experience needed</p></li>
+    </ul>
   </section>
 
   <section class="reach" aria-label="Our community">
@@ -824,13 +874,28 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
     </div>
   </section>
 
-  <section class="facts" aria-label="The course in short">
-    <ul>
-      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M15.5 26h.01M24 26h.01M32.5 26h.01M15.5 33.5h.01M24 33.5h.01" stroke-width="3"/><circle cx="32.5" cy="33.5" r="3.4"/></svg><p><b>4 live classes</b>Online, from January 31</p></li>
-      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17.5"/><path d="M24 13v11l7.4 5"/><path d="M24 6.5v2.6M24 38.9v2.6M6.5 24h2.6M38.9 24h2.6"/></svg><p><b>90 minutes each</b>6 hours in total</p></li>
-      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4.5"/><path d="M20.5 18.6v10.8l9-5.4z"/></svg><p><b>Class recordings</b>Posted within 24 hours</p></li>
-      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V23"/><path d="M24 28C24 19 18 13.500 7.500 13.500 7.500 23 13.500 28 24 28z"/><path d="M24 22.500C24 13 30 7 40.500 7 40.500 17 34.500 22.500 24 22.500z"/><path d="M14 42h20"/></svg><p><b>Beginner friendly</b>No experience needed</p></li>
-    </ul>
+  <section class="appgift" id="app-gift" aria-labelledby="appH">
+    <div class="wrap two">
+      <div class="side">
+        <p class="tag">Our complimentary gift</p>
+        <h2 id="appH">What if you could change how you feel <em>in minutes?</em></h2>
+        <p>Before we tell you what&rsquo;s possible, we&rsquo;d love you to experience it.</p>
+        <p class="strong">Receive Anthony&rsquo;s ARM app, our complimentary gift to you.</p>
+      </div>
+      <div class="card">
+        <p class="how">Discover how to:</p>
+        <ul class="dots">
+          <li>Recognize what your nervous system is telling you.</li>
+          <li>Reduce stress and emotional overwhelm.</li>
+          <li>Choose a breathing practice based on how you feel.</li>
+          <li>Shift your state in minutes.</li>
+          <li>Track your progress and discover your personal patterns.</li>
+        </ul>
+        <p class="whole">Begin to understand yourself in a whole new way.</p>
+        <p class="act"><button class="btn go js-only" type="button" data-ask>Get my complimentary ARM app</button></p>
+        <p class="note">No payment required. Your journey starts with a breath.</p>
+      </div>
+    </div>
   </section>
 
   <section class="first wrap" aria-label="A student&rsquo;s words">
@@ -1025,6 +1090,16 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
     </div>
   </section>
 
+  <section class="appgift again" aria-labelledby="appH2">
+    <div class="wrap">
+      <p class="tag">Our complimentary gift</p>
+      <h2 id="appH2">Receive Anthony&rsquo;s ARM app, <em>our gift to you</em></h2>
+      <p>Before we tell you what&rsquo;s possible, we&rsquo;d love you to experience it. Change your wiring. Change your life.</p>
+      <p class="act"><button class="btn go js-only" type="button" data-ask>Get my complimentary ARM app</button></p>
+      <p class="note">No payment required. Your journey starts with a breath.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer class="end" id="foot"><div class="wrap">
@@ -1058,11 +1133,32 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   <p class="small">Form not showing? <a href="https://link.alchemyofbreath.com/widget/form/a0IEDl11zV4fOWBukuiB" target="_blank" rel="noopener">Open it in a new tab</a>. <br>Read our <a href="https://alchemyofbreath.com/privacy-policy/">privacy policy</a>.</p>
 </dialog>
 
-<dialog class="ask" id="ask" aria-label="Seven questions and your ARM app">
+<dialog class="ask" id="ask" aria-label="Your complimentary ARM app">
   <button class="txt x" type="button" data-close>Close</button>
-  <div class="quiz" id="quiz" data-hook="" data-source="ARM Foundation page">
-    <form novalidate>
-      <div class="q-top"><p id="qCount">Question 1 of 7</p><button class="txt" type="button" data-skip>Skip to the app</button></div>
+  <div class="quiz" id="quiz" data-hook="https://services.leadconnectorhq.com/hooks/5lz2Wm44CNDwLSZWgAPf/webhook-trigger/3e44b78d-c8f7-5a84-9265-b17d3a8267b3" data-state="join" data-source="ARM Foundation page">
+    <form id="appJoin" novalidate>
+      <h2>Your complimentary <em>ARM app</em></h2>
+      <p class="hint">Tell us where to send it. No payment required.</p>
+      <label class="fld"><span>First name</span><input name="first_name" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="e-name"><span class="err" id="e-name"></span></label>
+      <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="e-mail"><span class="err" id="e-mail"></span></label>
+      <label class="agree"><input type="checkbox" name="marketing" value="yes"><span>Optional: I would like to receive educational resources and invitations. I can unsubscribe at any time.</span></label>
+      <p class="hint">Read our <a href="https://alchemyofbreath.com/privacy-policy/">privacy policy</a>.</p>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input name="hp" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <p class="err" id="jErr" role="alert"></p>
+      <div class="q-nav one"><button class="btn go" type="submit" data-send>Send me the ARM app</button></div>
+    </form>
+    <div class="done" id="appDone" tabindex="-1">
+      <h2>Thank you<span id="doneName"></span></h2>
+      <p id="doneText">Your ARM app is ready. Open it now, then add it to your home screen so it is always close. Your journey begins with your next breath.</p>
+      <p class="open"><a class="btn go" href="https://arm.alchemyofbreath.com/" target="_blank" rel="noopener" data-open-app>Open your ARM app</a></p>
+      <p class="hint" id="doneNote" hidden></p>
+      <div class="then">
+        <p><b>Seven optional questions</b>Would you like to tell us what brings you here? It takes about two minutes, and your answers stay private.</p>
+        <div class="q-nav"><button class="btn line" type="button" data-close>Not now</button><button class="btn go" type="button" data-questions>Answer the questions</button></div>
+      </div>
+    </div>
+    <form id="appSeven" novalidate>
+      <div class="q-top"><p id="qCount">Question 1 of 7</p></div>
       <div class="track" aria-hidden="true"><i></i></div>
         <fieldset class="now"><legend tabindex="-1">What brings you to ARM at this moment in your life?</legend><p class="hint">Choose any that fit.</p><div class="opts"><label class="opt"><input type="checkbox" name="q1" value="Stress, anxiety or overwhelm"><span>Stress, anxiety or overwhelm</span></label><label class="opt"><input type="checkbox" name="q1" value="Repeating old patterns"><span>Repeating old patterns</span></label><label class="opt"><input type="checkbox" name="q1" value="Healthier relationships"><span>Healthier relationships</span></label><label class="opt"><input type="checkbox" name="q1" value="A life transition"><span>A life transition</span></label><label class="opt"><input type="checkbox" name="q1" value="The science of breath and regulation"><span>The science of breath and regulation</span></label><label class="opt"><input type="checkbox" name="q1" value="Personal or spiritual growth"><span>Personal or spiritual growth</span></label><label class="opt"><input type="checkbox" name="q1" value="Professional development"><span>Professional development</span></label><label class="opt"><input type="checkbox" name="q1" value="Something else"><span>Something else</span></label></div></fieldset>
         <fieldset><legend tabindex="-1">If you could change one thing about how you experience your life right now, what would it be?</legend><label class="fld"><span>Your reflection (optional)</span><textarea name="q2" maxlength="1000" rows="5"></textarea></label></fieldset>
@@ -1071,23 +1167,16 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
         <fieldset><legend tabindex="-1">How ready are you to turn what you have been longing for into the life you are living?</legend><div class="opts"><label class="opt"><input type="radio" name="q5" value="Curious and exploring"><span>Curious and exploring</span></label><label class="opt"><input type="radio" name="q5" value="Ready, with guidance"><span>Ready, with guidance</span></label><label class="opt"><input type="radio" name="q5" value="Actively seeking tools and support"><span>Actively seeking tools and support</span></label><label class="opt"><input type="radio" name="q5" value="Deeply committed to change now"><span>Deeply committed to change now</span></label></div></fieldset>
         <fieldset><legend tabindex="-1">Would you love to empower others as a Certified ARM Breath Coach?</legend><p class="hint">A Breath Coach teaches breath science, nervous system regulation and practical tools for everyday life.</p><div class="opts"><label class="opt"><input type="radio" name="q6" value="Yes, as a new career"><span>Yes, as a new career</span></label><label class="opt"><input type="radio" name="q6" value="Yes, within my profession"><span>Yes, within my profession</span></label><label class="opt"><input type="radio" name="q6" value="Curious"><span>Curious</span></label><label class="opt"><input type="radio" name="q6" value="I am focused on my own transformation"><span>I am focused on my own transformation</span></label></div></fieldset>
         <fieldset><legend tabindex="-1">Are you interested in becoming a Certified Alchemy of Breath Facilitator?</legend><p class="hint">A Facilitator guides individuals and groups through breathwork journeys, including Conscious Connected Breathwork.</p><div class="opts"><label class="opt"><input type="radio" name="q7" value="Yes"><span>Yes</span></label><label class="opt"><input type="radio" name="q7" value="I am interested in both pathways"><span>I am interested in both pathways</span></label><label class="opt"><input type="radio" name="q7" value="Curious"><span>Curious</span></label><label class="opt"><input type="radio" name="q7" value="I am already a facilitator"><span>I am already a facilitator</span></label><label class="opt"><input type="radio" name="q7" value="I am focused on myself"><span>I am focused on myself</span></label></div></fieldset>
-        <fieldset><legend tabindex="-1">Where shall we send your ARM app?</legend>
-          <label class="fld"><span>First name</span><input name="first_name" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="e-name"><span class="err" id="e-name"></span></label>
-          <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="e-mail"><span class="err" id="e-mail"></span></label>
-          <label class="agree"><input type="checkbox" name="marketing" value="yes"><span>Optional: I would like to receive educational resources and invitations. I can unsubscribe at any time.</span></label>
-          <p class="hint">Your answers stay private. Read our <a href="https://alchemyofbreath.com/privacy-policy/">privacy policy</a>.</p>
-          <div class="hp" aria-hidden="true"><label>Leave this empty <input name="hp" type="text" tabindex="-1" autocomplete="off"></label></div>
-        </fieldset>
       <p class="err" id="qErr" role="alert"></p>
       <div class="q-nav">
         <button class="btn line" type="button" data-back>Back</button>
         <button class="btn go" type="button" data-next>Next</button>
-        <button class="btn go" type="submit" data-send>Send me the ARM app</button>
+        <button class="btn go" type="submit" data-send>Send my answers</button>
       </div>
     </form>
-    <div class="done" tabindex="-1">
-      <h2>Thank you<span id="doneName"></span></h2>
-      <p id="doneText">Your ARM app is on its way to your inbox. Your journey begins with your next breath.</p>
+    <div class="done" id="sevenDone" tabindex="-1">
+      <h2>Thank you</h2>
+      <p>Your answers are with us. Your journey begins with your next breath.</p>
       <p><a href="#enroll" data-close>See the Foundation program</a></p>
     </div>
   </div>
@@ -1221,60 +1310,81 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
     box.addEventListener('close',function(){ stop(); rest=!inView; play(); });
   })();
 
-  $$('[data-ask]').forEach(function(b){ b.addEventListener('click',function(){
-    var p=b.closest('dialog'); if(p) p.close();
-    go7(+b.dataset.ask); ask.showModal(); ask.scrollTop=0;
-    var q=$('#quiz'); (q.classList.contains('is-done')?$('.done',q):$('.now legend',q)).focus({preventScroll:true});
-  }); });
-
-  /* seven questions, then name and email */
+  /* the complimentary ARM app: first name and email first (that is all it takes), then seven optional questions.
+     #quiz data-hook = GoHighLevel inbound webhook; empty = nothing is sent. Both steps post to it, with stage "signup" or "questions". */
   (function(){
-    var box=$('#quiz'), form=$('form',box), steps=$$('fieldset',form), last=steps.length-1, at=0, busy=false;
-    var count=$('#qCount'), bar=$('.track i',box), back=$('[data-back]',box), next=$('[data-next]',box), send=$('[data-send]',box), skip=$('[data-skip]',box), err=$('#qErr');
+    var box=$('#quiz'), join=$('#appJoin'), seven=$('#appSeven'), busy=false, who={};
     var KEYS=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','fbclid','gclid','msclkid'];
-    function go(n,focus){
-      at=n; steps.forEach(function(s,i){ s.classList.toggle('now',i===n); });
-      count.textContent=n<last?'Question '+(n+1)+' of '+last:'Last step';
-      bar.style.transform='scaleX('+(n+1)/steps.length+')';
-      back.style.visibility=n?'visible':'hidden'; next.hidden=n===last; send.hidden=n!==last; skip.hidden=n===last;
-      next.style.display=next.hidden?'none':''; send.style.display=send.hidden?'none':''; skip.style.display=skip.hidden?'none':'';
-      err.textContent='';
-      if(focus){
-        $('legend',steps[n]).focus({preventScroll:true});
-        ask.scrollTop=0;
-      }
-    }
-    next.addEventListener('click',function(){ go(at+1,true); });
-    back.addEventListener('click',function(){ go(at-1,true); });
-    skip.addEventListener('click',function(){ go(last,true); });
-    form.addEventListener('keydown',function(e){ if(e.key==='Enter' && at<last && e.target.tagName==='INPUT'){ e.preventDefault(); go(at+1,true); } });
-    function check(el,ok,msg,id){ el.setAttribute('aria-invalid',ok?'false':'true'); $(id).textContent=ok?'':msg; return ok; }
-    ['first_name','email'].forEach(function(n){ form.elements[n].addEventListener('input',function(){ this.removeAttribute('aria-invalid'); $(n==='email'?'#e-mail':'#e-name').textContent=''; }); });
-    function done(name){
-      $('#doneName').textContent=name?', '+name:'';
-      box.classList.add('is-done'); $('.done',box).focus({preventScroll:true});
-      (window.dataLayer=window.dataLayer||[]).push({event:'arm_app_request'});
-    }
-    form.addEventListener('submit',function(e){
-      e.preventDefault(); if(busy) return;
-      if(at<last) return go(at+1,true);
-      var f=form.elements, name=f.first_name.value.trim(), mail=f.email.value.trim();
-      var a=check(f.first_name,!!name,'Please add your first name.','#e-name');
-      var b=check(f.email,/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail),'Please check your email address. It should look like name@example.com.','#e-mail');
-      if(!a) return f.first_name.focus(); if(!b) return f.email.focus();
-      if(f.hp.value) return done(name);
-      var data={first_name:name,email:mail,marketing_consent:f.marketing.checked?'yes':'no',source:'Website: '+box.dataset.source,page_url:location.origin+location.pathname,submitted_at:new Date().toISOString()};
-      for(var i=1;i<=7;i++){ data['q'+i]=new FormData(form).getAll('q'+i).join(', '); }
+    function state(st){ box.dataset.state=st; ask.scrollTop=0; }
+    function pack(stage){
+      var data={first_name:who.first_name||'',email:who.email||'',stage:stage,source:'Website: '+box.dataset.source,page_url:location.origin+location.pathname,submitted_at:new Date().toISOString()};
       var qs=new URLSearchParams(location.search), saved={}; try{ saved=(JSON.parse(localStorage.getItem('aob_utm')||'null')||{}).p||{}; }catch(x){}
       KEYS.forEach(function(k){ var v=qs.get(k)||saved[k]; if(v) data[k]=String(v).slice(0,250); });
-      if(!box.dataset.hook) return done(name);
-      busy=true; send.disabled=true; send.textContent='Sending'; err.textContent='';
+      return data;
+    }
+    function post(data,btn,errEl,ok){
+      if(!box.dataset.hook) return ok();
+      var label=btn.textContent; busy=true; btn.disabled=true; btn.textContent='Sending'; errEl.textContent='';
       fetch(box.dataset.hook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true})
-        .then(function(r){ if(!r.ok) throw 0; done(name); })
-        .catch(function(){ err.textContent='That did not go through. Please check your connection and try again.'; })
-        .then(function(){ busy=false; send.disabled=false; send.textContent='Send me the ARM app'; });
+        .then(function(res){ if(!res.ok) throw 0; ok(); })
+        .catch(function(){ errEl.textContent='That did not go through. Please check your connection and try again.'; })
+        .then(function(){ busy=false; btn.disabled=false; btn.textContent=label; });
+    }
+    function spot(){ var st=box.dataset.state; return st==='join'?join.elements.first_name:st==='seven'?$('.now legend',seven):$(st==='sent'?'#appDone':'#sevenDone'); }
+    $$('[data-ask]').forEach(function(b){ b.addEventListener('click',function(){
+      var p=b.closest('dialog'); if(p) p.close();
+      ask.showModal(); ask.scrollTop=0; spot().focus({preventScroll:true});
+    }); });
+
+    /* step one: first name and email */
+    function check(el,ok,msg,id){ el.setAttribute('aria-invalid',ok?'false':'true'); $(id).textContent=ok?'':msg; return ok; }
+    ['first_name','email'].forEach(function(n){ join.elements[n].addEventListener('input',function(){ this.removeAttribute('aria-invalid'); $(n==='email'?'#e-mail':'#e-name').textContent=''; }); });
+    function sent(){
+      $('#doneName').textContent=who.first_name?', '+who.first_name:'';
+      if(!box.dataset.hook){ var note=$('#doneNote'); note.hidden=false; note.textContent='This sign-up is not connected yet, so your name and email were not stored.'; }
+      state('sent'); $('#appDone').focus({preventScroll:true});
+      (window.dataLayer=window.dataLayer||[]).push({event:'arm_app_request'});
+    }
+    $('[data-open-app]',box).addEventListener('click',function(){ (window.dataLayer=window.dataLayer||[]).push({event:'arm_app_open'}); });
+    join.addEventListener('submit',function(e){
+      e.preventDefault(); if(busy) return;
+      var f=join.elements, name=f.first_name.value.trim(), mail=f.email.value.trim();
+      var okName=check(f.first_name,!!name,'Please add your first name.','#e-name');
+      var okMail=check(f.email,/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail),'Please check your email address. It should look like name@example.com.','#e-mail');
+      if(!okName) return f.first_name.focus(); if(!okMail) return f.email.focus();
+      who={first_name:name,email:mail};
+      if(f.hp.value) return sent();
+      var data=pack('signup'); data.marketing_consent=f.marketing.checked?'yes':'no';
+      post(data,$('[data-send]',join),$('#jErr'),sent);
     });
-    go(0); go7=go;
+
+    /* step two, only for those who want it: seven questions */
+    var steps=$$('fieldset',seven), last=steps.length-1, at=0;
+    var count=$('#qCount'), bar=$('.track i',box), back=$('[data-back]',seven), next=$('[data-next]',seven), send=$('[data-send]',seven), err=$('#qErr');
+    function go(n,focus){
+      at=n; steps.forEach(function(st,k){ st.classList.toggle('now',k===n); });
+      count.textContent='Question '+(n+1)+' of '+steps.length;
+      bar.style.transform='scaleX('+(n+1)/steps.length+')';
+      back.style.visibility=n?'visible':'hidden';
+      next.style.display=n===last?'none':''; send.style.display=n===last?'':'none';
+      err.textContent='';
+      if(focus){ $('legend',steps[n]).focus({preventScroll:true}); ask.scrollTop=0; }
+    }
+    $('[data-questions]',box).addEventListener('click',function(){ state('seven'); go(0,true); });
+    next.addEventListener('click',function(){ go(at+1,true); });
+    back.addEventListener('click',function(){ go(at-1,true); });
+    seven.addEventListener('keydown',function(e){ if(e.key==='Enter' && at<last && e.target.tagName==='INPUT'){ e.preventDefault(); go(at+1,true); } });
+    seven.addEventListener('submit',function(e){
+      e.preventDefault(); if(busy) return;
+      if(at<last) return go(at+1,true);
+      var data=pack('questions'), fd=new FormData(seven);
+      for(var q=1;q<=7;q++){ data['q'+q]=fd.getAll('q'+q).join(', '); }
+      post(data,send,err,function(){
+        state('end'); $('#sevenDone').focus({preventScroll:true});
+        (window.dataLayer=window.dataLayer||[]).push({event:'arm_app_questions'});
+      });
+    });
+    go(0);
   })();
 
   /* enroll */
