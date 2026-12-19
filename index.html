@@ -255,6 +255,8 @@ section>.wrap{position:relative;z-index:1}
 .aob3-free{animation-delay:.05s}.aob3-arm{animation-delay:.22s}.aob3-train{animation-delay:.36s}
 .aob3-free{background-position:center 42%}
 .aob3-panel + .aob3-panel{border-left:1px solid rgba(200,170,110,.14)}
+.aob3-solo{height:48vh;height:48svh;border-top:1px solid rgba(200,170,110,.14)}
+.aob3-solo .aob3-panel{animation-delay:.5s}
 .aob3-stage:hover .aob3-panel:hover{flex-grow:1.5}
 @keyframes aob3-reveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 .aob3-media{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;transform:scale(1.12);filter:none;transition:transform 1.1s cubic-bezier(.22,1,.36,1),filter .8s ease}
@@ -840,7 +842,22 @@ main p em,main li em{color:var(--gold-text)}
       </div>
 
 
-      <!-- 03 · BREATHCAMPS: the ASHA loop from /breathcamps/ (Wix CDN, honours byte ranges for Safari) -->
+      <!-- 03 · ALCHEMY REGULATION METHOD: the hero film from /arm/, linking to its 2027 waitlist -->
+      <a class="aob3-panel aob3-arm" href="/arm/#waitlist" aria-label="Alchemy Regulation Method: join the 2027 waitlist">
+        <div class="aob3-media"><div class="aob3-media-inner">
+          <video src="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@2790a5d13d323afeba1e8b788a07546e2be7214b/assets/arm/film/hero-right-720.mp4" poster="https://cdn.jsdelivr.net/gh/Alchemy-of-Breath/website@2790a5d13d323afeba1e8b788a07546e2be7214b/assets/arm/film/start-right-1920.webp" style="object-position:72% 50%" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        </div></div>
+        <div class="aob3-ov"></div><div class="aob3-grain"></div>
+        <div class="aob3-full">
+          <h3 class="aob3-title">Alchemy Regulation <em>Method</em></h3>
+          <div class="aob3-rule"></div>
+          <p class="aob3-sub">Become a certified regulation coach &middot; online from early 2027</p>
+          <div class="aob3-ctawrap"><span class="aob3-cta"><span>Join the waitlist</span><span class="ar">&rarr;</span></span></div>
+        </div>
+      </a>
+    </div>
+    <div class="aob3-stage aob3-solo">
+      <!-- BREATHCAMPS, full width below the three panels: the ASHA loop from /breathcamps/ (Wix CDN, honours byte ranges for Safari) -->
       <a class="aob3-panel aob3-camp" href="/breathcamps/" aria-label="BreathCamps at ASHA in Tuscany">
         <div class="aob3-media"><div class="aob3-media-inner">
           <video src="https://video.wixstatic.com/video/f3bf23_85f6896706c6449fb4ecb06404b97006/720p/mp4/file.mp4" poster="https://alchemyofbreath.com/wp-content/uploads/Rectangle-106-900x600.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
