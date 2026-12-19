@@ -195,12 +195,6 @@ html:not(.js) .js-only{display:none}
 .hero h1,.gift h2,.enroll h2,.say{color:#FFFEF9}
 .hero .sub{font:italic 500 clamp(27px,2.2vw,34px)/1.2 var(--serif);letter-spacing:-.01em;color:var(--sun);margin-top:22px}
 .hero .lead{max-width:25em;margin-top:12px;text-wrap:balance}
-/* what USA Today wrote: a small card over the film, level with the buttons */
-.press{position:absolute;right:calc(100% - 100vw + var(--gut));bottom:150px;width:388px;padding:24px 28px 22px;background:rgba(20,33,24,.9);border-radius:4px;color:#F0F0E4}
-.press figcaption{font:500 38px/1.05 var(--serif);letter-spacing:-.025em;color:var(--sun)}
-.press blockquote{font:500 24px/1.25 var(--serif);letter-spacing:-.01em;color:#FFFEF9;margin:12px 0 10px;text-wrap:pretty}
-.press p{font-size:14.5px;line-height:1.5}
-.press a{display:inline-block;padding:12px 0;margin:-12px 0;color:#fff;font-weight:600;white-space:nowrap}
 
 /* start date and online, on the first screen */
 .when{list-style:none;display:flex;flex-wrap:wrap;gap:16px 0;margin-top:30px}
@@ -209,23 +203,9 @@ html:not(.js) .js-only{display:none}
 .when b{display:block;font-size:20px;line-height:27px;letter-spacing:-.01em}
 .when .ic{color:var(--sun);width:40px;height:40px}
 .when + .act{margin-top:34px}
-/* "We have worked with": the homepage's logos, in one light colour, in one row along the bottom of the first screen */
-.hero-t{padding-bottom:156px}
-.worked{--k:1;position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:30px;padding-top:18px;border-top:1px solid rgba(255,254,249,.22)}
-.worked p{font:600 12px/16px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,254,249,.8);margin-bottom:14px}
-.worked ul{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.worked li{flex:none}
-.worked img{height:calc(var(--h) * var(--k) * 1px);width:auto;opacity:.86}
-@media(max-width:1199px){.worked{--k:.9}}
 
 /* facts */
 /* graduates and reach, under the hero */
-.reach{display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap;background:var(--olive);color:#F7F5EA;padding:34px var(--gut)}
-.reach p{flex:none;display:flex;align-items:center;gap:18px;font-size:17px;line-height:1.35}
-.reach span{max-width:13em;text-wrap:balance}
-.reach p:nth-child(1) span{max-width:9.9em}
-.reach b{font:500 48px/1 var(--serif);letter-spacing:-.03em;color:var(--sun);white-space:nowrap}
-.reach .lnk{margin-left:auto;color:#fff}
 .facts{background:var(--cream);border-bottom:1px solid #DDD9CB;padding:46px var(--gut)}
 .facts ul{list-style:none;display:flex;justify-content:space-between}
 .facts li{display:flex;align-items:center;gap:22px;flex:1 1 auto;justify-content:center;color:var(--ink);font-size:16px;line-height:22px}
@@ -260,8 +240,6 @@ html:not(.js) .js-only{display:none}
 .offer b{font:500 58px/1 var(--serif);letter-spacing:-.04em;color:var(--ink)}
 .offer span{padding-left:20px;border-left:1px solid #B9BDA9}
 .offer .by{display:block;font:600 18px/1.45 var(--sans);letter-spacing:-.01em}
-.btn.deep{background:var(--olive);color:#FFFEF9}
-.btn.deep:hover{background:#2B4A3A;transform:translateY(-1px)}
 .plan .btn{margin-top:30px}
 .more{margin-top:26px;max-width:31em;font-size:16px;line-height:1.55;color:var(--text)}
 .more a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -302,11 +280,7 @@ details.shutting .pm::after{transform:rotate(90deg)}
 
 /* teachers */
 .teach{padding-top:118px;padding-bottom:112px;text-align:center}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;margin-top:56px;text-align:left}
-.pair article{display:flex;gap:36px;align-items:flex-start}
-.pair img{width:184px;height:230px;object-fit:cover;border-radius:50%;flex:none}
 .role{font-size:15px;line-height:22px;font-weight:600;color:var(--moss);margin:8px 0 16px}
-.pair p:not(.role){font-size:17px}
 .who{margin-top:16px;font-size:18px;line-height:1.5;color:var(--text)}
 /* the full value, with a red slash through it */
 .cut{position:relative;display:inline-block;text-decoration:none}
@@ -320,9 +294,9 @@ details.shutting .pm::after{transform:rotate(90deg)}
 /* one student's words, right under the facts */
 .first{padding-top:104px;padding-bottom:104px;text-align:center}
 .first blockquote{max-width:27em;margin:0 auto;font:500 clamp(27px,2.7vw,40px)/1.28 var(--serif);letter-spacing:-.018em;color:var(--ink);text-wrap:balance}
-.first figcaption,.voices figcaption{font-size:16px;line-height:24px;color:var(--text)}
+.first figcaption,.story figcaption{font-size:16px;line-height:24px;color:var(--text)}
 .first figcaption{margin-top:24px}
-.first b,.voices b{color:var(--ink)}
+.first b,.story b{color:var(--ink)}
 
 /* do you recognize yourself, and what becomes possible */
 .know{background:var(--tint);padding:112px 0}
@@ -341,16 +315,6 @@ details.shutting .pm::after{transform:rotate(90deg)}
 .three ul li{position:relative;padding:5px 0 5px 24px;font-size:17px;line-height:1.5;text-wrap:balance}
 .three ul li::before{content:"";position:absolute;left:0;top:17px;width:12px;height:1.5px;background:var(--moss)}
 
-/* student stories */
-.voices{padding-top:118px}
-.say-grid{display:grid;grid-template-columns:minmax(0,600fr) minmax(0,479fr);column-gap:117px;align-items:start;margin-top:48px}
-.voices figcaption{margin-top:18px}
-.voices .long blockquote{font:500 clamp(24px,1.95vw,28px)/1.38 var(--serif);letter-spacing:-.01em;color:var(--ink)}
-.voices .rest{border-top:1px solid var(--line)}
-.voices .rest figure{padding:26px 0 28px;border-bottom:1px solid var(--line)}
-.voices .rest blockquote{font-size:17px}
-.voices .rest figcaption{margin-top:12px}
-.voices .rest figure:last-child{border-bottom:0}
 
 /* the app */
 .gift{background:var(--olive);color:#F0F0E4;padding:118px 0}
@@ -470,18 +434,13 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
 .rv ol{padding-left:24px;margin:16px 0 24px}
 .rv li{padding:8px 0}
 
-@media(max-width:1300px){
-  .reach{column-gap:24px}.reach b{font-size:42px}.reach p{gap:12px;font-size:16px}
-}
 @media(max-width:1240px){
-  .say-grid,.gains-t{column-gap:72px}
   .two{column-gap:72px}
   .method{column-gap:72px}
   .facts li{gap:14px;font-size:15px}
   .facts b{font-size:25px}
   .facts .ic{width:38px;height:38px}
   .facts li:first-child{padding-left:0}.facts li:last-child{padding-right:0}
-  .pair{gap:48px}.pair article{gap:26px}.pair img{width:150px;height:188px}
 }
 @media(max-width:1300px){
   .enroll::before{background:linear-gradient(to right,rgba(20,33,24,.95),rgba(20,33,24,.86) 50%,rgba(20,33,24,.72) 76%,rgba(20,33,24,.12)),linear-gradient(to top,rgba(30,53,41,.75),rgba(30,53,41,0) 34%)}
@@ -489,16 +448,9 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
 @media(max-width:1020px){
   .enroll::before{background:linear-gradient(to right,rgba(20,33,24,.95),rgba(20,33,24,.86) 50%,rgba(20,33,24,.76) 88%,rgba(20,33,24,.5)),linear-gradient(to top,rgba(30,53,41,.75),rgba(30,53,41,0) 34%)}
 }
-@media(max-width:1120px){
-  .press{position:static;width:auto;max-width:600px;margin-top:34px;padding:20px 24px 18px}
-}
 @media(max-width:1020px){
-  .gains-t,.say-grid{grid-template-columns:minmax(0,1fr);row-gap:24px}
-  .say-grid{row-gap:44px}
+  .gains-t{grid-template-columns:minmax(0,1fr);row-gap:24px}
   .gains{margin-top:88px}
-  .worked{--k:.8;right:0}
-  .worked ul{justify-content:flex-start;gap:32px;overflow-x:auto;scrollbar-width:none;padding:2px var(--gut) 2px 0;-webkit-mask-image:linear-gradient(90deg,#000 76%,transparent);mask-image:linear-gradient(90deg,#000 76%,transparent)}
-  .worked ul::-webkit-scrollbar{display:none}
   .top nav{position:absolute;left:calc(-1*var(--gut));right:calc(-1*var(--gut));top:100%;display:none;flex-direction:column;gap:0;margin:0;padding:8px var(--gut) 20px;background:var(--olive)}
   .top nav a{padding:15px 0;font-size:19px;border-bottom:1px solid rgba(255,255,255,.2)}
   .top nav a:last-child{border:0}
@@ -523,16 +475,9 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   .plan .pic img{object-position:60% 50%}
   .plan .t{padding:72px var(--in)}
   .faq .side{position:static}
-  .pair{grid-template-columns:minmax(0,1fr);max-width:620px;margin-left:auto;margin-right:auto}
   .ring{max-width:320px}
   .gift .art{order:2}
   .film::after{background:linear-gradient(to right,rgba(20,33,24,.94),rgba(20,33,24,.8) 40%,rgba(20,33,24,.3) 78%,rgba(20,33,24,.1)),linear-gradient(to bottom,rgba(20,33,24,.72),rgba(20,33,24,0) 190px),linear-gradient(to top,rgba(20,33,24,.9),rgba(20,33,24,.55) 96px,rgba(20,33,24,0) 210px)}
-}
-@media(max-width:1130px){
-  .reach{flex-direction:column;align-items:flex-start;gap:14px}
-  .reach b{min-width:4.3em}
-  .reach p:nth-child(n) span{max-width:none}
-  .reach .lnk{margin-left:0}
 }
 @media(max-width:900px){
   .three{grid-template-columns:minmax(0,1fr);border-top:0;margin-top:32px}
@@ -555,9 +500,6 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   .film img,.film video{object-position:50% 0}
   .film::after{background:linear-gradient(to top,var(--night),rgba(22,36,27,.94) 28%,rgba(22,36,27,.78) 54%,rgba(22,36,27,.68) 72%,rgba(22,36,27,0) 90%),linear-gradient(to bottom,rgba(20,33,24,.74),rgba(20,33,24,0) 140px)}
   .hero-t{display:flex;flex-direction:column;align-items:flex-start;padding:160px var(--gut) 66px;width:100%;box-sizing:border-box;max-width:none}
-  /* the quote comes before the breathing link, so it is on the first screen of a phone */
-  .hero .act{display:contents}
-  .hero .act .btn{order:1;margin-top:20px}.press{order:2}.hero .act .play{order:3;margin:18px auto 0}
   .hero .tag{font-size:12px;letter-spacing:.1em;gap:9px;margin-bottom:10px}
   .hero .tag .ic{width:28px;height:28px}
   .hero .sub{font-size:22px;margin-top:10px}
@@ -567,16 +509,8 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   .when li + li{margin-left:0;padding-left:16px}
   .when b{font-size:15px;line-height:20px}
   .when .ic{display:none}
-  .press{margin-top:22px;padding:0;background:none}
-  .press figcaption{font-size:29px}
-  .press blockquote{font-size:20px;line-height:1.25;margin:5px 0 6px}
-  .press p{font-size:14px;line-height:1.45}
   .hero .act,.when + .act{margin-top:22px;gap:12px}
   .hero .btn,.gift .btn,.enroll .btn,.breathe .btn{width:100%}
-  .hero .play{margin:0 auto}
-  .hero-t{padding-bottom:128px}
-  .worked{bottom:22px;padding-top:16px}
-  .worked p{margin-bottom:12px}
   .play{gap:12px}.play span{width:44px;height:44px}
   .facts{padding:34px var(--gut)}
   .facts li{display:block;font-size:14.5px;line-height:21px}
@@ -596,9 +530,6 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   .offer{gap:16px;font-size:16px}.offer span{padding-left:16px}.offer b{font-size:50px}
   .plan .btn{width:100%}
   .more{font-size:15px}
-  .reach{gap:14px;padding:28px var(--gut) 22px}
-  .reach p{flex:auto;gap:14px;font-size:15.5px}
-  .reach b{font-size:38px;min-width:4.1em}
   .two{row-gap:36px}
   .rows summary{gap:16px;padding:20px 4px 20px 0}
   .rows summary > .ic{width:38px;height:38px}
@@ -611,17 +542,12 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   .faq .rows summary{font-size:18px;padding:20px 4px 20px 0}
   .faq .rows details > p{padding:0 0 22px}
   .teach{padding-top:72px;padding-bottom:72px}
-  .pair{gap:56px;margin-top:40px}
-  .pair article{flex-direction:column;align-items:center;text-align:center;gap:20px}
-  .pair img{width:172px;height:215px}
   .nums{margin-top:48px}
   .nums li{padding:20px 10px 22px 16px;font-size:16px}
   .nums b{font-size:clamp(34px,10.4vw,44px);margin-bottom:8px}
   .first{padding-top:64px;padding-bottom:64px}
   .know{padding:72px 0}
   .signs li{padding:15px 0 17px}
-  .voices{padding-top:72px}
-  .say-grid{margin-top:32px;row-gap:36px}
   .gain{font-size:15px}
   .faq .ans{padding:0 0 22px}
   .ring{max-width:240px}
@@ -657,20 +583,130 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   .play{gap:10px;font-size:16px}
 }
 @media(min-width:701px) and (max-height:760px){
-  .hero-t{padding-top:116px;padding-bottom:140px}
+  .hero-t{padding-top:116px;padding-bottom:64px}
   h1{font-size:clamp(50px,5.6vw,82px)}
-  .press{bottom:128px}
 }
 @media(max-height:480px) and (orientation:landscape){
   .hero{min-height:420px}
   .top{min-height:64px}
-  .hero-t{padding-top:76px;padding-bottom:118px}
-  .worked{bottom:16px;padding-top:12px}.worked p{margin-bottom:8px}.worked{--k:.66}
+  .hero-t{padding-top:76px;padding-bottom:28px}
   h1{font-size:46px}
   .hero .tag{margin-bottom:8px}
   .hero .lead{margin-top:10px}
   .act{margin-top:16px}
   .bar{display:none}
+}
+
+/* ===== Amy's notes, round 3 ===== */
+/* the green line: two numbers, spread evenly */
+.reach{display:grid;grid-template-columns:1fr 1fr;background:var(--olive);color:#F7F5EA;padding:34px var(--gut)}
+.reach p{display:flex;align-items:center;justify-content:center;gap:22px;font-size:18px;line-height:1.35}
+.reach p + p{border-left:1px solid rgba(255,254,249,.3)}
+.reach span{max-width:11em;text-wrap:balance}
+.reach b{font:500 clamp(46px,4.4vw,62px)/1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.03em;color:var(--sun);white-space:nowrap}
+
+/* the join button in the header weighs the same as the others */
+.top .btn{font-weight:600}
+
+/* the founders */
+.teach{padding:104px 0;text-align:left}
+.founders{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,624fr);grid-template-rows:minmax(0,1fr) auto;gap:36px 72px}
+.founders > div{grid-area:1/2/3/3}
+.duo{position:relative}
+.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 50%;border-radius:4px}
+.founders h2{font-size:clamp(50px,5.3vw,82px)}
+.who{margin-top:20px;font-size:20px;line-height:1.55}
+.bios{display:grid;gap:28px;margin-top:34px;padding-top:34px;border-top:1px solid var(--line)}
+.bios article{display:flex;gap:26px;align-items:flex-start}
+.bios img{width:104px;height:130px;object-fit:cover;border-radius:50%;flex:none}
+.bios .role{margin:4px 0 8px}
+.bios p:not(.role){font-size:17px;line-height:1.55}
+.founders .nums{margin-top:0;border:0}
+.founders .nums li{padding-top:4px;padding-bottom:4px}
+
+/* one minute of breathing: the rings open for four seconds and close for six, like the practice itself */
+.pause{background:var(--olive);color:#FFFEF9}
+.pause button{display:flex;align-items:center;justify-content:center;gap:48px;width:100%;padding:48px var(--in);border:0;background:none;text-align:left}
+.pause b{display:block;font:600 clamp(38px,3.5vw,50px)/1.02 var(--serif);letter-spacing:-.03em}
+.pause br{display:none}
+.pause small{display:block;margin-top:8px;font-size:17px;line-height:1.4;color:#E3E8DA}
+.orb{position:relative;display:grid;place-items:center;flex:none;width:84px;height:84px;border-radius:50%;background:var(--sun);color:var(--ink);transition:background-color .2s}
+.orb .ic{width:46px;height:46px;transform:translateX(2px)}
+.orb i{position:absolute;inset:0;border:1.5px solid var(--sun);border-radius:50%;transform:scale(1.12);animation:breath 10s ease-in-out infinite}
+.orb i + i{opacity:.5;transform:scale(1.24);animation-name:breath2}
+.pause button:hover .orb{background:#FBE3B0}
+.pause :focus-visible{outline-color:var(--sun);outline-offset:-8px}
+@keyframes breath{0%,100%{transform:scale(1.06)}40%{transform:scale(1.26)}}
+@keyframes breath2{0%,100%{transform:scale(1.1)}40%{transform:scale(1.5)}}
+
+
+/* the three gains: each line starts with the gold leaf from the logo */
+.three ul li::before{top:9px;width:9px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 28'%3E%3Cpath d='M7 0C2 6 0 10 0 14s2 8 7 14z' fill='%23E9BE66'/%3E%3Cpath d='M7 0c5 6 7 10 7 14s-2 8-7 14z' fill='%23B98A2F'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* student stories, one at a time */
+.story{padding-top:104px;padding-bottom:104px}
+.story blockquote{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;color:var(--ink);text-wrap:pretty}
+.side-by{padding-bottom:0}
+.side-by figure{display:grid;grid-template-columns:minmax(0,420fr) minmax(0,659fr);column-gap:117px}
+.side-by blockquote{grid-area:1/2;font-size:clamp(24px,2.1vw,30px);line-height:1.34}
+.side-by figcaption{grid-area:1/1;padding-top:10px}
+.mid figure{max-width:860px;margin:0 auto;text-align:center}
+.mid blockquote{font-size:clamp(25px,2.4vw,34px);line-height:1.3;text-wrap:balance}
+.mid figcaption,.long figcaption{margin-top:20px}
+.mid.big{padding-top:0;padding-bottom:118px}
+.mid.big blockquote{font-size:clamp(34px,3.9vw,58px);line-height:1.1;letter-spacing:-.03em}
+.long blockquote{font-size:clamp(23px,1.95vw,28px);line-height:1.38}
+
+@media(max-width:1240px){
+  .founders{column-gap:52px}
+}
+@media(max-width:1020px){
+  .founders{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:48px}
+  .founders > div{grid-area:auto}
+  .duo img{position:static;height:auto;aspect-ratio:5/4;object-position:50% 46%}
+  .reach{padding:28px 12px}
+  .reach p{flex-direction:column;justify-content:flex-start;gap:8px;padding:0 10px;text-align:center;font-size:17px}
+  .side-by figure{grid-template-columns:minmax(0,1fr);row-gap:20px}
+  .side-by blockquote,.side-by figcaption{grid-area:auto;padding:0}
+}
+@media(max-width:700px){
+  .top .btn{display:none}
+  .menu-b{margin-left:auto}
+  /* the shade follows the words, so the face stays clear */
+  .film::after{background:linear-gradient(to top,var(--night),rgba(22,36,27,0) 34%),linear-gradient(to bottom,rgba(20,33,24,.74),rgba(20,33,24,0) 140px)}
+  .hero-t{padding-top:130px;padding-bottom:40px;background:linear-gradient(to bottom,rgba(22,36,27,0),rgba(22,36,27,.7) 100px,rgba(22,36,27,.84) 150px,rgba(22,36,27,.94) 50%,var(--night) 82%)}
+  .hero .act{width:100%}
+  .hero{min-height:max(680px,100svh)}
+  .duo img{aspect-ratio:4/5}
+  .when .ic{display:block;width:34px;height:34px}
+  .when li{gap:12px;font-size:15px}
+  .when b{font-size:18px;line-height:24px}
+  .when{display:flex;margin-top:20px}
+  .side .btn{width:100%}
+  .reach p{font-size:15px}
+  .reach b{font-size:clamp(34px,9.8vw,42px)}
+  .teach{padding:64px 0}
+  .founders{row-gap:32px}
+  .founders h2{font-size:clamp(42px,12.4vw,58px)}
+  .who{font-size:18px}
+  .bios article{gap:18px}
+  .bios img{width:84px;height:105px}
+  .bios h3{font-size:27px}
+  .founders .nums li{padding:2px 8px 2px 16px}
+  .founders .nums li:first-child{padding-left:0}
+  .pause button{justify-content:flex-start;gap:34px;padding:40px var(--gut) 40px calc(var(--gut) + 16px)}
+  .pause b{font-size:clamp(30px,8.6vw,36px)}
+  .pause br{display:inline}
+  .pause small{font-size:15px}
+  .orb{width:68px;height:68px}.orb .ic{width:38px;height:38px}
+  .story{padding-top:64px;padding-bottom:64px}
+  .side-by{padding-bottom:0}
+  .mid.big{padding-top:0;padding-bottom:72px}
+  .bar p{font-size:14px;white-space:nowrap}
+  .bar .btn{padding:8px 18px}
+}
+@media(max-width:360px){
+  .bar .btn{padding:8px 12px;font-size:14.5px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -678,15 +714,53 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   .sky i,.breathe.in .sky i{transform:translate(-50%,-50%) scale(1);transition:opacity 1s linear !important}
   .sky i{opacity:.35}
 }
+
+/* ===== notes of December 19, round 4 ===== */
+/* USA Today quote: back on the first screen, small. On wide screens it sits low on the right, over the film. */
+.press{position:absolute;right:calc(100% - 100vw + var(--gut));bottom:56px;width:296px;padding:16px 20px 14px;background:rgba(20,33,24,.86);border-radius:4px;color:#F0F0E4}
+.press figcaption{font:500 22px/1.1 var(--serif);letter-spacing:-.02em;color:var(--sun)}
+.press blockquote{font:500 17px/1.3 var(--serif);letter-spacing:-.005em;color:#FFFEF9;margin:7px 0 7px;text-wrap:pretty}
+.press p{font-size:12.5px;line-height:1.45}
+.press a{display:inline-block;padding:10px 0;margin:-10px 0;color:#fff;font-weight:600;white-space:nowrap}
+/* accreditation badges, right under the first screen */
+.accr{padding:60px 0 52px;text-align:center;background:var(--paper);border-bottom:1px solid var(--line)}
+.accr .badges{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 60px}
+.accr .badges span{flex:none;height:92px;aspect-ratio:var(--w)/195;background:url("https://alchemyofbreath.com/wp-content/uploads/badges-1024x195.jpg") no-repeat;background-size:auto 100%;background-position:calc(var(--x)/(1024 - var(--w))*100%) 0;mix-blend-mode:multiply}
+.accr p{max-width:47em;margin:32px auto 0;font-size:15px;line-height:1.55;color:var(--text);text-wrap:pretty}
+/* "Do you recognize yourself?": a plain bullet list */
+.signs{display:grid;gap:15px;align-self:center;border-top:0}
+.signs li{position:relative;padding:0 0 0 1.2em;border-bottom:0;font:500 clamp(22px,1.85vw,27px)/1.3 var(--serif);text-wrap:pretty}
+.signs li::before{content:"";position:absolute;left:.12em;top:.5em;width:.3em;height:.3em;border-radius:50%;background:var(--moss)}
+/* Regulate, Release, Rewire: plain round bullets too, in place of the gold leaf (user, Dec 19, 2026) */
+.three ul li{padding-left:20px}
+.three ul li::before{left:2px;top:.86em;width:5px;height:5px;border-radius:50%;background:var(--moss)}
+/* enrollment: one more line under the two class buttons */
+.same{margin:14px 0 0;font-size:15.5px;line-height:1.5;color:#F7F5EA}
+@media(max-width:1020px){
+  .press{position:static;width:auto;max-width:430px;margin-top:22px}
+}
+@media(max-width:700px){
+  .press{margin-top:16px;padding:0;background:none}
+  .press figcaption{font-size:18px}
+  .press blockquote{font-size:15.5px;line-height:1.3;margin:3px 0 4px}
+  .press p{font-size:12px;line-height:1.4}
+  .accr{padding:42px 0 36px}
+  .accr .badges{gap:18px 22px}
+  .accr .badges span{height:52px}
+  .accr p{margin-top:24px;font-size:14px}
+  .signs{gap:12px}
+  .signs li{padding:0 0 0 1.2em}
+  .same{font-size:15px}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ARM?", "acceptedAnswer": {"@type": "Answer", "text": "An experiential method that combines nervous system science, breathing practices, somatic awareness and emotional release."}}, {"@type": "Question", "name": "Do I need to understand science or have experience?", "acceptedAnswer": {"@type": "Answer", "text": "No. Amy makes the science accessible and engaging for beginners and experienced practitioners alike."}}, {"@type": "Question", "name": "How is the program delivered?", "acceptedAnswer": {"@type": "Answer", "text": "In four live, interactive online Sunday classes of 1.5 hours each. They combine education, guided practices and reflection."}}, {"@type": "Question", "name": "When are the classes, and how much time do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Sundays January 31, February 7, 14 and 21, 2027. Join the group at 10:45 am UK (5:45 am New York), or the group at 1:15 pm New York (6:15 pm UK). Each class is 90 minutes, and you take home a short breath practice for the days between."}}, {"@type": "Question", "name": "What if I can’t attend a class?", "acceptedAnswer": {"@type": "Answer", "text": "No worries. The recording is posted within 24 hours of each class."}}, {"@type": "Question", "name": "What type of people take this course?", "acceptedAnswer": {"@type": "Answer", "text": "People from all walks of life, including those navigating transitions, parents, professionals, coaches, therapists and anyone curious about change."}}, {"@type": "Question", "name": "Can ARM help with stress or emotional overwhelm?", "acceptedAnswer": {"@type": "Answer", "text": "ARM teaches skills that may support awareness, regulation and resilience. Experiences vary."}}, {"@type": "Question", "name": "Will I learn about emotional release?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in every class. Each one gives you a daily breath practice that supports emotional release."}}, {"@type": "Question", "name": "What if a practice feels like too much?", "acceptedAnswer": {"@type": "Answer", "text": "You go at your own pace. The choice is always yours, and nothing is forced. If you have a health condition, please read our medical disclaimer and contraindications before you join."}}, {"@type": "Question", "name": "What if I already practice breathwork or meditation?", "acceptedAnswer": {"@type": "Answer", "text": "ARM deepens your understanding of when, why and how to apply different tools."}}, {"@type": "Question", "name": "What is the ARM app?", "acceptedAnswer": {"@type": "Answer", "text": "A companion to track your practices, observe your patterns and become aware of your progress."}}, {"@type": "Question", "name": "What happens after I complete Part 1, The Foundation?", "acceptedAnswer": {"@type": "Answer", "text": "Your journey doesn’t have to end here. Depending on your personal and professional aspirations, you have two pathways to continue: The Inner Journey: deepen your personal transformation. Explore yourself more deeply, work with emotional patterns, expand your self-awareness and integrate the Alchemy Regulation Method into your everyday life. See The Inner Journey Breathwork Facilitator Training: turn your passion into purpose. Train to become a certified Alchemy of Breath Facilitator, develop the skills to safely and confidently guide others, and create meaningful work through breathwork. See the Facilitator Training Whether you want to transform your own life or support transformation in others, we’ll help you discover the next step that’s right for you. There is no obligation to continue. Part 1 is a standalone experience, providing practical tools you can continue to use throughout your life."}}, {"@type": "Question", "name": "Can I become a Certified Breath Coach?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with further training and certification requirements."}}, {"@type": "Question", "name": "Does ARM replace therapy or medical care?", "acceptedAnswer": {"@type": "Answer", "text": "No. ARM is educational. It can complement medical or mental health care, but it does not replace it."}}, {"@type": "Question", "name": "What are the refund terms?", "acceptedAnswer": {"@type": "Answer", "text": "Our refund policy for online courses applies. Please read the refund policy before you join."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="head">
-  <a class="logo" href="/"><img src="https://files.leadconnectorhq.com/file/6b24aa06924ea573a0668c4b/logo-light.png" width="420" height="119" alt="Alchemy of Breath home"></a>
+  <a class="logo" href="https://alchemyofbreath.com/"><img src="https://files.leadconnectorhq.com/file/6b24aa06924ea573a0668c4b/logo-light.png" width="420" height="119" alt="Alchemy of Breath home"></a>
   <nav id="menu" aria-label="On this page"><a href="#method">The Method</a><a href="#classes">Classes</a><a href="#teachers">Teachers</a><a href="#faq">FAQ</a></nav>
-  <a class="btn ghost" href="#enroll">Join for $432</a>
+  <a class="btn go" href="#enroll">Start your transformation</a>
   <button class="menu-b js-only" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
 </header>
 
@@ -708,25 +782,46 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
       <p class="lead">What if the way you&rsquo;ve learned to feel isn&rsquo;t the way you have to live?</p>
       <ul class="when">
         <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M15.5 26h.01M24 26h.01M32.5 26h.01M15.5 33.5h.01M24 33.5h.01" stroke-width="3"/><circle cx="32.5" cy="33.5" r="3.4"/></svg><p><b>Starts January 31, 2027</b>Four Sundays in a row</p></li>
-        <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="10" width="30" height="21" rx="3"/><path d="M4 37.500h40"/><path d="M15.500 22c2.800-5.200 5.600-5.200 8.500 0s5.700 5.200 8.500 0"/></svg><p><b>4 live online classes</b>No experience needed</p></li>
       </ul>
-      <p class="act"><a class="btn go" href="#enroll" data-hero-cta>Start your transformation</a><button class="play js-only" type="button" data-practice><span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13.500v21l17-10.500z" fill="currentColor"/></svg></span>Try one minute of breathing</button></p>
+      <p class="act"><a class="btn go" href="#enroll" data-hero-cta>Start your transformation</a></p>
       <figure class="press">
         <figcaption>USA Today says:</figcaption>
         <blockquote cite="https://www.usatoday.com/story/life/health-wellness/2024/11/01/hoda-kotb-today-show-wellness-weekend-miraval-austin/75892549007/">&ldquo;I feel that shift for the first time at Saturday morning&rsquo;s breathwork session&hellip;&rdquo;</blockquote>
-        <p>Erin Jensen, on a session led by Anthony Abbagnano. Hoda Kotb and Maria Shriver were in the class too. <a href="https://www.usatoday.com/story/life/health-wellness/2024/11/01/hoda-kotb-today-show-wellness-weekend-miraval-austin/75892549007/" target="_blank" rel="noopener">Read the article</a></p>
+        <p>Erin Jensen, on a session led by Anthony Abbagnano. <a href="https://www.usatoday.com/story/life/health-wellness/2024/11/01/hoda-kotb-today-show-wellness-weekend-miraval-austin/75892549007/" target="_blank" rel="noopener">Read the article</a></p>
       </figure>
-    </div>
-    <div class="worked">
-      <p id="workedT">We have worked with</p>
-      <ul aria-labelledby="workedT"><li><img src="https://files.leadconnectorhq.com/file/6b24aa086d7ec56cae62bf23/jamie-kern-lima.webp" width="201" height="141" style="--h:37.5" alt="Jamie Kern Lima" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa0896391cdf1969c492/healing-company.webp" width="201" height="87" style="--h:29.4" alt="The Healing Company" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa09924ea573a0668cc7/mindvalley.webp" width="201" height="71" style="--h:26.6" alt="Mindvalley" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa08fd32cd4cdb39c4d7/intelligent-change.webp" width="201" height="151" style="--h:38.8" alt="Intelligent Change" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa0a6d7ec56cae62bf4b/sunday-paper.webp" width="200" height="65" style="--h:25.5" alt="Maria Shriver&#x27;s Sunday Paper" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa0a924ea573a0668cdb/usa-today-life.webp" width="200" height="52" style="--h:22.8" alt="USA Today Life" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa09fd32cd4cdb39c53c/shift.webp" width="157" height="110" style="--h:37.4" alt="Shift" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa08924ea573a0668c9f/kula-collective.webp" width="191" height="40" style="--h:20.5" alt="Kula Collective" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa096d7ec56cae62bf3f/nbc.webp" width="161" height="162" style="--h:40" alt="NBC" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa08fd32cd4cdb39c4cc/firebase.webp" width="111" height="138" style="--h:40" alt="Firebase" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa09fd32cd4cdb39c530/plant-wave.webp" width="175" height="61" style="--h:26.4" alt="PlantWave" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa0696391cdf1969c41d/bali-spirit.webp" width="184" height="187" style="--h:40" alt="BaliSpirit Festival" decoding="async"></li></ul>
     </div>
   </section>
 
   <section class="reach" aria-label="Our community">
     <p><b>1,500+</b><span>certified breathwork graduates</span></p>
     <p><b>2 million+</b><span>people reached through Breathe The World</span></p>
-    <a class="lnk" href="#enroll">Join the movement</a>
+  </section>
+
+  <section class="accr" id="accreditation" aria-label="Accreditations">
+    <div class="wrap">
+      <!-- four badges cut from the one strip picture (1024 x 195), so they can stand apart: x = where each starts, w = how wide it is -->
+      <div class="badges" role="img" aria-label="FHT Accredited Course Provider. Global Professional Breathwork Alliance, Certified Professional Breathwork School. AADP, American Association of Drugless Practitioners, Board Certified. IBF, International Breathwork Foundation."><span style="--x:0;--w:196"></span><span style="--x:241;--w:198"></span><span style="--x:476;--w:166"></span><span style="--x:660;--w:334"></span></div>
+      <p>Additional ARM accreditations are pending. Alchemy of Breath Facilitator Training is accredited by FHT, GPBA and AADP, and Alchemy of Breath is a member of IBF. These credentials refer to the Facilitator Training, not to ARM.</p>
+    </div>
+  </section>
+
+  <section class="teach" id="teachers">
+    <div class="wrap founders">
+      <figure class="duo"><img src="https://files.leadconnectorhq.com/file/6b2614ba4654d87179ccfc1f/founders-1120.webp" srcset="https://files.leadconnectorhq.com/file/6b2614ba4654d87179ccfc2b/founders-760.webp 760w, https://files.leadconnectorhq.com/file/6b2614ba4654d87179ccfc1f/founders-1120.webp 1120w" sizes="(max-width:1020px) calc(100vw - 48px), 40vw" width="1120" height="1400" loading="lazy" decoding="async" alt="Amy Rachelle and Anthony Abbagnano smiling, arms around each other, in a meadow"></figure>
+      <div>
+        <p class="tag">Meet your teachers</p>
+        <h2>Learn from the <em>founders</em></h2>
+        <p class="who">Anthony Abbagnano and Amy Rachelle created the Alchemy Regulation Method, and founded Alchemy of Breath and ASHA in Tuscany. In The&nbsp;Foundation you learn from them directly, in four live classes. Together they bridge the science of change with the lived experience of transformation.</p>
+        <div class="bios">
+          <article><img src="https://files.leadconnectorhq.com/file/6b24aa066d7ec56cae62bebe/anthony-oval.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><div><h3>Anthony Abbagnano</h3><p class="role">Founder, author and teacher</p><p>He found conscious breathing before he was twenty, and it has guided his work ever since. He wrote the book Outer Chaos, Inner Calm, and created the ARM app, so you can follow your practice between classes.</p></div></article>
+          <article><img src="https://files.leadconnectorhq.com/file/6b24aa0696391cdf1969c412/amy-oval.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><div><h3>Amy Rachelle</h3><p class="role">Naturopath, teacher and co&#8209;founder</p><p>More than two decades of holistic health and experiential education shape her teaching. She makes the science of how you feel simple, engaging and playful, so you can use it in everyday life.</p></div></article>
+        </div>
+      </div>
+      <ul class="nums" id="numbers" aria-label="Their experience">
+        <li><b>60+</b>years of combined experience</li>
+        <li><b>25</b>years of guiding transformation</li>
+      </ul>
+    </div>
   </section>
 
   <section class="facts" aria-label="The course in short">
@@ -743,6 +838,10 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
       <blockquote>Change your breath, change your life. What a beautiful journey it has been. Thank you so much Alchemy for lighting the path and holding us with love as we make these steps towards our&nbsp;truth.</blockquote>
       <figcaption><b>Melissa</b>, USA</figcaption>
     </figure>
+  </section>
+
+  <section class="pause js-only" aria-label="One minute of breathing">
+    <button type="button" data-practice><span class="orb" aria-hidden="true"><i></i><i></i><svg class="ic" viewBox="0 0 48 48"><path d="M18 13.500v21l17-10.500z" fill="currentColor"/></svg></span><span><b>Try one minute <br>of breathing</b><small>Six slow breaths, guided on your screen</small></span></button>
   </section>
 
   <section class="know" id="why">
@@ -774,6 +873,13 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
     </div>
   </section>
 
+  <section class="story side-by wrap" aria-label="A student&rsquo;s words">
+    <figure>
+      <blockquote>AoB/ARM helped me to understand my nervous system, how to embody regulation so I can help others to regulate. When I finally regulated, I was surprised to see what was in my system, what I had neglected to see or feel. I am so grateful to AoB and how it has helped me on my path of self&#8209;development and self&#8209;discovery.</blockquote>
+      <figcaption><b>Roisin Magee</b>, Ireland</figcaption>
+    </figure>
+  </section>
+
   <section class="method wrap" id="method">
     <div>
       <p class="tag">The method</p>
@@ -801,9 +907,16 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
         <li><time datetime="2027-02-21">February <b>21</b></time>Class 4</li>
       </ol>
       <p class="offer"><b>$432</b><span><b class="by">Until December 31</b>After that, this price vanishes. <br><s class="cut">$1,440</s> Value, so you save $1,008.</span></p>
-      <a class="btn deep" href="#enroll">Start your transformation</a>
-      <p class="more">Keep learning with us and reach your goals in 2027 with our <a href="/calendar-2027/">ongoing education</a>.</p>
+      <a class="btn go" href="#enroll">Start your transformation</a>
+      <p class="more">Keep learning with us and reach your goals in 2027 with our <a href="https://alchemyofbreath.com/calendar-2027/">ongoing education</a>.</p>
     </div>
+  </section>
+
+  <section class="story mid wrap" aria-label="A student&rsquo;s words">
+    <figure>
+      <blockquote>It&rsquo;s been deeply meaningful months for me so really wanting to express a lot of gratitude to you both. Feels quite surreal the growth I&rsquo;m witnessing in myself and where life feels like its heading.</blockquote>
+      <figcaption><b>Tom</b>, UK</figcaption>
+    </figure>
   </section>
 
   <section class="classes" id="classes">
@@ -813,7 +926,7 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
         <h2>Four Sundays <br>of <em>practice</em></h2>
         <p>Every class is live and online, and gives you a daily breath practice for the week ahead. Each practice supports emotional release, so it builds from the first class to the last. If you miss a class, the recording is posted within 24 hours.</p>
         <p class="times" id="times"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17.5"/><path d="M24 13v11l7.4 5"/><path d="M24 6.5v2.6M24 38.9v2.6M6.5 24h2.6M38.9 24h2.6"/></svg><span><b>Sundays, January 31 to February 21</b>10:45 am to 12:15 pm UK (5:45 am New York), or 1:15 to 2:45 pm New York (6:15 pm UK)</span></p>
-        <p><a class="lnk" href="#enroll">See how to join</a></p>
+        <p class="act"><a class="btn go" href="#enroll">Start your transformation</a></p>
       </div>
       <div class="rows" id="classList">
         <details name="class" open><summary><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17.500"/><circle cx="24" cy="24" r="4.600"/><path d="M6.900 20.600c5.300-1.500 9.200-1.500 12.800 1.700M41.100 20.600c-5.300-1.500-9.200-1.500-12.800 1.700M24 28.600v12.900"/></svg><span><small>Class 1</small><h3>Get your hands on the wheel of how you feel</h3><span class="gain">Learn what to do when you feel overwhelmed or disconnected.</span></span><i class="pm"></i></summary><div class="cx"><p>Learn The Alchemy Regulation Method, and experience how it can help you. Recognize your states and learn how to work with them. This is nervous system regulation, and the rest of the course builds on it.</p><p>Learn Your Breath Toolbox with ARM, and how to apply it when you need it, by developing a daily routine and practice. Anthony introduces One Breath, and you get started with the ARM app.</p><p class="daily"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 10c5.600 5.400 8 10.600 8 15.600 0 4.800-3 8.800-8 12.400-5-3.600-8-7.600-8-12.400 0-5 2.400-10.200 8-15.600z"/><path d="M15 17.500c-3.400-.9-5.500-1-7-.9-.2 9.600 5 18.400 16 21.400 11-3 16.200-11.800 16-21.400-1.500-.1-3.600 0-7 .9"/><path d="M8.800 25.200c-2.200.2-3.900.7-5.300 1.400C7 34 14 38.400 24 38c10 .4 17-4 20.500-11.400-1.400-.7-3.100-1.200-5.300-1.400"/></svg><span><b>Daily breath practice</b>A few minutes each day with your new toolbox. Noticing what you feel, without pushing it away, is where release begins.</span></p></div></details>
@@ -824,45 +937,15 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
     </div>
   </section>
 
-  <section class="voices wrap" id="stories">
-    <div class="voices-t">
+  <section class="story two long wrap" id="stories" aria-label="A student&rsquo;s words">
+    <div class="side">
       <p class="tag">Student stories</p>
       <h2>In their own <em>words</em></h2>
     </div>
-    <div class="say-grid">
-      <figure class="long">
-        <blockquote><p>At whatever level you come to the Alchemy of Breath, this is a beautiful family to join. After spending time with Breathe the World on Sundays, I joined the Alchemy Regulation Method live training in Tuscany, and found not only a way to regulate my nervous system with breathing, but also so much love and encouragement to accept ALL parts of myself, feel whatever we feel, and love ourselves and others as we are. The follow&#8209;up training online has been a caring and safe space to grow in skill and confidence, and to develop ourselves personally.</p></blockquote>
-        <figcaption><b>Katie Robinson</b>, UK</figcaption>
-      </figure>
-      <div class="rest">
-        <figure>
-          <blockquote><p>AoB/ARM helped me to understand my nervous system, how to embody regulation so I can help others to regulate. When I finally regulated, I was surprised to see what was in my system, what I had neglected to see or feel. I am so grateful to AoB and how it has helped me on my path of self&#8209;development and self&#8209;discovery.</p></blockquote>
-          <figcaption><b>Roisin Magee</b>, Ireland</figcaption>
-        </figure>
-        <figure>
-          <blockquote><p>It&rsquo;s been deeply meaningful months for me so really wanting to express a lot of gratitude to you both. Feels quite surreal the growth I&rsquo;m witnessing in myself and where life feels like its heading.</p></blockquote>
-          <figcaption><b>Tom</b>, UK</figcaption>
-        </figure>
-        <figure>
-          <blockquote><p>Rewire your nervous&#8209;system. What a life&#8209;changing journey. Thank you AoB.</p></blockquote>
-          <figcaption><b>Sabina Lagerkranser</b>, USA/Zurich</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="teach wrap" id="teachers">
-    <p class="tag">Alchemy of Breath</p>
-    <h2>Meet your <em>teachers</em></h2>
-    <p class="who">Founders of Alchemy of Breath / ASHA, Tuscany</p>
-    <div class="pair">
-      <article><img src="https://files.leadconnectorhq.com/file/6b24aa066d7ec56cae62bebe/anthony-oval.webp" width="480" height="600" loading="lazy" decoding="async" alt="Anthony Abbagnano smiling"><div><h3>Anthony Abbagnano</h3><p class="role">Founder, author and teacher</p><p>His work explores breathwork, consciousness and human connection. He created the ARM app, so you can follow your practice between classes.</p></div></article>
-      <article><img src="https://files.leadconnectorhq.com/file/6b24aa0696391cdf1969c412/amy-oval.webp" width="480" height="600" loading="lazy" decoding="async" alt="Amy Rachelle among olive branches"><div><h3>Amy Rachelle</h3><p class="role">Naturopath, teacher and co&#8209;founder</p><p>More than two decades of holistic health and experiential education shape her accessible, engaging and playful approach to science.</p></div></article>
-    </div>
-    <ul class="nums" id="numbers" aria-label="Their experience">
-      <li><b>60+</b>years of combined experience</li>
-      <li><b>15</b>years of guiding transformation</li>
-    </ul>
+    <figure>
+      <blockquote>At whatever level you come to the Alchemy of Breath, this is a beautiful family to join. After spending time with Breathe the World on Sundays, I joined the Alchemy Regulation Method live training in Tuscany, and found not only a way to regulate my nervous system with breathing, but also so much love and encouragement to accept ALL parts of myself, feel whatever we feel, and love ourselves and others as we are. The follow&#8209;up training online has been a caring and safe space to grow in skill and confidence, and to develop ourselves personally.</blockquote>
+      <figcaption><b>Katie Robinson</b>, UK</figcaption>
+    </figure>
   </section>
 
   <section class="gift" id="gift">
@@ -898,15 +981,21 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
       <details><summary><span>What type of people take this course?</span><i class="pm"></i></summary><p>People from all walks of life, including those navigating transitions, parents, professionals, coaches, therapists and anyone curious about change.</p></details>
       <details><summary><span>Can ARM help with stress or emotional overwhelm?</span><i class="pm"></i></summary><p>ARM teaches skills that may support awareness, regulation and resilience. Experiences vary.</p></details>
       <details><summary><span>Will I learn about emotional release?</span><i class="pm"></i></summary><p>Yes, in every class. Each one gives you a daily breath practice that supports emotional release.</p></details>
-      <details><summary><span>What if a practice feels like too much?</span><i class="pm"></i></summary><div class="ans"><p>You go at your own pace. The choice is always yours, and nothing is forced.</p><p>If you have a health condition, please read our <a href="/medical-disclaimer-contraindications/">medical disclaimer and contraindications</a> before you join.</p></div></details>
+      <details><summary><span>What if a practice feels like too much?</span><i class="pm"></i></summary><div class="ans"><p>You go at your own pace. The choice is always yours, and nothing is forced.</p><p>If you have a health condition, please read our <a href="https://alchemyofbreath.com/medical-disclaimer-contraindications/">medical disclaimer and contraindications</a> before you join.</p></div></details>
       <details><summary><span>What if I already practice breathwork or meditation?</span><i class="pm"></i></summary><p>ARM deepens your understanding of when, why and how to apply different tools.</p></details>
       <details><summary><span>What is the ARM app?</span><i class="pm"></i></summary><p>A companion to track your practices, observe your patterns and become aware of your progress.</p></details>
-      <details><summary><span>What happens after I complete Part&nbsp;1, The Foundation?</span><i class="pm"></i></summary><div class="ans"><p>Your journey doesn&rsquo;t have to end here. Depending on your personal and professional aspirations, you have two pathways to continue:</p><p><b>The Inner Journey: deepen your personal transformation.</b> Explore yourself more deeply, work with emotional patterns, expand your self&#8209;awareness and integrate the Alchemy Regulation Method into your everyday life. <a href="/the-alchemist/">See The Inner Journey</a></p><p><b>Breathwork Facilitator Training: turn your passion into purpose.</b> Train to become a certified Alchemy of Breath Facilitator, develop the skills to safely and confidently guide others, and create meaningful work through breathwork. <a href="/breathwork-training/">See the Facilitator Training</a></p><p>Whether you want to transform your own life or support transformation in others, we&rsquo;ll help you discover the next step that&rsquo;s right for you. There is no obligation to continue. Part 1 is a standalone experience, providing practical tools you can continue to use throughout your life.</p></div></details>
+      <details><summary><span>What happens after I complete Part&nbsp;1, The Foundation?</span><i class="pm"></i></summary><div class="ans"><p>Your journey doesn&rsquo;t have to end here. Depending on your personal and professional aspirations, you have two pathways to continue:</p><p><b>The Inner Journey: deepen your personal transformation.</b> Explore yourself more deeply, work with emotional patterns, expand your self&#8209;awareness and integrate the Alchemy Regulation Method into your everyday life. <a href="https://alchemyofbreath.com/the-alchemist/">See The Inner Journey</a></p><p><b>Breathwork Facilitator Training: turn your passion into purpose.</b> Train to become a certified Alchemy of Breath Facilitator, develop the skills to safely and confidently guide others, and create meaningful work through breathwork. <a href="https://alchemyofbreath.com/breathwork-training/">See the Facilitator Training</a></p><p>Whether you want to transform your own life or support transformation in others, we&rsquo;ll help you discover the next step that&rsquo;s right for you. There is no obligation to continue. Part 1 is a standalone experience, providing practical tools you can continue to use throughout your life.</p></div></details>
       <details><summary><span>Can I become a Certified Breath Coach?</span><i class="pm"></i></summary><p>Yes, with further training and certification requirements.</p></details>
       <details><summary><span>Does ARM replace therapy or medical care?</span><i class="pm"></i></summary><p>No. ARM is educational. It can complement medical or mental health care, but it does not replace it.</p></details>
-      <details><summary><span>What are the refund terms?</span><i class="pm"></i></summary><div class="ans"><p>Our refund policy for online courses applies. Please <a href="/terms-and-conditions/#refund-policy">read the refund policy</a> before you join.</p></div></details>
-      <p class="small">Additional ARM accreditations are pending. Alchemy of Breath Facilitator Training is accredited by FHT, GPBA and AADP, and Alchemy of Breath is a member of IBF. These credentials refer to the Facilitator Training, not to ARM.</p>
+      <details><summary><span>What are the refund terms?</span><i class="pm"></i></summary><div class="ans"><p>Our refund policy for online courses applies. Please <a href="https://alchemyofbreath.com/terms-and-conditions/#refund-policy">read the refund policy</a> before you join.</p></div></details>
     </div>
+  </section>
+
+  <section class="story mid big wrap" aria-label="A student&rsquo;s words">
+    <figure>
+      <blockquote>Rewire your nervous&#8209;system. What a life&#8209;changing journey. Thank you AoB.</blockquote>
+      <figcaption><b>Sabina Lagerkranser</b>, USA/Zurich</figcaption>
+    </figure>
   </section>
 
   <section class="enroll" id="enroll">
@@ -925,11 +1014,12 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
       </ul>
       <p class="price"><span><span class="sr">Your price </span>$432</span><small><s class="cut">$1,440</s> Value<br>SAVE $1,008, 70% Savings</small></p>
       <p class="until"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M15.5 26h.01M24 26h.01M32.5 26h.01M15.5 33.5h.01M24 33.5h.01" stroke-width="3"/><circle cx="32.5" cy="33.5" r="3.4"/></svg><span><b>$432 until December 31</b>After that, this price vanishes.</span></p>
-      <p class="pick">Choose your class time. Both groups meet on the same four Sundays.</p>
+      <p class="pick">Join Class 1 or 2, according to your time zone.</p>
       <div class="buy">
-        <a class="btn go" href="https://link.alchemyofbreath.com/payment-link/6b23f067a17ab0498e056e9e" data-buy="am"><span>Join at 10:45 am UK</span><small>5:45 am New York</small></a>
-        <a class="btn go" href="https://link.alchemyofbreath.com/payment-link/6b23f131a17ab0498e056ea3" data-buy="pm"><span>Join at 1:15 pm New York</span><small>6:15 pm UK</small></a>
+        <a class="btn go" href="https://link.alchemyofbreath.com/payment-link/6b23f067a17ab0498e056e9e" data-buy="am"><span>Class 1: 10:45 am UK</span><small>5:45 am EST</small></a>
+        <a class="btn go" href="https://link.alchemyofbreath.com/payment-link/6b23f131a17ab0498e056ea3" data-buy="pm"><span>Class 2: 6:15 pm UK</span><small>1:15 pm EST</small></a>
       </div>
+      <p class="same">Choose your time zone. Same content.</p>
       <p class="msg" id="buyMsg" role="status"></p>
       <div class="past" id="past-students"><p><b>Past onsite ARM student?</b>If you took ARM at ASHA, you have free access to The&nbsp;Foundation.</p><a class="btn line" href="https://link.alchemyofbreath.com/widget/form/a0IEDl11zV4fOWBukuiB" data-past>Request it here</a></div>
     </div>
@@ -939,14 +1029,14 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
 
 <footer class="end" id="foot"><div class="wrap">
   <div>
-    <a class="logo" href="/"><img src="https://files.leadconnectorhq.com/file/6b24aa06924ea573a0668c4b/logo-light.png" width="420" height="119" loading="lazy" alt="Alchemy of Breath home"></a>
-    <nav aria-label="Legal and contact"><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy policy</a><a href="/terms-and-conditions/">Terms and conditions</a><a href="/cookie-policy/">Cookie policy</a></nav>
+    <a class="logo" href="https://alchemyofbreath.com/"><img src="https://files.leadconnectorhq.com/file/6b24aa06924ea573a0668c4b/logo-light.png" width="420" height="119" loading="lazy" alt="Alchemy of Breath home"></a>
+    <nav aria-label="Legal and contact"><a href="https://alchemyofbreath.com/contact/">Contact</a><a href="https://alchemyofbreath.com/privacy-policy/">Privacy policy</a><a href="https://alchemyofbreath.com/terms-and-conditions/">Terms and conditions</a><a href="https://alchemyofbreath.com/cookie-policy/">Cookie policy</a></nav>
   </div>
   <p>The Foundation is an educational program. It complements, and does not replace, medical or mental health care. Individual results vary and are not guaranteed. Certification as a Breath Coach requires further training.</p>
   <p>&copy; 2026 Alchemy of Breath</p>
 </div></footer>
 
-<div class="bar" id="bar"><p><b>$432</b><br>Until December 31</p><a class="btn go" href="#enroll">Start now</a></div>
+<div class="bar" id="bar"><p><b>$432</b><br>until Dec 31</p><a class="btn go" href="#enroll">Start your transformation</a></div>
 
 <dialog class="breathe" id="breathe" aria-label="One minute of breathing">
   <div class="sky"><img data-src="https://files.leadconnectorhq.com/file/6b24aa0c08b5b4cd19126955/sunset-1920.webp" data-srcset="https://files.leadconnectorhq.com/file/6b24aa0bfd32cd4cdb39c5b8/sunset-1100.webp 1100w, https://files.leadconnectorhq.com/file/6b24aa0c08b5b4cd19126955/sunset-1920.webp 1920w" sizes="max(100vw,178vh)" width="1920" height="1080" alt=""><i></i></div>
@@ -965,7 +1055,7 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   <p>Please send your request here. We check it with our student list, then email you about your free access.</p>
   <p class="wait" role="status">Loading the form&hellip;</p>
   <iframe id="inline-a0IEDl11zV4fOWBukuiB" data-src="https://link.alchemyofbreath.com/widget/form/a0IEDl11zV4fOWBukuiB" data-height="640" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="Past onsite ARM student" data-layout-iframe-id="inline-a0IEDl11zV4fOWBukuiB" data-form-id="a0IEDl11zV4fOWBukuiB" title="Request your free access"></iframe>
-  <p class="small">Form not showing? <a href="https://link.alchemyofbreath.com/widget/form/a0IEDl11zV4fOWBukuiB" target="_blank" rel="noopener">Open it in a new tab</a>. <br>Read our <a href="/privacy-policy/">privacy policy</a>.</p>
+  <p class="small">Form not showing? <a href="https://link.alchemyofbreath.com/widget/form/a0IEDl11zV4fOWBukuiB" target="_blank" rel="noopener">Open it in a new tab</a>. <br>Read our <a href="https://alchemyofbreath.com/privacy-policy/">privacy policy</a>.</p>
 </dialog>
 
 <dialog class="ask" id="ask" aria-label="Seven questions and your ARM app">
@@ -985,7 +1075,7 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
           <label class="fld"><span>First name</span><input name="first_name" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="e-name"><span class="err" id="e-name"></span></label>
           <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="e-mail"><span class="err" id="e-mail"></span></label>
           <label class="agree"><input type="checkbox" name="marketing" value="yes"><span>Optional: I would like to receive educational resources and invitations. I can unsubscribe at any time.</span></label>
-          <p class="hint">Your answers stay private. Read our <a href="/privacy-policy/">privacy policy</a>.</p>
+          <p class="hint">Your answers stay private. Read our <a href="https://alchemyofbreath.com/privacy-policy/">privacy policy</a>.</p>
           <div class="hp" aria-hidden="true"><label>Leave this empty <input name="hp" type="text" tabindex="-1" autocomplete="off"></label></div>
         </fieldset>
       <p class="err" id="qErr" role="alert"></p>
