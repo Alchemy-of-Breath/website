@@ -658,6 +658,9 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
 .mid.big{padding-top:0;padding-bottom:118px}
 .mid.big blockquote{font-size:clamp(34px,3.9vw,58px);line-height:1.1;letter-spacing:-.03em}
 .long blockquote{font-size:clamp(23px,1.95vw,28px);line-height:1.38}
+/* the opening mark hangs outside, so the lines still start in one column */
+.side-by blockquote,.long blockquote{text-indent:-.42em}
+#after-part-1{scroll-margin-top:56px}
 
 @media(max-width:1240px){
   .founders{column-gap:52px}
@@ -769,10 +772,6 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
 .appgift .act{margin-top:26px}
 .appgift .btn{cursor:pointer}
 .appgift .note{margin-top:14px;font-size:15.5px;line-height:1.5}
-.appgift.again{padding:92px 0;text-align:center}
-.appgift.again h2{max-width:16em;margin:0 auto}
-.appgift.again h2 + p{max-width:33em;margin:22px auto 0}
-.appgift.again .act{display:flex;justify-content:center}
 /* the sign-up window: name and email, then the seven optional questions */
 .quiz[data-state] > form,.quiz[data-state] > .done{display:none}
 .quiz[data-state=join] > #appJoin,.quiz[data-state=sent] > #appDone,.quiz[data-state=seven] > #appSeven,.quiz[data-state=end] > #sevenDone{display:block}
@@ -787,14 +786,14 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   .appgift .two{row-gap:36px}
 }
 @media(max-width:700px){
-  .appgift,.appgift.again{padding:64px 0}
+  .appgift{padding:64px 0}
   .appgift .card{padding:28px 24px 26px}
   .appgift .btn{width:100%}
   .quiz h2{font-size:36px}
   .quiz .q-nav.one .btn,.quiz .open .btn{width:100%}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ARM?", "acceptedAnswer": {"@type": "Answer", "text": "An experiential method that combines nervous system science, breathing practices, somatic awareness and emotional release."}}, {"@type": "Question", "name": "Do I need to understand science or have experience?", "acceptedAnswer": {"@type": "Answer", "text": "No. Amy makes the science accessible and engaging for beginners and experienced practitioners alike."}}, {"@type": "Question", "name": "How is the program delivered?", "acceptedAnswer": {"@type": "Answer", "text": "In four live, interactive online Sunday classes of 1.5 hours each. They combine education, guided practices and reflection."}}, {"@type": "Question", "name": "When are the classes, and how much time do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Sundays January 31, February 7, 14 and 21, 2027. Join the group at 10:45 am UK (5:45 am New York), or the group at 1:15 pm New York (6:15 pm UK). Each class is 90 minutes, and you take home a short breath practice for the days between."}}, {"@type": "Question", "name": "What if I can’t attend a class?", "acceptedAnswer": {"@type": "Answer", "text": "No worries. The recording is posted within 24 hours of each class."}}, {"@type": "Question", "name": "What type of people take this course?", "acceptedAnswer": {"@type": "Answer", "text": "People from all walks of life, including those navigating transitions, parents, professionals, coaches, therapists and anyone curious about change."}}, {"@type": "Question", "name": "Can ARM help with stress or emotional overwhelm?", "acceptedAnswer": {"@type": "Answer", "text": "ARM teaches skills that may support awareness, regulation and resilience. Experiences vary."}}, {"@type": "Question", "name": "Will I learn about emotional release?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in every class. Each one gives you a daily breath practice that supports emotional release."}}, {"@type": "Question", "name": "What if a practice feels like too much?", "acceptedAnswer": {"@type": "Answer", "text": "You go at your own pace. The choice is always yours, and nothing is forced. If you have a health condition, please read our medical disclaimer and contraindications before you join."}}, {"@type": "Question", "name": "What if I already practice breathwork or meditation?", "acceptedAnswer": {"@type": "Answer", "text": "ARM deepens your understanding of when, why and how to apply different tools."}}, {"@type": "Question", "name": "What is the ARM app?", "acceptedAnswer": {"@type": "Answer", "text": "A companion to track your practices, observe your patterns and become aware of your progress."}}, {"@type": "Question", "name": "What happens after I complete Part 1, The Foundation?", "acceptedAnswer": {"@type": "Answer", "text": "Your journey doesn’t have to end here. Depending on your personal and professional aspirations, you have two pathways to continue: The Inner Journey: deepen your personal transformation. Explore yourself more deeply, work with emotional patterns, expand your self-awareness and integrate the Alchemy Regulation Method into your everyday life. See The Inner Journey Breathwork Facilitator Training: turn your passion into purpose. Train to become a certified Alchemy of Breath Facilitator, develop the skills to safely and confidently guide others, and create meaningful work through breathwork. See the Facilitator Training Whether you want to transform your own life or support transformation in others, we’ll help you discover the next step that’s right for you. There is no obligation to continue. Part 1 is a standalone experience, providing practical tools you can continue to use throughout your life."}}, {"@type": "Question", "name": "Can I become a Certified Breath Coach?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with further training and certification requirements."}}, {"@type": "Question", "name": "Does ARM replace therapy or medical care?", "acceptedAnswer": {"@type": "Answer", "text": "No. ARM is educational. It can complement medical or mental health care, but it does not replace it."}}, {"@type": "Question", "name": "What are the refund terms?", "acceptedAnswer": {"@type": "Answer", "text": "Our refund policy for online courses applies. Please read the refund policy before you join."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ARM?", "acceptedAnswer": {"@type": "Answer", "text": "An experiential method that combines nervous system science, breathing practices, somatic awareness and emotional release."}}, {"@type": "Question", "name": "Do I need to understand science or have experience?", "acceptedAnswer": {"@type": "Answer", "text": "No. Amy makes the science accessible and engaging for beginners and experienced practitioners alike."}}, {"@type": "Question", "name": "How is the program delivered?", "acceptedAnswer": {"@type": "Answer", "text": "In four live, interactive online Sunday classes of 1.5 hours each. They combine education, guided practices and reflection."}}, {"@type": "Question", "name": "When are the classes, and how much time do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Sundays January 31, February 7, 14 and 21, 2027. Join the group at 10:45 am UK (5:45 am New York), or the group at 1:15 pm New York (6:15 pm UK). Each class is 90 minutes, and you take home a short breath practice for the days between."}}, {"@type": "Question", "name": "What if I can’t attend a class?", "acceptedAnswer": {"@type": "Answer", "text": "No worries. The recording is posted within 24 hours of each class."}}, {"@type": "Question", "name": "What type of people take this course?", "acceptedAnswer": {"@type": "Answer", "text": "People from all walks of life, including those navigating transitions, parents, professionals, coaches, therapists and anyone curious about change."}}, {"@type": "Question", "name": "Can ARM help with stress or emotional overwhelm?", "acceptedAnswer": {"@type": "Answer", "text": "ARM teaches skills that may support awareness, regulation and resilience."}}, {"@type": "Question", "name": "Will I learn about emotional release?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in every class. Each one gives you a daily breath practice that supports emotional release."}}, {"@type": "Question", "name": "What if a practice feels like too much?", "acceptedAnswer": {"@type": "Answer", "text": "You go at your own pace. The choice is always yours, and nothing is forced. If you have a health condition, please read our medical disclaimer and contraindications before you join."}}, {"@type": "Question", "name": "What if I already practice breathwork or meditation?", "acceptedAnswer": {"@type": "Answer", "text": "ARM deepens your understanding of when, why and how to apply different tools."}}, {"@type": "Question", "name": "What is the ARM app?", "acceptedAnswer": {"@type": "Answer", "text": "A companion to track your practices, observe your patterns and become aware of your progress."}}, {"@type": "Question", "name": "What happens after I complete Part 1, The Foundation?", "acceptedAnswer": {"@type": "Answer", "text": "Your journey doesn’t have to end here. Depending on your personal and professional aspirations, you have two pathways to continue: The Inner Journey: deepen your personal transformation. Explore yourself more deeply, work with emotional patterns, expand your self-awareness and integrate the Alchemy Regulation Method into your everyday life. See The Inner Journey Breathwork Facilitator Training: turn your passion into purpose. Train to become a certified Alchemy of Breath Facilitator, develop the skills to safely and confidently guide others, and create meaningful work through breathwork. See the Facilitator Training Whether you want to transform your own life or support transformation in others, we’ll help you discover the next step that’s right for you. There is no obligation to continue. Part 1 is a standalone experience, providing practical tools you can continue to use throughout your life."}}, {"@type": "Question", "name": "Can I become a Certified Breath Coach?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with further training and certification requirements."}}, {"@type": "Question", "name": "Does ARM replace therapy or medical care?", "acceptedAnswer": {"@type": "Answer", "text": "No. ARM is educational. It can complement medical or mental health care, but it does not replace it."}}, {"@type": "Question", "name": "What are the refund terms?", "acceptedAnswer": {"@type": "Answer", "text": "Our refund policy for online courses applies. Please read the refund policy before you join."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -900,7 +899,7 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
 
   <section class="first wrap" aria-label="A student&rsquo;s words">
     <figure>
-      <blockquote>Change your breath, change your life. What a beautiful journey it has been. Thank you so much Alchemy for lighting the path and holding us with love as we make these steps towards our&nbsp;truth.</blockquote>
+      <blockquote>&ldquo;Change your breath, change your life. What a beautiful journey it has been. Thank you so much Alchemy for lighting the path and holding us with love as we make these steps towards our&nbsp;truth.&rdquo;</blockquote>
       <figcaption><b>Melissa</b>, USA</figcaption>
     </figure>
   </section>
@@ -940,7 +939,7 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
 
   <section class="story side-by wrap" aria-label="A student&rsquo;s words">
     <figure>
-      <blockquote>AoB/ARM helped me to understand my nervous system, how to embody regulation so I can help others to regulate. When I finally regulated, I was surprised to see what was in my system, what I had neglected to see or feel. I am so grateful to AoB and how it has helped me on my path of self&#8209;development and self&#8209;discovery.</blockquote>
+      <blockquote>&ldquo;AoB/ARM helped me to understand my nervous system, how to embody regulation so I can help others to regulate. When I finally regulated, I was surprised to see what was in my system, what I had neglected to see or feel. I am so grateful to AoB and how it has helped me on my path of self&#8209;development and self&#8209;discovery.&rdquo;</blockquote>
       <figcaption><b>Roisin Magee</b>, Ireland</figcaption>
     </figure>
   </section>
@@ -973,13 +972,13 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
       </ol>
       <p class="offer"><b>$432</b><span><b class="by">Waitlist price, until December 31, 2026</b>After that, this price vanishes. <br><s class="cut">$1,440</s> Value, so you save $1,008.</span></p>
       <a class="btn go" href="#enroll">Start your transformation</a>
-      <p class="more">Keep learning with us and reach your goals in 2027 with our <a href="https://alchemyofbreath.com/calendar-2027/">ongoing education</a>.</p>
+      <p class="more">Keep learning with us and reach your goals in 2027 with our <a href="#after-part-1">ongoing education</a>.</p>
     </div>
   </section>
 
   <section class="story mid wrap" aria-label="A student&rsquo;s words">
     <figure>
-      <blockquote>It&rsquo;s been deeply meaningful months for me so really wanting to express a lot of gratitude to you both. Feels quite surreal the growth I&rsquo;m witnessing in myself and where life feels like its heading.</blockquote>
+      <blockquote>&ldquo;It&rsquo;s been deeply meaningful months for me so really wanting to express a lot of gratitude to you both. Feels quite surreal the growth I&rsquo;m witnessing in myself and where life feels like its heading.&rdquo;</blockquote>
       <figcaption><b>Tom</b>, UK</figcaption>
     </figure>
   </section>
@@ -1008,7 +1007,7 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
       <h2>In their own <em>words</em></h2>
     </div>
     <figure>
-      <blockquote>At whatever level you come to the Alchemy of Breath, this is a beautiful family to join. After spending time with Breathe the World on Sundays, I joined the Alchemy Regulation Method live training in Tuscany, and found not only a way to regulate my nervous system with breathing, but also so much love and encouragement to accept ALL parts of myself, feel whatever we feel, and love ourselves and others as we are. The follow&#8209;up training online has been a caring and safe space to grow in skill and confidence, and to develop ourselves personally.</blockquote>
+      <blockquote>&ldquo;At whatever level you come to the Alchemy of Breath, this is a beautiful family to join. After spending time with Breathe the World on Sundays, I joined the Alchemy Regulation Method live training in Tuscany, and found not only a way to regulate my nervous system with breathing, but also so much love and encouragement to accept ALL parts of myself, feel whatever we feel, and love ourselves and others as we are. The follow&#8209;up training online has been a caring and safe space to grow in skill and confidence, and to develop ourselves personally.&rdquo;</blockquote>
       <figcaption><b>Katie Robinson</b>, UK</figcaption>
     </figure>
   </section>
@@ -1044,12 +1043,12 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
       <details><summary><span>When are the classes, and how much time do I need?</span><i class="pm"></i></summary><p>Sundays January 31, February 7, 14 and 21, 2027. Join the group at 10:45 am UK (5:45 am New York), or the group at 1:15 pm New York (6:15 pm UK). Each class is 90 minutes, and you take home a short breath practice for the days between.</p></details>
       <details><summary><span>What if I can&rsquo;t attend a class?</span><i class="pm"></i></summary><p>No worries. The recording is posted within 24 hours of each class.</p></details>
       <details><summary><span>What type of people take this course?</span><i class="pm"></i></summary><p>People from all walks of life, including those navigating transitions, parents, professionals, coaches, therapists and anyone curious about change.</p></details>
-      <details><summary><span>Can ARM help with stress or emotional overwhelm?</span><i class="pm"></i></summary><p>ARM teaches skills that may support awareness, regulation and resilience. Experiences vary.</p></details>
+      <details><summary><span>Can ARM help with stress or emotional overwhelm?</span><i class="pm"></i></summary><p>ARM teaches skills that may support awareness, regulation and resilience.</p></details>
       <details><summary><span>Will I learn about emotional release?</span><i class="pm"></i></summary><p>Yes, in every class. Each one gives you a daily breath practice that supports emotional release.</p></details>
       <details><summary><span>What if a practice feels like too much?</span><i class="pm"></i></summary><div class="ans"><p>You go at your own pace. The choice is always yours, and nothing is forced.</p><p>If you have a health condition, please read our <a href="https://alchemyofbreath.com/medical-disclaimer-contraindications/">medical disclaimer and contraindications</a> before you join.</p></div></details>
       <details><summary><span>What if I already practice breathwork or meditation?</span><i class="pm"></i></summary><p>ARM deepens your understanding of when, why and how to apply different tools.</p></details>
       <details><summary><span>What is the ARM app?</span><i class="pm"></i></summary><p>A companion to track your practices, observe your patterns and become aware of your progress.</p></details>
-      <details><summary><span>What happens after I complete Part&nbsp;1, The Foundation?</span><i class="pm"></i></summary><div class="ans"><p>Your journey doesn&rsquo;t have to end here. Depending on your personal and professional aspirations, you have two pathways to continue:</p><p><b>The Inner Journey: deepen your personal transformation.</b> Explore yourself more deeply, work with emotional patterns, expand your self&#8209;awareness and integrate the Alchemy Regulation Method into your everyday life. <a href="https://alchemyofbreath.com/the-alchemist/">See The Inner Journey</a></p><p><b>Breathwork Facilitator Training: turn your passion into purpose.</b> Train to become a certified Alchemy of Breath Facilitator, develop the skills to safely and confidently guide others, and create meaningful work through breathwork. <a href="https://alchemyofbreath.com/breathwork-training/">See the Facilitator Training</a></p><p>Whether you want to transform your own life or support transformation in others, we&rsquo;ll help you discover the next step that&rsquo;s right for you. There is no obligation to continue. Part 1 is a standalone experience, providing practical tools you can continue to use throughout your life.</p></div></details>
+      <details id="after-part-1"><summary><span>What happens after I complete Part&nbsp;1, The Foundation?</span><i class="pm"></i></summary><div class="ans"><p>Your journey doesn&rsquo;t have to end here. Depending on your personal and professional aspirations, you have two pathways to continue:</p><p><b>The Inner Journey: deepen your personal transformation.</b> Explore yourself more deeply, work with emotional patterns, expand your self&#8209;awareness and integrate the Alchemy Regulation Method into your everyday life. <a href="https://alchemyofbreath.com/the-alchemist/">See The Inner Journey</a></p><p><b>Breathwork Facilitator Training: turn your passion into purpose.</b> Train to become a certified Alchemy of Breath Facilitator, develop the skills to safely and confidently guide others, and create meaningful work through breathwork. <a href="https://alchemyofbreath.com/breathwork-training/">See the Facilitator Training</a></p><p>Whether you want to transform your own life or support transformation in others, we&rsquo;ll help you discover the next step that&rsquo;s right for you. There is no obligation to continue. Part 1 is a standalone experience, providing practical tools you can continue to use throughout your life.</p></div></details>
       <details><summary><span>Can I become a Certified Breath Coach?</span><i class="pm"></i></summary><p>Yes, with further training and certification requirements.</p></details>
       <details><summary><span>Does ARM replace therapy or medical care?</span><i class="pm"></i></summary><p>No. ARM is educational. It can complement medical or mental health care, but it does not replace it.</p></details>
       <details><summary><span>What are the refund terms?</span><i class="pm"></i></summary><div class="ans"><p>Our refund policy for online courses applies. Please <a href="https://alchemyofbreath.com/terms-and-conditions/#refund-policy">read the refund policy</a> before you join.</p></div></details>
@@ -1058,7 +1057,7 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
 
   <section class="story mid big wrap" aria-label="A student&rsquo;s words">
     <figure>
-      <blockquote>Rewire your nervous&#8209;system. What a life&#8209;changing journey. Thank you AoB.</blockquote>
+      <blockquote>&ldquo;Rewire your nervous&#8209;system. What a life&#8209;changing journey. Thank you AoB.&rdquo;</blockquote>
       <figcaption><b>Sabina Lagerkranser</b>, USA/Zurich</figcaption>
     </figure>
   </section>
@@ -1087,16 +1086,6 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
       <p class="same">Choose your time zone. Same content.</p>
       <p class="msg" id="buyMsg" role="status"></p>
       <div class="past" id="past-students"><p><b>Past onsite ARM student?</b>If you took ARM at ASHA, you have free access to The&nbsp;Foundation.</p><a class="btn line" href="https://link.alchemyofbreath.com/widget/form/a0IEDl11zV4fOWBukuiB" data-past>Request it here</a></div>
-    </div>
-  </section>
-
-  <section class="appgift again" aria-labelledby="appH2">
-    <div class="wrap">
-      <p class="tag">Our complimentary gift</p>
-      <h2 id="appH2">Receive Anthony&rsquo;s ARM app, <em>our gift to you</em></h2>
-      <p>Before we tell you what&rsquo;s possible, we&rsquo;d love you to experience it. Change your wiring. Change your life.</p>
-      <p class="act"><button class="btn go js-only" type="button" data-ask>Get my complimentary ARM app</button></p>
-      <p class="note">No payment required. Your journey starts with a breath.</p>
     </div>
   </section>
 
@@ -1467,6 +1456,24 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
       sum.addEventListener('mouseleave',function(){ clearTimeout(wait); wait=null; armed=true; });
     });
   });
+})();
+</script>
+<script>
+/* "ongoing education" goes to the FAQ answer about what comes after Part 1 and opens it. A link that ends in #after-part-1 does the same. */
+(function(){
+  var d=document.getElementById('after-part-1'), link=document.querySelector('a[href="#after-part-1"]');
+  if(!d||!link) return;
+  function go(how){
+    [].forEach.call(document.querySelectorAll('#faq details'),function(o){ o.open=o===d; });
+    d.scrollIntoView({block:'start',behavior:how});
+  }
+  link.addEventListener('click',function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey) return;
+    e.preventDefault(); history.pushState(null,'','#after-part-1');
+    go(matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth');
+    d.querySelector('summary').focus({preventScroll:true});
+  });
+  if(location.hash==='#after-part-1') go('instant');
 })();
 </script>
 </body>
