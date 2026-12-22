@@ -421,12 +421,12 @@ button{font:inherit;color:inherit}
 .is-playing .hv-frame{width:min(100%,300px)}
 .hv-fail{padding:16px;color:var(--ink);font-size:.875rem;line-height:1.25rem}
 .hv-fail a{color:inherit}
-@media(min-width:1080px){
-  #s-end .q.has-video{max-width:1020px;padding-right:348px}
-  .has-video .host-video,.has-video .host-video.is-playing{position:absolute;top:48px;right:48px;width:260px;margin:0;flex-direction:column;align-items:stretch;gap:12px}
-  .has-video .hv-frame,.has-video .is-playing .hv-frame{width:100%}
-  .has-video .hv-text{padding:0 4px 4px}
-  .has-video .hv-play span{width:64px;height:64px}
+@media(min-width:1080px){ /* beside the card; in the calendar-only section it stays in the column, as on phones */
+  body:not(.cal-view) #s-end .q.has-video{max-width:1020px;padding-right:348px}
+  body:not(.cal-view) .has-video .host-video,body:not(.cal-view) .has-video .host-video.is-playing{position:absolute;top:48px;right:48px;width:260px;margin:0;flex-direction:column;align-items:stretch;gap:12px}
+  body:not(.cal-view) .has-video .hv-frame,body:not(.cal-view) .has-video .is-playing .hv-frame{width:100%}
+  body:not(.cal-view) .has-video .hv-text{padding:0 4px 4px}
+  body:not(.cal-view) .has-video .hv-play span{width:64px;height:64px}
 }
 @media(prefers-reduced-motion:reduce){.hv-play span{transition:none}}
 
@@ -448,17 +448,28 @@ button{font:inherit;color:inherit}
   .choice{padding:11px 12px 11px 10px}
   .pill-more{display:none}
 }
-/* calendar only (?view=calendar): the booking card alone, in a frame as tall as the card */
-.cal-view .bar,.cal-view .progress,.cal-view .nav{display:none}
-.cal-view #s-end{padding:28px;overflow:visible;overscroll-behavior:auto}
+/* calendar only (?view=calendar): the whole "Pick a time" section of a page, in a frame as tall as its
+   content. The sky is the section's background (the morning sky until it turns on); no card on top. */
+.cal-view{background:linear-gradient(180deg,#DDE5E8 0%,#EEF0EC 46%,#FAF3E5 100%)}
+.cal-view .flow,.cal-view .bar,.cal-view .progress,.cal-view .nav{display:none}
+.cal-view #s-end{padding:104px 24px;overflow:visible;overscroll-behavior:auto}
 .cal-view.sky-on #s-end{-webkit-mask-image:none;mask-image:none}
-.cal-view .picker{margin-top:0}
+.cal-view #s-end .q,.cal-view.sky-on #s-end .q,.cal-view.sky-dark #s-end .q{max-width:640px;margin:0 auto;align-self:flex-start;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+.cal-view #endInner>.eyebrow{display:flex;justify-content:center;margin-bottom:20px;letter-spacing:.26em}
+.cal-view #endInner>.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.cal-view #endInner>.display{text-align:center;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.14}
+.cal-view #endInner>.display em{font-style:italic;color:#D6A652}
+.cal-view.sky-dark #endInner>.display em{color:#E8C98A}
+.cal-view.sky-dark #endInner>:is(.eyebrow,.display,.lede){text-shadow:0 0 18px rgba(28,33,42,.85),0 1px 3px rgba(28,33,42,.6)} /* readable when the moon passes behind */
+.cal-view #endInner>.lede{text-align:center;margin-inline:auto}
+.cal-view #endInner>.display+.picker{margin-top:48px}
+.cal-view #endInner>:is(.display,.lede)+.when{margin-top:40px}
 .cal-view .picker>.status:first-child{margin-top:0}
 .details .pick-label{margin-top:24px}
 .details .fields{margin-top:4px}
 .details .fields .fields{margin-top:0}
 .details .q-help{font-size:.92rem}
-@media(max-width:560px){.cal-view #s-end,.cal-view.sky-on #s-end{padding:10px}.cal-view #s-end .q{padding:20px 14px 24px}}
+@media(max-width:760px){.cal-view #s-end,.cal-view.sky-on #s-end{padding:70px 16px}.cal-view #endInner>.display+.picker{margin-top:36px}}
 @media(prefers-reduced-motion:reduce){
   .flow i,.flow i::before{animation:none}
   .screen,.screen.r-n1,.screen.r-p1,.screen.is-active{transition:opacity .2s,visibility 0s!important}
@@ -1321,8 +1332,10 @@ button{font:inherit;color:inherit}
   function loadSlots() { return api('/api/call/slots' + (CALENDAR ? '?cal=' + CALENDAR : '')); }
 
   // Calendar only, in a frame: messages for the page around it (see CAL_VIEW).
+  // { top: el } becomes { top: px from the frame's top } (24px above el), so the page can bring that part up.
   function toParent(msg) {
     if (!CAL_VIEW || window.parent === window) return;
+    if (msg.top && msg.top.getBoundingClientRect) msg.top = Math.max(0, Math.round(msg.top.getBoundingClientRect().top + window.pageYOffset - 24)) || true;
     msg.type = 'aob-cal';
     try { window.parent.postMessage(msg, '*'); } catch (e) {}
   }
@@ -1700,7 +1713,7 @@ button{font:inherit;color:inherit}
       alt.hidden = true; err.hidden = true; status.hidden = true;
       det.el.hidden = false;
       updateBtn();
-      toParent({ top: true });
+      toParent({ top: pickerEl });
       if (!coarse) try { det.first().focus({ preventScroll: true }); } catch (e) {}
     }
     function hideDetails(focusTime) {
@@ -2020,7 +2033,7 @@ button{font:inherit;color:inherit}
       screens.end.focus = title;
       screens.end.el.scrollTop = 0;
       try { title.focus({ preventScroll: true }); } catch (e) { title.focus(); }
-      toParent({ top: true });
+      toParent({ top: box });
     }
 
     // "Wrong time? Reschedule": the same picker, while the current time stays booked until a new one is confirmed.
@@ -2042,7 +2055,7 @@ button{font:inherit;color:inherit}
       screens.end.focus = title;
       screens.end.el.scrollTop = 0;
       try { title.focus({ preventScroll: true }); } catch (e) { title.focus(); }
-      toParent({ top: true });
+      toParent({ top: box });
       load(loadSlots());
     }
     function keepTime() {
@@ -2082,7 +2095,7 @@ button{font:inherit;color:inherit}
         body: 'Free Zoom call with an Alchemy of Breath graduate.',
         href: calendarLink(p)
       },
-      calendar: { href: calendarLink(p) }, // ?view=calendar: the page around it has the heading
+      calendar: { href: calendarLink(p) }, // ?view=calendar: the whole "Pick a time" section, heading included
       not_ready_to_invest: {
         title: 'Thank you for your honesty, ' + name + '.',
         body: 'The training is a real commitment, and it should arrive at the right time. Until then, breathe with us for free every Sunday. We’ll stay in touch by email.',
@@ -2098,7 +2111,10 @@ button{font:inherit;color:inherit}
     var box = document.getElementById('endInner');
     box.textContent = '';
     box.classList.remove('has-video');
-    if (o !== 'calendar') {
+    if (o === 'calendar') {
+      box.appendChild(h('p', { class: 'eyebrow', text: 'Pick a time' }));
+      box.appendChild(h('h2', { class: 'display' }, ['Choose a time that ', h('em', { text: 'suits you' }), '.']));
+    } else {
       box.appendChild(h('p', { class: 'eyebrow', text: o === 'booking' ? 'Application received · Step 2 of 2' : o === 'discovery' ? 'Your free discovery call' : 'Application received' }));
       box.appendChild(h('h1', { class: 'display', tabindex: '-1', text: copy.title }));
       box.appendChild(h('p', { class: 'lede', text: copy.body }));

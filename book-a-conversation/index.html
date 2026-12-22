@@ -178,12 +178,11 @@ section>.wrap{position:relative;z-index:1}
 @media(max-width:560px){.hero{padding-top:140px}.btn{padding:16px 26px;font-size:.88rem}.hero-proof p{text-align:center}}
 
 /* calendar: our own picker (/facilitator-application/?view=calendar&cal=discovery) in a frame as tall as it is */
-.cal-head{text-align:center;max-width:38em;margin:0 auto 48px}
-.cal-card{position:relative;background:#FBF7EF;border:1px solid rgba(225,182,104,.45);border-radius:24px;max-width:860px;margin:0 auto;box-shadow:0 2px 4px rgba(34,31,32,.05),0 18px 50px rgba(34,31,32,.10),0 40px 120px rgba(34,31,32,.08)}
-.cal-card::before{content:"";position:absolute;inset:-14px;border-radius:36px;border:1px solid rgba(0,165,178,.28);pointer-events:none;z-index:-1}
-.cal-card iframe{width:100%;height:640px;border:0;display:block;background:transparent;border-radius:23px;transition:height .35s cubic-bezier(.22,1,.36,1)}
-@media(max-width:640px){.cal-card{margin-inline:-16px;border-radius:20px}.cal-card::before{display:none}.cal-card iframe{border-radius:19px}}
-@media(prefers-reduced-motion:reduce){.cal-card iframe{transition:none}}
+/* The calendar is the whole section: heading, sky and times are all in the frame. The morning sky shows
+   here until the frame has loaded. */
+#book{padding:0;background:linear-gradient(180deg,#DDE5E8 0%,#EEF0EC 46%,#FAF3E5 100%)}
+#calFrame{display:block;width:100%;height:900px;border:0;background:transparent;transition:height .35s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){#calFrame{transition:none}}
 
 /* dark advisor band, the one dark section */
 .advisors{background:linear-gradient(165deg,#2b2627 0%,var(--ink) 60%,#0d0b0c 100%);color:#FBF7EF;overflow:hidden;position:relative}
@@ -284,19 +283,11 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
 </section>
 
 <!-- CALENDAR -->
-<section id="book" class="alt">
-  <div class="orb g" style="width:460px;height:460px;top:-160px;right:-170px"></div>
-  <div class="wrap">
-    <div class="cal-head">
-      <span class="eyebrow reveal" style="justify-content:center">Pick a time</span>
-      <h2 class="reveal d1">Choose a time that <em>suits you</em>.</h2>
-    </div>
-    <div class="cal-card reveal d1">
-      <!-- Our calendar in place of the GHL widget: the same "Discovery Call" calendar, booked through
-           /api/call/book. It sends its height and what to bring into view (script at the end). -->
-      <iframe id="calFrame" src="/facilitator-application/?view=calendar&amp;cal=discovery" title="Choose a time for your discovery call"></iframe>
-    </div>
-  </div>
+<section id="book" aria-label="Pick a time">
+  <!-- Our calendar in place of the GHL widget, as the whole section: its heading, sky and times are in the
+       frame. It books the same "Discovery Call" calendar through /api/call/book, and sends its height and
+       what to bring into view (script at the end). -->
+  <iframe id="calFrame" src="/facilitator-application/?view=calendar&amp;cal=discovery" title="Choose a time for your discovery call"></iframe>
 </section>
 
 <!-- WHO YOU SPEAK WITH, the one dark section -->
@@ -427,8 +418,9 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
 </footer>
 
 <script>
-/* The calendar frame: { type: 'aob-cal', height } sets its height; { top } brings its top into view (after
-   "Continue", a booking or "Reschedule"); { show: [top, bottom] } brings that part of it into view. */
+/* The calendar frame: { type: 'aob-cal', height } sets its height; { top } brings its top, or the part that
+   many px below it, into view (after "Continue", a booking or "Reschedule"); { show: [top, bottom] } brings
+   that part of it into view. */
 (function(){
   var frame = document.getElementById('calFrame');
   if (!frame) return;
@@ -440,7 +432,8 @@ footer{background:var(--foot);border-top:1px solid rgba(225,182,104,.35);padding
     if (e.source !== frame.contentWindow || !d || d.type !== 'aob-cal') return;
     if (typeof d.height === 'number' && d.height > 0 && d.height < 20000) frame.style.height = Math.max(480, Math.ceil(d.height)) + 'px';
     var r = frame.getBoundingClientRect(), top = clear();
-    if (d.top && (r.top < top || r.top > window.innerHeight * 0.6)) go(r.top - top);
+    var y = r.top + (typeof d.top === 'number' ? d.top : 0);
+    if (d.top && (y < top || y > window.innerHeight * 0.6)) go(y - top);
     if (Array.isArray(d.show)) {
       var a = r.top + (+d.show[0] || 0), b = r.top + (+d.show[1] || 0);
       if (b > window.innerHeight - 16) go(Math.min(b - window.innerHeight + 24, a - top));
