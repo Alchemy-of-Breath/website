@@ -208,6 +208,7 @@ html:not(.js) .js-only{display:none}
 
 /* facts */
 /* graduates and reach, under the hero */
+.press-m{display:none} /* the phone copy of the hero quote, see the phone block */
 .facts{background:var(--cream);border-bottom:1px solid #DDD9CB;padding:46px var(--gut)}
 .facts ul{list-style:none;display:flex;justify-content:space-between}
 .facts li{display:flex;align-items:center;gap:22px;flex:1 1 auto;justify-content:center;color:var(--ink);font-size:16px;line-height:22px}
@@ -682,6 +683,18 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   .hero-t{padding-top:130px;padding-bottom:40px;background:linear-gradient(to bottom,rgba(22,36,27,0),rgba(22,36,27,.7) 100px,rgba(22,36,27,.84) 150px,rgba(22,36,27,.94) 50%,var(--night) 82%)}
   .hero .act{width:100%}
   .hero{min-height:max(680px,100svh)}
+  /* phone hero, Dec 22, 2026: the upright film fills the screen, few words over it */
+  .hero{min-height:max(560px,100svh)} /* the button stays on the first screen of small phones too */
+  .film{height:min(178vw,100%)}
+  .film img,.film video{object-position:50% 30%}
+  .hero .sub,.hero .lead,.hero .press{display:none}
+  .hero h1{text-shadow:0 1px 24px rgba(16,26,19,.5)}
+  .hero-t{padding-top:96px;padding-bottom:36px;background:linear-gradient(to bottom,rgba(22,36,27,0),rgba(22,36,27,.5) 56px,rgba(22,36,27,.8) 45%,var(--night) 88%)}
+  .press-m{display:block;background:var(--cream);border-bottom:1px solid #DDD9CB;padding:26px var(--gut) 28px}
+  .press-m figcaption{font:500 18px/1.1 var(--serif);letter-spacing:-.02em;color:var(--moss)}
+  .press-m blockquote{font:500 19px/1.3 var(--serif);letter-spacing:-.005em;color:var(--ink);margin:6px 0 6px;text-wrap:pretty}
+  .press-m p{font-size:13px;line-height:1.45;color:var(--text)}
+  .press-m a{display:inline-block;padding:13px 0;margin:-13px 0;color:var(--ink);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
   .duo img{aspect-ratio:4/5}
   .when .ic{display:block;width:34px;height:34px}
   .when li{gap:12px;font-size:15px}
@@ -809,11 +822,11 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   <section class="hero" id="top">
     <div class="film" id="film">
       <picture>
-        <source media="(max-aspect-ratio:4/5)" srcset="https://files.leadconnectorhq.com/file/6b24aa0b924ea573a0668d2b/start-tall-756.webp">
+        <source media="(max-aspect-ratio:4/5)" srcset="https://files.leadconnectorhq.com/file/6b29ed604654d8717951b112/start-tall-540.webp">
         <img src="https://files.leadconnectorhq.com/file/6b24aa0b6d7ec56cae62bf97/start-right-1920.webp" width="1920" height="1080" alt="" fetchpriority="high">
       </picture>
       <video id="vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-        data-tall="https://files.leadconnectorhq.com/file/6b24aa2696391cdf1969c9f5/hero-portrait.mp4" data-moving="https://files.leadconnectorhq.com/file/6b24aa066d7ec56cae62beb4/hero-moving.webp" data-mid="https://files.leadconnectorhq.com/file/6b24aa26fd32cd4cdb39ca64/hero-right-720.mp4" data-wide="https://files.leadconnectorhq.com/file/6b24aa1c08b5b4cd19126c4b/hero-right-1080.mp4"></video>
+        data-tall="https://files.leadconnectorhq.com/file/6b29ed60af1bb8f217a5aff1/hero-tall-540.mp4" data-moving="https://files.leadconnectorhq.com/file/6b29ed60b5461a1d5825596b/hero-moving-tall.webp" data-mid="https://files.leadconnectorhq.com/file/6b24aa26fd32cd4cdb39ca64/hero-right-720.mp4" data-wide="https://files.leadconnectorhq.com/file/6b24aa1c08b5b4cd19126c4b/hero-right-1080.mp4"></video>
     </div>
     <div class="hero-t">
       <p class="tag"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 35h38M11 40h26"/><path d="M14 35a10 10 0 0 1 20 0"/><path d="M24 9v9M10.6 14.8l5 6.6M37.4 14.8l-5 6.6M4.6 26.4l7.2 3M43.4 26.4l-7.2 3"/></svg> <b>Alchemy Regulation Method</b> <span aria-hidden="true">&middot;</span> <i>Part 1</i></p>
@@ -839,6 +852,14 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
       <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4.5"/><path d="M20.5 18.6v10.8l9-5.4z"/></svg><p><b>Class recordings</b>Posted within 24 hours</p></li>
       <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V23"/><path d="M24 28C24 19 18 13.500 7.500 13.500 7.500 23 13.500 28 24 28z"/><path d="M24 22.500C24 13 30 7 40.500 7 40.500 17 34.500 22.500 24 22.500z"/><path d="M14 42h20"/></svg><p><b>Beginner friendly</b>No experience needed</p></li>
     </ul>
+  </section>
+
+  <section class="press-m" aria-label="In the press">
+    <figure>
+        <figcaption>USA Today says:</figcaption>
+        <blockquote cite="https://www.usatoday.com/story/life/health-wellness/2024/11/01/hoda-kotb-today-show-wellness-weekend-miraval-austin/75892549007/">&ldquo;I feel that shift for the first time at Saturday morning&rsquo;s breathwork session&hellip;&rdquo;</blockquote>
+        <p>Erin Jensen, on a session led by Anthony Abbagnano. <a href="https://www.usatoday.com/story/life/health-wellness/2024/11/01/hoda-kotb-today-show-wellness-weekend-miraval-austin/75892549007/" target="_blank" rel="noopener">Read the article</a></p>
+      </figure>
   </section>
 
   <section class="reach" aria-label="Our community">
@@ -1193,7 +1214,7 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   }
   function asPicture(){
     if(moving || !vid.paused) return;
-    var m=moving=new Image(); m.alt=''; m.className='moving'; m.width=672; m.height=960;
+    var m=moving=new Image(); m.alt=''; m.className='moving'; m.width=540; m.height=960;
     m.onload=function(){ film.appendChild(m); film.classList.add('pic'); };
     m.onerror=function(){ m.onerror=function(){ moving=null; }; m.src=vid.dataset.moving; };
     m.src=pick();
