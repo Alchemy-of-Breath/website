@@ -448,6 +448,17 @@ button{font:inherit;color:inherit}
   .choice{padding:11px 12px 11px 10px}
   .pill-more{display:none}
 }
+/* calendar only (?view=calendar): the booking card alone, in a frame as tall as the card */
+.cal-view .bar,.cal-view .progress,.cal-view .nav{display:none}
+.cal-view #s-end{padding:28px;overflow:visible;overscroll-behavior:auto}
+.cal-view.sky-on #s-end{-webkit-mask-image:none;mask-image:none}
+.cal-view .picker{margin-top:0}
+.cal-view .picker>.status:first-child{margin-top:0}
+.details .pick-label{margin-top:24px}
+.details .fields{margin-top:4px}
+.details .fields .fields{margin-top:0}
+.details .q-help{font-size:.92rem}
+@media(max-width:560px){.cal-view #s-end,.cal-view.sky-on #s-end{padding:10px}.cal-view #s-end .q{padding:20px 14px 24px}}
 @media(prefers-reduced-motion:reduce){
   .flow i,.flow i::before{animation:none}
   .screen,.screen.r-n1,.screen.r-p1,.screen.is-active{transition:opacity .2s,visibility 0s!important}
@@ -531,6 +542,18 @@ button{font:inherit;color:inherit}
     CONFIG.source = 'facilitator-application-coaches';
     document.title = 'Breathwork Certification for Coaches | Alchemy of Breath';
   }
+
+  // ?view=calendar → the call calendar alone: no questions, and name, email and phone are asked once a time
+  // is chosen. &cal=discovery books the "Discovery Call" calendar instead of the facilitator call; that is
+  // how /book-a-conversation/ frames it. In a frame the page tells its parent how tall the card is
+  // ({ type: 'aob-cal', height }) and what to bring into view ({ top } / { show: [top, bottom] }).
+  var CAL_VIEW = new URLSearchParams(location.search).get('view') === 'calendar';
+  var CALENDAR = CAL_VIEW && new URLSearchParams(location.search).get('cal') === 'discovery' ? 'discovery' : '';
+  if (CALENDAR) {
+    CONFIG.source = 'book-a-conversation';
+    CONFIG.calendarUrl = 'https://link.alchemyofbreath.com/widget/booking/nqi9d8dd3lS6nCTgGIbU'; // its own GHL widget
+  }
+  if (CAL_VIEW) document.title = (CALENDAR ? 'Book a free discovery call' : 'Choose your call time') + ' | Alchemy of Breath';
 
   var NOT_READY = 'I am not in a position to invest anything right now';
 
@@ -635,7 +658,7 @@ button{font:inherit;color:inherit}
   }
 
   /* ================= STATE ================= */
-  var DRAFT_KEY = 'aob-facilitator-application-v1' + (COACHES ? '-coaches' : '');
+  var DRAFT_KEY = CAL_VIEW ? 'aob-call-details-v1' : 'aob-facilitator-application-v1' + (COACHES ? '-coaches' : '');
   var LETTERS = 'ABCDEFGHIJ';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var mq = function (s) { return !!(window.matchMedia && window.matchMedia(s).matches); };
@@ -717,6 +740,7 @@ button{font:inherit;color:inherit}
   var PHONE = null;        // the library, once loaded
   var phoneUI = null;      // the field: { row, echo, country(), use(), ready() }
   var phoneKept = '';      // an unusual number the person has been asked about once
+  var phoneFix = null;     // the "Use +44 …" button under the phone field
   var MAIN = { 1: 'US', 7: 'RU', 39: 'IT', 44: 'GB', 47: 'NO', 61: 'AU', 212: 'MA', 262: 'RE', 290: 'SH', 358: 'FI', 590: 'GP', 599: 'CW' };
   var homeCountry = '';    // from the time zone, then the browser's language
 
@@ -782,7 +806,8 @@ button{font:inherit;color:inherit}
     return null;
   }
   function offerPhone(p) {
-    var b = screens.your_contact.fix;
+    var b = phoneFix;
+    if (!b) return;
     b.hidden = !p;
     if (!p) return;
     b.textContent = 'Use ' + p.formatInternational();
@@ -871,7 +896,7 @@ button{font:inherit;color:inherit}
     s.onload = function () {
       if (!window.libphonenumber) return;
       PHONE = window.libphonenumber;
-      try { phoneUI.ready(); } catch (e) { PHONE = null; }
+      try { if (phoneUI) phoneUI.ready(); } catch (e) { PHONE = null; }
     };
     document.head.appendChild(s);
   }
@@ -966,7 +991,7 @@ button{font:inherit;color:inherit}
         s.inputs.push(inp);
         var label = h('label', { class: 'field-label', for: 'f-' + f.id, text: f.label });
         if (f.type === 'tel') {
-          s.fix = h('button', { type: 'button', class: 'phone-fix', hidden: '' });
+          s.fix = phoneFix = h('button', { type: 'button', class: 'phone-fix', hidden: '' });
           phoneUI = phoneField(q, inp, label);
         }
         body.appendChild(h('div', { class: 'field' }, [label, f.type === 'tel' ? phoneUI.row : inp, f.type === 'tel' ? phoneUI.echo : null]));
@@ -1171,10 +1196,10 @@ button{font:inherit;color:inherit}
   }
 
   function setError(q, msg) {
-    var e = screens[q.id].err;
-    e.textContent = msg;
-    e.hidden = !msg;
-    if (!msg && screens[q.id].fix) screens[q.id].fix.hidden = true;
+    var s = screens[q.id] || q.ui; // q.ui: the details on the calendar-only card
+    s.err.textContent = msg;
+    s.err.hidden = !msg;
+    if (!msg && s.fix) s.fix.hidden = true;
   }
   function shake(node) {
     node.classList.remove('shake'); void node.offsetWidth; node.classList.add('shake');
@@ -1256,7 +1281,8 @@ button{font:inherit;color:inherit}
     try { u = new URL(CONFIG.calendarUrl); } catch (e) { return CONFIG.calendarUrl; }
     if (CONFIG.prefillCalendar) {
       // The GHL booking form's name field is full_name; first/last ride along for any form that splits them.
-      u.searchParams.set('full_name', (p.first_name + ' ' + p.last_name).trim());
+      var full = ((p.first_name || '') + ' ' + (p.last_name || '')).trim();
+      if (full) u.searchParams.set('full_name', full);
       ['first_name', 'last_name', 'email', 'phone'].forEach(function (k) { if (p[k]) u.searchParams.set(k, p[k]); });
     }
     TRACK_KEYS.forEach(function (k) { if (p[k]) u.searchParams.set(k, p[k]); });
@@ -1292,7 +1318,14 @@ button{font:inherit;color:inherit}
       });
     }, function () { clearTimeout(timer); return { ok: false, status: 0, code: 'network' }; });
   }
-  function loadSlots() { return api('/api/call/slots'); }
+  function loadSlots() { return api('/api/call/slots' + (CALENDAR ? '?cal=' + CALENDAR : '')); }
+
+  // Calendar only, in a frame: messages for the page around it (see CAL_VIEW).
+  function toParent(msg) {
+    if (!CAL_VIEW || window.parent === window) return;
+    msg.type = 'aob-cal';
+    try { window.parent.postMessage(msg, '*'); } catch (e) {}
+  }
 
   /* Time zone: the visitor's own unless they change it. Every day and time on the picker is shown in it. */
   var TZ = (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
@@ -1599,7 +1632,8 @@ button{font:inherit;color:inherit}
     var actions = h('div', { class: 'actions' }, [bookBtn, alt]);
     var browse = [tzRow, dayLabel, days, times];
     var when = h('div', { class: 'when', hidden: '', 'aria-live': 'polite' });
-    var main = h('div', { hidden: '' }, browse.concat([when, check, err, actions]));
+    var det = CAL_VIEW ? detailsStep() : null; // calendar only: name, email and phone, once a time is chosen
+    var main = h('div', { hidden: '' }, browse.concat([when, det && det.el, check, err, actions]));
     var keepBtn = h('button', { type: 'button', class: 'linkish', hidden: '', onclick: function () { keepTime(); } }, ['Keep my current time']);
     actions.appendChild(keepBtn);
     var pickerEl = h('div', { class: 'picker' }, [status, main]);
@@ -1608,6 +1642,75 @@ button{font:inherit;color:inherit}
     var shown = null; // { t, d, how } the booked screen on show, to go back to it
     var EMAIL_LINK = 'Use the reschedule link in your confirmation email.';
     var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+
+    // Calendar only: no application came first, so once a time is chosen ("Continue") the card asks for
+    // name, email and phone, then books. They are kept in this browser for next time, like the answers.
+    function detailsStep() {
+      var fields = qById('your_name').fields.concat(qById('your_contact').fields);
+      var fix = h('button', { type: 'button', class: 'phone-fix', hidden: '' });
+      var q = { id: 'call_details', ui: { err: err, fix: fix } };
+      var inputs = [];
+      var cells = fields.map(function (f) {
+        var inp = h('input', { id: 'f-' + f.id, type: f.type === 'short' ? 'text' : f.type, placeholder: f.placeholder || null,
+          autocomplete: f.autocomplete || 'off', inputmode: f.type === 'tel' ? 'tel' : null,
+          autocapitalize: f.type === 'email' ? 'off' : null, spellcheck: 'false' });
+        inp.value = answers[f.id] || '';
+        inp.addEventListener('input', function () { answers[f.id] = inp.value; inp.removeAttribute('aria-invalid'); err.hidden = true; saveDraft(); });
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); book(); } });
+        inputs.push(inp);
+        var label = h('label', { class: 'field-label', for: 'f-' + f.id, text: f.label });
+        if (f.type !== 'tel') return h('div', { class: 'field' }, [label, inp]);
+        phoneFix = fix;
+        phoneUI = phoneField(q, inp, label);
+        return h('div', { class: 'field' }, [label, phoneUI.row, phoneUI.echo]);
+      });
+      var el = h('div', { class: 'details', hidden: '' }, [
+        h('p', { class: 'when-fix' }, ['Not the right time? ', h('button', { type: 'button', class: 'linkish', onclick: function () { hideDetails(true); } }, ['Choose another'])]),
+        h('p', { class: 'pick-label', text: 'Your details' }),
+        h('div', { class: 'fields' }, [h('div', { class: 'fields fields-row' }, cells.slice(0, 2))].concat(cells.slice(2))),
+        fix,
+        h('p', { class: 'q-help', html: 'We send your confirmation and Zoom link to this email. <a href="' + CONFIG.privacyUrl + '" target="_blank" rel="noopener">Privacy policy</a>' })
+      ]);
+      return {
+        el: el,
+        // Fills in the booking's details, or shows what to fix and returns false.
+        read: function () {
+          inputs.forEach(function (n, i) { answers[fields[i].id] = n.value; n.removeAttribute('aria-invalid'); });
+          if (PHONE) answers.phone_country = phoneUI.country();
+          for (var i = 0; i < fields.length; i++) {
+            var m = validate(fields[i]);
+            if (!m) continue;
+            showErr(m);
+            inputs[i].setAttribute('aria-invalid', 'true');
+            try { inputs[i].focus({ preventScroll: true }); } catch (e) {}
+            reveal(inputs[i]);
+            return false;
+          }
+          saveDraft();
+          var ph = phoneCheck(val('phone'), answers.phone_country);
+          p.first_name = val('first_name'); p.last_name = val('last_name'); p.email = val('email');
+          p.phone = ph.e164; p.phone_typed = phoneTyped();
+          return true;
+        },
+        first: function () { return inputs.filter(function (n) { return !n.value.trim(); })[0] || inputs[0]; }
+      };
+    }
+    function showDetails() {
+      browse.forEach(function (n) { n.hidden = true; });
+      alt.hidden = true; err.hidden = true; status.hidden = true;
+      det.el.hidden = false;
+      updateBtn();
+      toParent({ top: true });
+      if (!coarse) try { det.first().focus({ preventScroll: true }); } catch (e) {}
+    }
+    function hideDetails(focusTime) {
+      if (!det || det.el.hidden) return;
+      det.el.hidden = true; alt.hidden = false; err.hidden = true;
+      browse.forEach(function (n) { n.hidden = false; });
+      updateBtn();
+      var b = focusTime && (times.querySelector('.time[aria-pressed="true"]') || times.querySelector('.time'));
+      if (b) { try { b.focus({ preventScroll: true }); } catch (e) {} reveal(b); }
+    }
 
     function group() {
       st.byDay = {}; st.order = [];
@@ -1693,12 +1796,13 @@ button{font:inherit;color:inherit}
       bookBtn.textContent = '';
       if (st.busy) { bookBtn.textContent = st.slow ? 'Still working, please wait…' : move ? 'Moving your call…' : 'Booking…'; return; }
       if (!st.start) { bookBtn.textContent = 'Choose a time'; return; }
-      bookBtn.appendChild(document.createTextNode((move ? 'Move to ' : 'Book ') + shortWhen(st.start)));
+      bookBtn.appendChild(document.createTextNode(move ? 'Move to ' + shortWhen(st.start) : det && det.el.hidden ? 'Continue' : 'Book ' + shortWhen(st.start)));
       bookBtn.appendChild(svg(ARROW));
     }
     function showActions() { check.hidden = true; actions.hidden = false; drawWhen(); }
     function reveal(node) { // keep the next step on screen on small phones
       var r = node.getBoundingClientRect();
+      if (CAL_VIEW && window.parent !== window) { toParent({ show: [Math.round(r.top), Math.round(r.bottom)] }); return; }
       if (r.bottom > window.innerHeight - 70 || r.top < 0) node.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
     }
     function clearTime() {
@@ -1788,12 +1892,19 @@ button{font:inherit;color:inherit}
         if (!d || !d.ok || !Array.isArray(d.slots)) { // not set up or unreachable: the booking page, as before
           if (move) { status.textContent = 'We couldn’t load the open times just now. ' + EMAIL_LINK; onlyKeep(); return; }
           main.hidden = true;
+          if (CAL_VIEW) { // framed in another page: a button to the booking calendar rather than leaving on its own
+            status.textContent = 'We couldn’t load the open times just now.';
+            if (!pickerEl.querySelector('.cal-fallback')) pickerEl.appendChild(h('div', { class: 'actions cal-fallback' }, [
+              h('a', { class: 'btn', href: fallbackHref, target: '_top' }, ['Open the booking calendar', svg(ARROW)])]));
+            return;
+          }
           status.textContent = 'Opening the calendar…';
           setTimeout(function () { goTop(fallbackHref); }, 1600);
           return;
         }
         duration = +d.minutes > 0 ? +d.minutes : CALL_MIN;
-        if (!move) box.querySelector('.lede').textContent = 'Free ' + duration + '-minute Zoom call with an Alchemy of Breath graduate.';
+        var lede = box.querySelector('.lede');
+        if (!move && lede) lede.textContent = 'Free ' + duration + '-minute Zoom call with an Alchemy of Breath graduate.';
         st.list = d.slots.map(function (s) { return Date.parse(s); })
           .filter(function (t) { return isFinite(t) && !(move && t === move.from); }).sort(function (a, b) { return a - b; });
         group();
@@ -1821,6 +1932,10 @@ button{font:inherit;color:inherit}
         return;
       }
       if (isNight(t) && st.nightOk !== t) { askNight(t); return; }
+      if (det && !move) {
+        if (det.el.hidden) { showDetails(); return; }
+        if (!det.read()) return;
+      }
       st.busy = true; err.hidden = true; updateBtn();
       var slowTimer = setTimeout(function () { st.slow = true; updateBtn(); }, 7000);
       api(move ? '/api/call/reschedule' : '/api/call/book', {
@@ -1828,12 +1943,13 @@ button{font:inherit;color:inherit}
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(move ? { key: move.key, start: new Date(t).toISOString() } : {
           first_name: p.first_name, last_name: p.last_name, email: p.email, phone: p.phone, phone_typed: p.phone_typed,
-          start: new Date(t).toISOString(), timezone: TZ, source: CONFIG.source, website: ''
+          start: new Date(t).toISOString(), timezone: TZ, source: CONFIG.source, cal: CALENDAR || undefined, website: ''
         })
       }, 60000).then(function (d) { // the calendar makes the Zoom meeting first, which can take a while
         st.busy = st.slow = false; clearTimeout(slowTimer);
         if (d.ok) { var was = move; move = null; return booked(Date.parse(d.start) || t, d, was ? 'moved' : ''); }
         if (d.code === 'slot_taken') {
+          hideDetails();
           st.gone[t] = true; st.start = null; st.taken++;
           if (st.taken >= 2 && !move) useBookingPage('Book on our booking page instead');
           load(loadSlots()).then(function () { showErr(d.error || 'That time has just been taken. Please choose another.'); });
@@ -1841,6 +1957,7 @@ button{font:inherit;color:inherit}
         }
         updateBtn();
         if ((d.code === 'too_many' || d.code === 'started' || d.code === 'unsure') && d.error) { showErr(d.error); return; }
+        if (d.status === 422 && d.fields && !move) { showErr(d.fields[Object.keys(d.fields)[0]]); return; } // details to fix
         if (d.code === 'network') { // no answer reached this page, so it may have gone through
           showErr(navigator.onLine === false ? 'You seem to be offline. Check your connection and try again.'
             : 'We didn’t get an answer, so your call may already be ' + (move ? 'moved' : 'booked') + '. Check your email for a confirmation before you try again.');
@@ -1856,7 +1973,7 @@ button{font:inherit;color:inherit}
     function booked(t, d, how) {
       shown = { t: t, d: d, how: how };
       sky.to(t);
-      if (!how && window.fbq) fbq('track', 'Schedule', { content_name: p.facilitator_intent === 'No' ? 'Discovery Call' : COACHES ? 'Coach Application Call' : 'Facilitator Application Call' });
+      if (!how && window.fbq) fbq('track', 'Schedule', { content_name: CALENDAR || p.facilitator_intent === 'No' ? 'Discovery Call' : COACHES ? 'Coach Application Call' : 'Facilitator Application Call' });
       var mins = (d && +d.minutes) || CALL_MIN, end = t + mins * 60000;
       var zoom = d && typeof d.meetingUrl === 'string' && /^https:\/\/([a-z0-9-]+\.)*zoom\.us\//i.test(d.meetingUrl) ? d.meetingUrl : '';
       var host = d && d.host && typeof d.host.name === 'string' && d.host.name ? d.host : null;
@@ -1903,6 +2020,7 @@ button{font:inherit;color:inherit}
       screens.end.focus = title;
       screens.end.el.scrollTop = 0;
       try { title.focus({ preventScroll: true }); } catch (e) { title.focus(); }
+      toParent({ top: true });
     }
 
     // "Wrong time? Reschedule": the same picker, while the current time stays booked until a new one is confirmed.
@@ -1911,6 +2029,7 @@ button{font:inherit;color:inherit}
       st.gone = {}; st.taken = 0; st.day = null; st.showNight = false;
       clearTime();
       alt.hidden = true; keepBtn.hidden = false;
+      if (det) det.el.hidden = true;
       browse.forEach(function (n) { n.hidden = false; });
       bookBtn.hidden = false; main.hidden = true;
       box.textContent = '';
@@ -1923,6 +2042,7 @@ button{font:inherit;color:inherit}
       screens.end.focus = title;
       screens.end.el.scrollTop = 0;
       try { title.focus({ preventScroll: true }); } catch (e) { title.focus(); }
+      toParent({ top: true });
       load(loadSlots());
     }
     function keepTime() {
@@ -1962,13 +2082,14 @@ button{font:inherit;color:inherit}
         body: 'Free Zoom call with an Alchemy of Breath graduate.',
         href: calendarLink(p)
       },
+      calendar: { href: calendarLink(p) }, // ?view=calendar: the page around it has the heading
       not_ready_to_invest: {
         title: 'Thank you for your honesty, ' + name + '.',
         body: 'The training is a real commitment, and it should arrive at the right time. Until then, breathe with us for free every Sunday. We’ll stay in touch by email.',
         cta: 'See the free sessions', href: CONFIG.freeSessionsUrl
       }
     }[o];
-    var inline = (o === 'booking' || o === 'discovery') && !!slotsP;
+    var inline = (o === 'booking' || o === 'discovery' || o === 'calendar') && !!slotsP;
     if (inline) {
       copy.title = 'Choose your call time';
       copy.body = 'Free Zoom call with an Alchemy of Breath graduate.';
@@ -1977,11 +2098,13 @@ button{font:inherit;color:inherit}
     var box = document.getElementById('endInner');
     box.textContent = '';
     box.classList.remove('has-video');
-    box.appendChild(h('p', { class: 'eyebrow', text: o === 'booking' ? 'Application received · Step 2 of 2' : o === 'discovery' ? 'Your free discovery call' : 'Application received' }));
-    box.appendChild(h('h1', { class: 'display', tabindex: '-1', text: copy.title }));
-    box.appendChild(h('p', { class: 'lede', text: copy.body }));
+    if (o !== 'calendar') {
+      box.appendChild(h('p', { class: 'eyebrow', text: o === 'booking' ? 'Application received · Step 2 of 2' : o === 'discovery' ? 'Your free discovery call' : 'Application received' }));
+      box.appendChild(h('h1', { class: 'display', tabindex: '-1', text: copy.title }));
+      box.appendChild(h('p', { class: 'lede', text: copy.body }));
+    }
     if (inline) {
-      screens.end.focus = box.querySelector('h1');
+      screens.end.focus = box.querySelector('h1'); // none on the calendar-only card: nothing takes focus on load
       renderPicker(box, p, slotsP, copy.href);
       return;
     }
@@ -2104,14 +2227,37 @@ button{font:inherit;color:inherit}
   /* ================= BOOT ================= */
   document.body.classList.add('no-anim');
   if (params.has('embed_page')) document.body.classList.add('embedded');
-  if (isDemo()) document.getElementById('demoPill').hidden = false;
-  renderWelcome();
-  QUESTIONS.forEach(renderQuestion);
-  renderEndShell();
-  loadPhoneRules();
-  Object.keys(screens).forEach(function (id) { screens[id].el.setAttribute('aria-hidden', 'true'); screens[id].el.inert = true; });
-  show('welcome', 1);
+  if (CAL_VIEW) bootCalendar();
+  else bootApplication();
   setTimeout(function () { document.body.classList.remove('no-anim'); }, 60);
+
+  // ?view=calendar: only the end screen, with the time picker; in a frame, the frame follows its height.
+  function bootCalendar() {
+    document.body.classList.add('cal-view');
+    renderEndShell();
+    loadPhoneRules();
+    renderEnd('calendar', { first_name: '', last_name: '', email: '', phone: '', phone_typed: '', source: CONFIG.source }, loadSlots());
+    show('end', 1);
+    var inner = document.getElementById('endInner'), last = 0;
+    function report() {
+      var cs = getComputedStyle(screens.end.el);
+      var hgt = Math.ceil(inner.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom));
+      if (hgt !== last) { last = hgt; toParent({ height: hgt }); }
+    }
+    if (window.ResizeObserver) new ResizeObserver(report).observe(inner);
+    window.addEventListener('resize', report);
+    report();
+  }
+
+  function bootApplication() {
+    if (isDemo()) document.getElementById('demoPill').hidden = false;
+    renderWelcome();
+    QUESTIONS.forEach(renderQuestion);
+    renderEndShell();
+    loadPhoneRules();
+    Object.keys(screens).forEach(function (id) { screens[id].el.setAttribute('aria-hidden', 'true'); screens[id].el.inert = true; });
+    show('welcome', 1);
+  }
 
   window.AOBApplication = { config: CONFIG, answers: function () { return answers; } };
 })();

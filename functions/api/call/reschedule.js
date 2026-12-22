@@ -1,4 +1,5 @@
-// POST /api/call/reschedule — moves a call booked inside /facilitator-application/ to a new time
+// POST /api/call/reschedule — moves a call booked inside /facilitator-application/ (or /book-a-conversation/:
+// the key names its calendar) to a new time
 // ("Wrong time? Reschedule" on the booked screen). Body: { key, start (ISO) }
 // The key comes from /api/call/book (or an earlier move). It is signed, so only calls booked through
 // the page can be moved here, and only until they start. GHL keeps the host and sends its reschedule
@@ -46,7 +47,7 @@ export async function onRequestPost({ request, env }) {
   if (start === call.start) return send({ ok: false, code: 'same', error: 'That is already your call time.' }, 422);
 
   // Only a time that is free right now (fresh from GHL, not the one-minute cache).
-  const free = await freeSlots(env, { fresh: true });
+  const free = await freeSlots(env, { fresh: true, cal: call.cal });
   if (!free.ok) return send({ ok: false, code: 'unavailable' }, 502);
   if (!free.slots.includes(start)) return send(TAKEN, 409);
   // At most three moves of one call a day (a taken time doesn't count).
@@ -66,10 +67,10 @@ export async function onRequestPost({ request, env }) {
   if (!appt) {
     if (!refused(res.status)) return send({ ok: false, code: 'unavailable' }, 502);
     // The host isn't free then, though someone else is: book the new time, then cancel the old call.
-    res = await createAppointment(env, { contactId: call.contactId, start, name: call.name });
+    res = await createAppointment(env, { contactId: call.contactId, start, name: call.name, cal: call.cal });
     appt = res.ok && res.data && res.data.id ? res.data : null;
     if (!appt && noAnswer(res)) {
-      appt = await findAppointment(env, { contactId: call.contactId, start });
+      appt = await findAppointment(env, { contactId: call.contactId, start, cal: call.cal });
       if (appt === undefined) return send(UNSURE_MOVE, 502);
     }
     if (!appt) return refused(res.status) ? send(TAKEN, 409) : send({ ok: false, code: 'unavailable' }, 502);
@@ -80,6 +81,6 @@ export async function onRequestPost({ request, env }) {
   return send({
     ok: true, start: new Date(start).toISOString(), end: new Date(start + CALL_MINUTES * 60000).toISOString(),
     minutes: CALL_MINUTES, meetingUrl, host,
-    key: await moveKey(env, { id, contactId: call.contactId, start, name: call.name }),
+    key: await moveKey(env, { id, contactId: call.contactId, start, name: call.name, cal: call.cal }),
   });
 }

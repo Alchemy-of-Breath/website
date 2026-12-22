@@ -10,14 +10,18 @@
 // Without it both endpoints answer 503 not_configured and the page sends people to the
 // speak-with-a-graduate booking page instead, as before.
 //
-// The calendar is "Your free Facilitator Training call (30 to 45 min)" (round robin, Zoom). GHL picks
-// the host and makes the Zoom link, exactly as for a booking made on its own widget.
+// Two calendars, both round robin with Zoom and the same hosts. GHL picks the host and makes the Zoom
+// link, exactly as for a booking made on its own widget:
+//   ''          "Your free Facilitator Training call (30 to 45 min)": the facilitator application (default)
+//   'discovery' "Alchemy of Breath — Discovery Call": the Book a Conversation page, /book-a-conversation/
+// A request names its calendar with cal=discovery (slots: query string; book: body; reschedule: the key).
 import { logError, timeoutSignal, timingSafeEqual } from './core.js';
 
 export const GHL_API = 'https://services.leadconnectorhq.com';
 export const GHL_VERSION = 'v3';
 export const LOCATION_ID = '5lz2Wm44CNDwLSZWgAPf';
 export const CALL_CALENDAR_ID = 'dgEobqDTFs9zKBhq7G6j';
+export const DISCOVERY_CALENDAR_ID = 'nqi9d8dd3lS6nCTgGIbU';
 export const CALL_MINUTES = 45;
 const SLOW = 25000; // GHL makes the Zoom meeting before it answers a booking, which can take well over 8 s
 const LOOKAHEAD_DAYS = 7; // the calendar itself only opens 4 days ahead; GHL leaves the rest out
@@ -39,7 +43,11 @@ const HOSTS = {
 };
 export const hostOf = id => (typeof id === 'string' && Object.hasOwn(HOSTS, id) ? HOSTS[id] : null);
 
-export const calendarId = env => (env && env.GHL_CALL_CALENDAR_ID) || CALL_CALENDAR_ID;
+/* Which calendar a request is for: 'discovery', or '' (anything else) for the facilitator call. */
+export const calendarKey = v => (v === 'discovery' ? 'discovery' : '');
+export const calendarId = (env, cal) => (cal === 'discovery'
+  ? (env && env.GHL_DISCOVERY_CALENDAR_ID) || DISCOVERY_CALENDAR_ID
+  : (env && env.GHL_CALL_CALENDAR_ID) || CALL_CALENDAR_ID);
 
 /* One GHL request. Resolves { ok, status, data }; never throws. Status 0: no answer in time. */
 export async function ghl(env, method, path, { query, body, wait = 8000 } = {}) {
@@ -64,11 +72,11 @@ export async function ghl(env, method, path, { query, body, wait = 8000 } = {}) 
 }
 
 /* Free start times (epoch ms, ascending) from now on. Cached for a minute per isolate unless fresh. */
-let cache = null; // { at, slots }
-export async function freeSlots(env, { fresh = false } = {}) {
-  const now = Date.now();
+const caches = {}; // calendar key → { at, slots }
+export async function freeSlots(env, { fresh = false, cal = '' } = {}) {
+  const now = Date.now(), cache = caches[cal];
   if (!fresh && cache && now - cache.at < 60 * 1000) return { ok: true, slots: cache.slots.filter(t => t > now) };
-  const res = await ghl(env, 'GET', `/calendars/${encodeURIComponent(calendarId(env))}/free-slots`, {
+  const res = await ghl(env, 'GET', `/calendars/${encodeURIComponent(calendarId(env, cal))}/free-slots`, {
     query: { startDate: now, endDate: now + LOOKAHEAD_DAYS * 864e5, timezone: 'UTC' },
   });
   if (!res.ok || !res.data || typeof res.data !== 'object') {
@@ -82,7 +90,7 @@ export async function freeSlots(env, { fresh = false } = {}) {
     d.slots.forEach(s => { const t = Date.parse(s); if (Number.isFinite(t) && t > now) slots.push(t); });
   });
   const list = Array.from(new Set(slots)).sort((a, b) => a - b).slice(0, 400);
-  cache = { at: now, slots: list };
+  caches[cal] = { at: now, slots: list };
   return { ok: true, slots: list };
 }
 
@@ -140,9 +148,9 @@ export async function callDetails(env, appt, id) {
 
 /* Did a booking GHL never answered go through? Resolves the appointment, null if there is none, or
    undefined if that can't be told (no calendars/events.readonly scope, or GHL still isn't answering). */
-export async function findAppointment(env, { contactId, start }) {
+export async function findAppointment(env, { contactId, start, cal = '' }) {
   const res = await ghl(env, 'GET', '/calendars/events', {
-    query: { locationId: LOCATION_ID, calendarId: calendarId(env), startTime: start - 60000, endTime: start + CALL_MINUTES * 60000 },
+    query: { locationId: LOCATION_ID, calendarId: calendarId(env, cal), startTime: start - 60000, endTime: start + CALL_MINUTES * 60000 },
   });
   if (!res.ok || !res.data || !Array.isArray(res.data.events)) return undefined;
   return res.data.events.find(e => e && e.contactId === contactId && Date.parse(e.startTime) === start &&
@@ -156,11 +164,11 @@ export const UNSURE = {
 };
 
 /* Book the call. No host is named, so the round robin assigns one and its Zoom link is used. */
-export async function createAppointment(env, { contactId, start, name }) {
+export async function createAppointment(env, { contactId, start, name, cal = '' }) {
   const res = await ghl(env, 'POST', '/calendars/events/appointments', {
     wait: SLOW,
     body: {
-      calendarId: calendarId(env), locationId: LOCATION_ID, contactId,
+      calendarId: calendarId(env, cal), locationId: LOCATION_ID, contactId,
       startTime: new Date(start).toISOString(), endTime: new Date(start + CALL_MINUTES * 60000).toISOString(),
       title: `Alchemy of Breath & ${name}`.trim(), appointmentStatus: 'confirmed', toNotify: true,
     },
@@ -201,16 +209,18 @@ export async function cancelAppointment(env, id) {
   return res;
 }
 
-/* The key that lets the booking page move its own call: the appointment, contact, start and name,
-   signed with a key derived from GHL_API_TOKEN, so only calls booked through the page can be moved. */
+/* The key that lets the booking page move its own call: the appointment, contact, start, name and
+   calendar (k, only when it isn't the facilitator call, so older keys still read the same), signed with a key derived from GHL_API_TOKEN, so only calls booked through the page can be moved. */
 const utf8 = new TextEncoder();
 const b64u = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 async function signKey(env, body) {
   const k = await crypto.subtle.importKey('raw', utf8.encode('aob-call-move|' + env.GHL_API_TOKEN), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return b64u(new Uint8Array(await crypto.subtle.sign('HMAC', k, utf8.encode(body))));
 }
-export async function moveKey(env, { id, contactId, start, name }) {
-  const body = b64u(utf8.encode(JSON.stringify({ i: id, c: contactId, s: start, n: name || '' })));
+export async function moveKey(env, { id, contactId, start, name, cal = '' }) {
+  const o = { i: id, c: contactId, s: start, n: name || '' };
+  if (cal) o.k = cal;
+  const body = b64u(utf8.encode(JSON.stringify(o)));
   return body + '.' + await signKey(env, body);
 }
 export async function readMoveKey(env, key) {
@@ -220,7 +230,7 @@ export async function readMoveKey(env, key) {
   try {
     const raw = atob(body.replace(/-/g, '+').replace(/_/g, '/'));
     const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(raw, c => c.charCodeAt(0))));
-    if (o && typeof o.i === 'string' && typeof o.c === 'string' && Number.isFinite(o.s)) return { id: o.i, contactId: o.c, start: o.s, name: typeof o.n === 'string' ? o.n : '' };
+    if (o && typeof o.i === 'string' && typeof o.c === 'string' && Number.isFinite(o.s)) return { id: o.i, contactId: o.c, start: o.s, name: typeof o.n === 'string' ? o.n : '', cal: calendarKey(o.k) };
   } catch {}
   return null;
 }
