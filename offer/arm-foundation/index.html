@@ -832,12 +832,14 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   .shots img{border-radius:28px;border-width:6px}
   .shots-n{margin-top:22px;text-align:left}
 }
-/* Dec 23, 2026: logos under the community numbers, one app section at the end, Roisin's quote before the method */
-.worked{--k:1.16;background:var(--olive);color:#F7F5EA;padding:0 var(--gut) 40px}
-.worked p{padding-top:32px;border-top:1px solid rgba(255,254,249,.22);font-size:17px;line-height:24px;text-align:center}
-.worked ul{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:24px}
+/* Dec 23, 2026: logos back along the bottom of the first screen, one app section at the end, Roisin's quote before the method */
+.hero-t{padding-bottom:150px}
+.press{bottom:140px}
+.worked{--k:1;position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:28px;padding-top:18px;border-top:1px solid rgba(255,254,249,.22)}
+.worked p{font:600 12px/16px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#EDF0E4;margin-bottom:14px}
+.worked ul{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
 .worked li{flex:none}
-.worked img{display:block;height:calc(var(--h) * var(--k) * 1px);width:auto}
+.worked img{display:block;height:calc(var(--h) * var(--k) * 1px);width:auto;opacity:.92}
 .quotes .short{grid-column:1/-1}
 .gift .two.offer-app{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:88px}
 .gift h3{font:500 clamp(34px,3.3vw,48px)/1.1 var(--serif);letter-spacing:-.025em;color:#FFFEF9}
@@ -853,20 +855,45 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
 .learn .dots li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--sun)}
 .learn .whole{margin-top:26px;font:italic 500 clamp(22px,1.9vw,26px)/1.3 var(--serif);color:var(--sun)}
 .end{border-top:1px solid rgba(255,254,249,.22)}
-@media(max-width:1299px){.worked{--k:1}}
+@media(max-width:1199px){.worked{--k:.9}}
+/* laptops with a low window: everything a little closer together, so the logos stay on the first screen */
+@media(min-width:1021px) and (max-height:860px){
+  .hero-t{padding-top:112px;padding-bottom:122px}
+  .hero h1{font-size:clamp(50px,min(5.5vw,8.6vh),88px)}
+  .hero .tag{margin-bottom:14px}.hero .sub{margin-top:14px}.hero .lead{margin-top:8px}
+  .hero .when{margin-top:20px}.hero .when + .act{margin-top:20px}.hero .care{margin-top:14px}
+  .press{bottom:122px}
+  .worked{--k:.86;bottom:18px;padding-top:12px}.worked p{margin-bottom:9px}
+}
+@media(min-width:1021px) and (max-height:720px){
+  .hero{min-height:max(620px,100svh)}
+  .top{min-height:80px}
+  .hero-t{padding-top:92px;padding-bottom:104px}
+  .hero .lead{max-width:none}
+  .hero .when,.hero .when + .act{margin-top:16px}
+  .press{bottom:104px}
+  .worked{bottom:12px;padding-top:10px}.worked p{margin-bottom:7px}
+}
 @media(max-width:1020px){
-  .worked{--k:1.2}
-  .worked ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));justify-items:center;gap:26px 12px}
+  .worked{--k:.84;right:0}
+  .worked ul{justify-content:flex-start;gap:32px;overflow-x:auto;scrollbar-width:none;padding:2px 0;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+  .worked ul::-webkit-scrollbar{display:none}
+  .worked li:last-child{padding-right:21vw} /* so the last logo clears the fade when the row is swiped to its end */
   .gift .two.offer-app{grid-template-columns:minmax(0,1fr);row-gap:48px}
   .between{margin-top:72px}.gift .learn{margin-top:72px;row-gap:22px}
 }
 @media(max-width:700px){
-  .worked{--k:1.1;padding-bottom:36px}
-  .worked p{padding-top:26px;font-size:16px}
-  .worked ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 10px}
+  .hero-t{padding-bottom:106px}
+  .worked{--k:.8;bottom:14px;padding-top:12px}
+  .worked p{font-size:11px;margin-bottom:8px}
+  .worked ul{gap:28px}
   .gift .two.offer-app{row-gap:36px}
   .between{margin-top:52px}.between h3{text-align:left}.between .shots{margin-top:30px}
   .gift .learn{margin-top:52px}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .hero-t{padding-bottom:100px}
+  .worked{--k:.66;bottom:12px;padding-top:10px}.worked p{margin-bottom:7px}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ARM?", "acceptedAnswer": {"@type": "Answer", "text": "An experiential method that combines nervous system science, breathing practices, somatic awareness and emotional release."}}, {"@type": "Question", "name": "Do I need to understand science or have experience?", "acceptedAnswer": {"@type": "Answer", "text": "No. Amy makes the science accessible and engaging for beginners and experienced practitioners alike."}}, {"@type": "Question", "name": "How is the program delivered?", "acceptedAnswer": {"@type": "Answer", "text": "In four live, interactive online Sunday classes of 1.5 hours each. They combine education, guided practices and reflection."}}, {"@type": "Question", "name": "When are the classes, and how much time do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Sundays January 31, February 7, 14 and 21, 2027. Join the Morning group at 10:45 am UK (5:45 am New York), or the Evening group at 6:15 pm UK (1:15 pm New York). Each class is 90 minutes, and you take home a short breath practice for the days between."}}, {"@type": "Question", "name": "What if I can’t attend a class?", "acceptedAnswer": {"@type": "Answer", "text": "No worries. The recording is posted within 24 hours of each class."}}, {"@type": "Question", "name": "What type of people take this course?", "acceptedAnswer": {"@type": "Answer", "text": "People from all walks of life, including those navigating transitions, parents, professionals, coaches, therapists and anyone curious about change."}}, {"@type": "Question", "name": "Can ARM help with stress or emotional overwhelm?", "acceptedAnswer": {"@type": "Answer", "text": "ARM teaches skills that may support awareness, regulation and resilience."}}, {"@type": "Question", "name": "Will I learn about emotional release?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in every class. Each one gives you a daily breath practice that supports emotional release."}}, {"@type": "Question", "name": "What if a practice feels like too much?", "acceptedAnswer": {"@type": "Answer", "text": "You go at your own pace. The choice is always yours, and nothing is forced. If you have a health condition, please read our medical disclaimer and contraindications before you join."}}, {"@type": "Question", "name": "What if I already practice breathwork or meditation?", "acceptedAnswer": {"@type": "Answer", "text": "ARM deepens your understanding of when, why and how to apply different tools."}}, {"@type": "Question", "name": "What happens after I complete Part 1, The Foundation?", "acceptedAnswer": {"@type": "Answer", "text": "Your journey doesn’t have to end here. Depending on your personal and professional aspirations, you have two pathways to continue: The Inner Journey: deepen your personal transformation. Explore yourself more deeply, work with emotional patterns, expand your self-awareness and integrate the Alchemy Regulation Method into your everyday life. See The Inner Journey Breathwork Facilitator Training: turn your passion into purpose. Train to become a certified Alchemy of Breath Facilitator, develop the skills to safely and confidently guide others, and create meaningful work through breathwork. See the Facilitator Training Whether you want to transform your own life or support transformation in others, we’ll help you discover the next step that’s right for you. There is no obligation to continue. Part 1 is a standalone experience, providing practical tools you can continue to use throughout your life."}}, {"@type": "Question", "name": "Can I become a Certified Breath Coach?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with further training and certification requirements."}}, {"@type": "Question", "name": "Does ARM replace therapy or medical care?", "acceptedAnswer": {"@type": "Answer", "text": "No. ARM is educational. It can complement medical or mental health care, but it does not replace it."}}, {"@type": "Question", "name": "What are the refund terms?", "acceptedAnswer": {"@type": "Answer", "text": "Our refund policy for online courses applies. Please read the refund policy before you join."}}]}</script>
@@ -906,6 +933,10 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
         <blockquote cite="https://www.usatoday.com/story/life/health-wellness/2024/11/01/hoda-kotb-today-show-wellness-weekend-miraval-austin/75892549007/">&ldquo;I feel that shift for the first time at Saturday morning&rsquo;s breathwork session&hellip;&rdquo;</blockquote>
         <p>Erin Jensen, on a session led by Anthony Abbagnano. <a href="https://www.usatoday.com/story/life/health-wellness/2024/11/01/hoda-kotb-today-show-wellness-weekend-miraval-austin/75892549007/" target="_blank" rel="noopener">Read the article</a></p>
       </figure>
+    </div>
+    <div class="worked">
+      <p id="workedT">We have worked with</p>
+      <ul aria-labelledby="workedT"><li><img src="https://files.leadconnectorhq.com/file/6b24aa086d7ec56cae62bf23/jamie-kern-lima.webp" width="201" height="141" style="--h:37.5" alt="Jamie Kern Lima" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa0896391cdf1969c492/healing-company.webp" width="201" height="87" style="--h:29.4" alt="The Healing Company" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa09924ea573a0668cc7/mindvalley.webp" width="201" height="71" style="--h:26.6" alt="Mindvalley" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa08fd32cd4cdb39c4d7/intelligent-change.webp" width="201" height="151" style="--h:38.8" alt="Intelligent Change" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa0a6d7ec56cae62bf4b/sunday-paper.webp" width="200" height="65" style="--h:25.5" alt="Maria Shriver&#x27;s Sunday Paper" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa0a924ea573a0668cdb/usa-today-life.webp" width="200" height="52" style="--h:22.8" alt="USA Today Life" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa09fd32cd4cdb39c53c/shift.webp" width="157" height="110" style="--h:37.4" alt="Shift" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa08924ea573a0668c9f/kula-collective.webp" width="191" height="40" style="--h:20.5" alt="Kula Collective" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa096d7ec56cae62bf3f/nbc.webp" width="161" height="162" style="--h:40" alt="NBC" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa08fd32cd4cdb39c4cc/firebase.webp" width="111" height="138" style="--h:40" alt="Firebase" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa09fd32cd4cdb39c530/plant-wave.webp" width="175" height="61" style="--h:26.4" alt="PlantWave" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa0696391cdf1969c41d/bali-spirit.webp" width="184" height="187" style="--h:40" alt="BaliSpirit Festival" decoding="async"></li></ul>
     </div>
   </section>
 
@@ -1069,11 +1100,6 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
   <section class="reach" aria-label="Our community">
     <p><b>1,500+</b><span>certified breathwork graduates</span></p>
     <p><b>2 million+</b><span>people reached through Breathe The World</span></p>
-  </section>
-
-  <section class="worked" aria-labelledby="workedT">
-    <p id="workedT">We have worked with</p>
-    <ul aria-labelledby="workedT"><li><img src="https://files.leadconnectorhq.com/file/6b24aa086d7ec56cae62bf23/jamie-kern-lima.webp" width="201" height="141" style="--h:37.5" alt="Jamie Kern Lima" loading="lazy" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa0896391cdf1969c492/healing-company.webp" width="201" height="87" style="--h:29.4" alt="The Healing Company" loading="lazy" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa09924ea573a0668cc7/mindvalley.webp" width="201" height="71" style="--h:26.6" alt="Mindvalley" loading="lazy" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa08fd32cd4cdb39c4d7/intelligent-change.webp" width="201" height="151" style="--h:38.8" alt="Intelligent Change" loading="lazy" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa0a6d7ec56cae62bf4b/sunday-paper.webp" width="200" height="65" style="--h:25.5" alt="Maria Shriver&#x27;s Sunday Paper" loading="lazy" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa0a924ea573a0668cdb/usa-today-life.webp" width="200" height="52" style="--h:22.8" alt="USA Today Life" loading="lazy" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa09fd32cd4cdb39c53c/shift.webp" width="157" height="110" style="--h:37.4" alt="Shift" loading="lazy" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa08924ea573a0668c9f/kula-collective.webp" width="191" height="40" style="--h:20.5" alt="Kula Collective" loading="lazy" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa096d7ec56cae62bf3f/nbc.webp" width="161" height="162" style="--h:40" alt="NBC" loading="lazy" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa08fd32cd4cdb39c4cc/firebase.webp" width="111" height="138" style="--h:40" alt="Firebase" loading="lazy" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa09fd32cd4cdb39c530/plant-wave.webp" width="175" height="61" style="--h:26.4" alt="PlantWave" loading="lazy" decoding="async"></li><li><img src="https://files.leadconnectorhq.com/file/6b24aa0696391cdf1969c41d/bali-spirit.webp" width="184" height="187" style="--h:40" alt="BaliSpirit Festival" loading="lazy" decoding="async"></li></ul>
   </section>
 
   <section class="accr" id="accreditation" aria-label="Accreditations">
