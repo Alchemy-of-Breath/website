@@ -897,8 +897,33 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ARM?", "acceptedAnswer": {"@type": "Answer", "text": "An experiential method that combines nervous system science, breathing practices, somatic awareness and emotional release."}}, {"@type": "Question", "name": "Do I need to understand science or have experience?", "acceptedAnswer": {"@type": "Answer", "text": "No. Amy makes the science accessible and engaging for beginners and experienced practitioners alike."}}, {"@type": "Question", "name": "How is the program delivered?", "acceptedAnswer": {"@type": "Answer", "text": "In four live, interactive online Sunday classes of 1.5 hours each. They combine education, guided practices and reflection."}}, {"@type": "Question", "name": "When are the classes, and how much time do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Sundays January 31, February 7, 14 and 21, 2027. Join the Morning group at 10:45 am UK (5:45 am New York), or the Evening group at 6:15 pm UK (1:15 pm New York). Each class is 90 minutes, and you take home a short breath practice for the days between."}}, {"@type": "Question", "name": "What if I can’t attend a class?", "acceptedAnswer": {"@type": "Answer", "text": "No worries. The recording is posted within 24 hours of each class."}}, {"@type": "Question", "name": "What type of people take this course?", "acceptedAnswer": {"@type": "Answer", "text": "People from all walks of life, including those navigating transitions, parents, professionals, coaches, therapists and anyone curious about change."}}, {"@type": "Question", "name": "Can ARM help with stress or emotional overwhelm?", "acceptedAnswer": {"@type": "Answer", "text": "ARM teaches skills that may support awareness, regulation and resilience."}}, {"@type": "Question", "name": "Will I learn about emotional release?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in every class. Each one gives you a daily breath practice that supports emotional release."}}, {"@type": "Question", "name": "What if a practice feels like too much?", "acceptedAnswer": {"@type": "Answer", "text": "You go at your own pace. The choice is always yours, and nothing is forced. If you have a health condition, please read our medical disclaimer and contraindications before you join."}}, {"@type": "Question", "name": "What if I already practice breathwork or meditation?", "acceptedAnswer": {"@type": "Answer", "text": "ARM deepens your understanding of when, why and how to apply different tools."}}, {"@type": "Question", "name": "What happens after I complete Part 1, The Foundation?", "acceptedAnswer": {"@type": "Answer", "text": "Your journey doesn’t have to end here. Depending on your personal and professional aspirations, you have two pathways to continue: The Inner Journey: deepen your personal transformation. Explore yourself more deeply, work with emotional patterns, expand your self-awareness and integrate the Alchemy Regulation Method into your everyday life. See The Inner Journey Breathwork Facilitator Training: turn your passion into purpose. Train to become a certified Alchemy of Breath Facilitator, develop the skills to safely and confidently guide others, and create meaningful work through breathwork. See the Facilitator Training Whether you want to transform your own life or support transformation in others, we’ll help you discover the next step that’s right for you. There is no obligation to continue. Part 1 is a standalone experience, providing practical tools you can continue to use throughout your life."}}, {"@type": "Question", "name": "Can I become a Certified Breath Coach?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with further training and certification requirements."}}, {"@type": "Question", "name": "Does ARM replace therapy or medical care?", "acceptedAnswer": {"@type": "Answer", "text": "No. ARM is educational. It can complement medical or mental health care, but it does not replace it."}}, {"@type": "Question", "name": "What are the refund terms?", "acceptedAnswer": {"@type": "Answer", "text": "Our refund policy for online courses applies. Please read the refund policy before you join."}}]}</script>
+<script>
+/* A phone with "Desktop site" switched on ignores the phone setting, lays the page out
+   980px wide and shrinks it, so the text gets tiny. Give it the phone layout instead.
+   Phones in the normal mode, tablets and computers: nothing happens here. */
+(function(){
+  if(!navigator.userAgentData || !navigator.maxTouchPoints) return;
+  var root=document.documentElement, k=1, all=[], read=false, PX=/((?:min|max)-(?:width|height):\s*)([\d.]+)px/g;
+  function px(t){ return t.replace(PX,function(m,a,n){ return a+(n*k)+'px'; }); }
+  function css(t){ return k===1 ? t : t.replace(/@media[^{]*/g,px).replace(/([\d.]+)([sdl]?v[wh])\b/g,function(m,n,u){ return (n/k).toFixed(4)+u; }); }
+  function put(o){ o.el[o.key]=o.turn(o.was); }
+  function keep(el,key,turn){ var o={el:el,key:key,turn:turn,was:el[key]}; all.push(o); if(k!==1) put(o); }
+  function fit(){
+    var small=screen.width, wide=root.clientWidth, z=small<600 && wide>small*1.5 ? wide/small : 1;
+    if(Math.abs(z-k)<.01) return;
+    k=window.armZoom=z;
+    if(!read){ read=true; [].forEach.call(document.querySelectorAll('style'),function(e){ keep(e,'textContent',css); }); } else all.forEach(put);
+    root.style.zoom=k===1?'':k; root.style.webkitTextSizeAdjust=k===1?'':'100%';
+  }
+  fit(); window.armFit=fit; addEventListener('resize',fit); addEventListener('load',fit);
+  document.addEventListener('DOMContentLoaded',function(){
+    [].forEach.call(document.querySelectorAll('source[media]'),function(e){ keep(e,'media',px); });
+    fit(); });
+})();
+</script>
 </head>
 <body>
+<script>window.armFit&&armFit()</script>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="head">
   <a class="logo" href="https://alchemyofbreath.com/"><img src="https://files.leadconnectorhq.com/file/6b24aa06924ea573a0668c4b/logo-light.png" width="420" height="119" alt="Alchemy of Breath home"></a>
@@ -1359,7 +1384,7 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
     if(calm) return;
     function go(){
       if(!near || document.hidden) return;
-      var want=matchMedia('(max-width:480px)').matches?v.dataset.tall:v.dataset.wide;
+      var want=innerWidth/(window.armZoom||1)<=480?v.dataset.tall:v.dataset.wide;
       if(v.getAttribute('src')!==want){ box.classList.remove('on'); v.src=want; }
       v.muted=true; var p=v.play(); if(p&&p.catch) p.catch(function(e){ if(e && e.name==='NotAllowedError') asPicture(); });
     }
