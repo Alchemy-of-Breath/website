@@ -338,6 +338,9 @@ details.shutting .pm::after{transform:rotate(90deg)}
 .enroll .does{margin:34px 0 30px}
 .price{display:flex;align-items:center;gap:22px;margin:0 0 30px}
 .price > span{font:500 76px/1 var(--serif);letter-spacing:-.04em;color:#fff}
+.until{display:flex;align-items:center;gap:16px;margin:0 0 28px;font-size:17px;line-height:1.45}
+.until .ic{color:var(--sun);width:40px;height:40px}
+.until b{display:block;font-size:20px;color:#fff}
 .pick{margin:0 0 16px;font-size:17px;line-height:1.5;color:#F7F5EA}
 .buy{display:flex;flex-wrap:wrap;gap:14px}
 .buy .btn{flex-direction:column;gap:1px;min-width:262px;padding:11px 32px}
@@ -1120,6 +1123,7 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
         <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4.5"/><path d="M20.5 18.6v10.8l9-5.4z"/></svg>A recording of every class, posted within 24 hours</li>
       </ul>
       <p class="price"><span data-price>$432</span></p>
+      <p class="until" data-until><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M15.5 26h.01M24 26h.01M32.5 26h.01M15.5 33.5h.01M24 33.5h.01" stroke-width="3"/><circle cx="32.5" cy="33.5" r="3.4"/></svg><span><b>$432 waitlist price, until December 31, 2026</b>After that, this price vanishes.</span></p>
       <p class="pick">Choose the class that suits your time zone. Same content.</p>
       <div class="buy">
         <a class="btn go" href="https://link.alchemyofbreath.com/payment-link/6b23f067a17ab0498e056e9e" data-buy="am"><span>Morning Class</span><small>10:45 am UK / 5:45 am EST</small></a>
@@ -1487,6 +1491,7 @@ dialog.pastbox :focus-visible{outline-color:var(--ink)}
     function change(n){
       function put(q,t){ $$(q).forEach(function(e){ e.textContent=t; }); }
       put('[data-price]','$'+n.toLocaleString('en-US'));
+      $$('[data-until]').forEach(function(e){ e.hidden=true; });
       ['am','pm'].forEach(function(k){ if(PRICE[k]) $('[data-buy="'+k+'"]').href=PRICE[k]; });
     }
     var test=/(^|\.)alchemyofbreath\.com$/.test(location.hostname)?null:location.search.match(/[?&]price=(\d{2,4})\b/);
